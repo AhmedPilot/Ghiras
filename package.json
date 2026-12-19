@@ -3,10 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "content:build": "tsx scripts/content/build-content.ts",
+    "content:build:prod": "GHIRAS_CONTENT_MODE=production tsx scripts/content/build-content.ts",
+    "quran:import": "tsx scripts/quran/import-quran.ts",
+    "quran:verify": "tsx scripts/quran/verify-quran.ts",
+    "predev": "pnpm content:build",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "pnpm quran:verify && pnpm content:build:prod && next build && tsx scripts/build/postbuild.ts && GHIRAS_CONTENT_MODE=production tsx scripts/content/verify-export.ts",
+    "build:preview": "pnpm quran:verify && pnpm content:build && next build && tsx scripts/build/postbuild.ts",
+    "start": "npx serve@14 out -l 3000",
+    "lint": "eslint",
+    "typecheck": "pnpm content:build && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm content:build && vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm quran:verify"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.1",
