@@ -23,7 +23,7 @@ export function Num({ value }: { value: number }) {
 export function PointsPill({ points, className = "" }: { points: number; className?: string }) {
   const t = useT();
   return (
-    <span className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-sun/90 px-3 font-[family-name:var(--font-display)] font-extrabold text-ink ${className}`}>
+    <span data-testid="header-points" className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-sun/90 px-3 font-[family-name:var(--font-display)] font-extrabold text-ink ${className}`}>
       <Star className="h-5 w-5 fill-white stroke-ink" aria-hidden />
       <Num value={points} />
       <span className="sr-only">{t.app.points}</span>

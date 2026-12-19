@@ -32,6 +32,7 @@ test("guest mode starts immediately", async ({ page }) => {
 test("profiles page lists and switches profiles", async ({ page }) => {
   await page.goto("/onboarding/");
   await page.getByTestId("guest-button").click();
+  await expect(page.getByTestId("greeting")).toBeVisible();
   await page.goto("/profiles/");
   await expect(page.getByTestId("profile-list")).toBeVisible();
 });

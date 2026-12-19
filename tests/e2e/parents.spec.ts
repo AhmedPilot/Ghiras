@@ -6,6 +6,7 @@ test("export, corrupted import, valid import and delete with confirmation", asyn
   await startAsGuest(page);
   await page.goto("/akhlaq/found-money/");
   await page.getByRole("button", { name: /أعطيه للمعلم/ }).click();
+  await expect(page.getByTestId("header-points")).toContainText("10");
   await page.goto("/parents/");
 
   const download = page.waitForEvent("download");

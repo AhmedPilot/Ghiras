@@ -5,11 +5,14 @@ test("completing a scenario awards points once, even after reload and replay", a
   await startAsGuest(page);
   await page.goto("/akhlaq/found-money/");
   await page.getByRole("button", { name: /أعطيه للمعلم/ }).click();
+  await expect(page.getByTestId("header-points")).toContainText("10");
   await page.goto("/home/");
   await expect(page.getByTestId("points")).toContainText("10");
 
   await page.goto("/akhlaq/found-money/");
   await page.getByRole("button", { name: /أعطيه للمعلم/ }).click();
+  await expect(page.getByRole("button", { name: /أعطيه للمعلم/ })).toBeVisible();
+  await page.waitForTimeout(500);
   await page.reload();
   await page.goto("/home/");
   await expect(page.getByTestId("points")).toContainText("10");
@@ -20,6 +23,7 @@ test("a wrong choice gets gentle feedback, not punishment", async ({ page }) => 
   await page.goto("/akhlaq/found-money/");
   await page.getByRole("button", { name: /آخذه وأشتري/ }).click();
   await expect(page.locator("body")).toContainText("لنفكر");
+  await page.waitForTimeout(300);
   await page.goto("/home/");
   await expect(page.getByTestId("points")).toContainText("0");
 });

@@ -8,7 +8,8 @@ test.describe("@layout every route", () => {
     await startAsGuest(page);
     for (const route of ROUTES) {
       const res = await page.goto(route);
-      expect(res?.status(), route).toBe(200);
+      // 304 Not Modified is a valid cached response (Firefox revalidates).
+      expect([200, 304], route).toContain(res?.status());
       await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
       await expect(page.locator("html")).toHaveAttribute("lang", "ar");
       await expect(page.locator("h1").first(), route).toBeVisible();
