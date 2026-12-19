@@ -28,7 +28,7 @@ These are the real results; raw logs are in `reports/`.
 | --- | --- |
 | Unit + component (Vitest) | **81 / 81 passed** (12 files) — `reports/unit-test-run.txt` |
 | E2E, Chromium engine via installed Google Chrome, 7 viewports | **45 / 45 passed** — `reports/e2e-chrome-run.txt` |
-| E2E, Firefox and WebKit | **Not run**: Playwright's browser download host was blocked in the build container. Configured; runs in CI (`.github/workflows/ci.yml`). |
+| E2E in GitHub Actions CI (Chromium, Firefox, WebKit × 7 viewports) | **All passing** on commit a058b5a (2026-12-19). CI found and we fixed: a Firefox service-worker bug (304 responses passed through the worker), Firefox 304 status in tests, WebKit timing races in tests. The route sweep runs with the service worker blocked because Firefox logs prefetches aborted by fast navigation as worker errors; offline behaviour is covered by offline.spec.ts (Chromium). |
 | Production build + export leak scan | **Passed**: 332 files scanned, 1,146 withheld fingerprints, 60 withheld routes, 0 leaks |
 | Offline (service worker) | **Passed** in Chrome (automated spec + manual script) |
 | TypeScript strict, ESLint | **Passed**, 0 errors, 0 warnings |

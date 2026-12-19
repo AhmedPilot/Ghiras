@@ -12,14 +12,14 @@ Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed
 - PWA offline after first visit, offline fallback page (Chrome).
 - All 30 routes: status 200, Arabic RTL, visible h1, no console errors, no horizontal scroll at 360/390/430/768/1024/1440/1920 px (Chrome).
 - Accessibility: 0 serious/critical axe violations on 10 key pages; skip link; reduced-motion setting. Lighthouse accessibility 100 on 4 pages.
-- Results: Vitest 81/81, Playwright 45/45 (Chrome), typecheck and lint clean. Logs in `reports/`.
+- Results: Vitest 81/81, Playwright 45/45 (Chrome locally); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
+- Deployed by the owner to Cloudflare Workers static assets.
 
 ## Implemented, not yet covered by automated tests (manually checked or unchecked)
 - 9 of the 10 games beyond loading (memory, ordering, map quest, etc. were exercised manually during development only).
 - Quran memorize/exercise/meanings/review modes, story reader flow, prayer/wudu lessons and ordering, adhkar counter.
 - Parent PIN, print layout, custom challenges, profile editing, favorites, settings other than motion.
 - Service-worker update banner (needs two deployed versions to test).
-- Firefox and WebKit: configured in Playwright and CI, **not run** here because the Playwright browser CDN is blocked in this container.
 - Real devices and screen readers (NVDA, VoiceOver, TalkBack).
 
 ## Awaiting dependencies or owner decisions
@@ -43,4 +43,4 @@ Consequence for a production build today: prayer, wudu, stories, adhkar and Qura
 
 ## How to resume
 1. Read CLAUDE.md. 2. `pnpm install && pnpm verify`. 3. `pnpm e2e:build && PW_CHROME_CHANNEL=chrome PW_BROWSERS=chromium pnpm test:e2e`.
-Next tasks, in order: push to a repo when approved → run CI on all browsers → e2e coverage for remaining games and Quran modes → reviewer onboarding → deploy preview privately.
+Next tasks, in order: import scholar decisions from the review workbook (scripts/review/export_review.py produced it) → e2e coverage for remaining games and Quran modes → reviewer onboarding → deploy preview privately.
