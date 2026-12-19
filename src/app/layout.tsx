@@ -1,14 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/cairo/700.css";
-import "@fontsource/cairo/800.css";
-import "@fontsource/tajawal/400.css";
-import "@fontsource/tajawal/500.css";
-import "@fontsource/tajawal/700.css";
-import "@fontsource/noto-kufi-arabic/800.css";
-import "@fontsource/amiri/400.css";
-import "@fontsource/amiri/700.css";
-import "@fontsource/amiri-quran/400.css";
 import "./globals.css";
+import { fontVariables } from "./fonts";
 import { Providers } from "@/components/layout/Providers";
 
 export const metadata: Metadata = {
@@ -32,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={fontVariables} suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
       </body>

@@ -1,0 +1,45 @@
+# Project Status — Ghiras
+
+Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed**, no remote repository yet (local git only).
+
+## Implemented and tested (automated tests executed and passing)
+- Onboarding (5 steps + guest), local profiles, persistence in IndexedDB across reloads.
+- Reward engine with duplicate prevention (once / daily scopes), configured point values, no حسنات wording.
+- Garden: 7 levels at the specified thresholds, place/move/remove, watering, seasons, night; persists after reload.
+- Daily challenges (deterministic, 3 scored of distinct types + 1 offline); achievements; family challenge (2–6 players, age-adjusted pools and timers, no repeats); akhlaq scenarios with gentle feedback; quiz component; a full game (knowledge race) to the result screen.
+- Parents: export, corrupted/oversized/invalid import rejection, wipe and restore, profile deletion with confirmation.
+- Content pipeline: Zod validation, publication gate, production export leak scan (0 leaks); Quran text byte-for-byte verification.
+- PWA offline after first visit, offline fallback page (Chrome).
+- All 30 routes: status 200, Arabic RTL, visible h1, no console errors, no horizontal scroll at 360/390/430/768/1024/1440/1920 px (Chrome).
+- Accessibility: 0 serious/critical axe violations on 10 key pages; skip link; reduced-motion setting. Lighthouse accessibility 100 on 4 pages.
+- Results: Vitest 81/81, Playwright 45/45 (Chrome), typecheck and lint clean. Logs in `reports/`.
+
+## Implemented, not yet covered by automated tests (manually checked or unchecked)
+- 9 of the 10 games beyond loading (memory, ordering, map quest, etc. were exercised manually during development only).
+- Quran memorize/exercise/meanings/review modes, story reader flow, prayer/wudu lessons and ordering, adhkar counter.
+- Parent PIN, print layout, custom challenges, profile editing, favorites, settings other than motion.
+- Service-worker update banner (needs two deployed versions to test).
+- Firefox and WebKit: configured in Playwright and CI, **not run** here because the Playwright browser CDN is blocked in this container.
+- Real devices and screen readers (NVDA, VoiceOver, TalkBack).
+
+## Awaiting dependencies or owner decisions
+- GitHub repository: none attached. Code is committed locally only; pushing requires the owner's approval.
+- Deployment to Cloudflare Pages: guide ready (DEPLOYMENT.md); requires owner approval and account.
+- Quran recitation audio: no licensed source reachable/approved; UI states it is unavailable.
+- Code license choice and public contact address for privacy/security reports.
+- Confirm quranenc.com terms of use (package metadata says CC-BY-4.0, README says CC BY-SA 4.0; we follow BY-SA).
+
+## Awaiting scholarly review (blocks publication of religious content)
+All religious content is `pending_review`; production currently publishes **none** of it:
+Quran text (38 surahs) and meanings, 9 prayer + 3 wudu lessons, 10 stories, 24 adhkar, 89 religious questions, 90 religious game items, 18 akhlaq references. See docs/RELIGIOUS_CONTENT_REVIEW_REPORT.md and ISLAMIC_REVIEW_CHECKLIST.md.
+Consequence for a production build today: prayer, wudu, stories, adhkar and Quran pages show an honest "awaiting review" message, and most games have no content; akhlaq scenarios, 20 general questions and some game items are available.
+
+## Incomplete / known gaps
+- Visual regression snapshots are not set up.
+- Lighthouse mobile performance 82–88 (LCP ≈ 3.7–4.2 s simulated); further JS splitting would help.
+- CSP still allows `'unsafe-inline'` for Next's inline bootstrap scripts.
+- About 160 religious items cite "مصادر متعددة" and need precise references from the reviewer.
+
+## How to resume
+1. Read CLAUDE.md. 2. `pnpm install && pnpm verify`. 3. `pnpm e2e:build && PW_CHROME_CHANNEL=chrome PW_BROWSERS=chromium pnpm test:e2e`.
+Next tasks, in order: push to a repo when approved → run CI on all browsers → e2e coverage for remaining games and Quran modes → reviewer onboarding → deploy preview privately.

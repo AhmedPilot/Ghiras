@@ -20,11 +20,11 @@
   --color-sand: #f6ead0;
   --color-bark: #8a5a3b;
 
-  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
-  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
-  --font-kufi: "Noto Kufi Arabic", "Cairo", sans-serif;
-  --font-hadith: "Amiri", "Noto Naskh Arabic", serif;
-  --font-quran: "Amiri Quran", "Amiri", serif;
+  --font-display: var(--f-cairo-lat), var(--f-cairo-ar), system-ui, sans-serif;
+  --font-body: var(--f-tajawal-lat), var(--f-tajawal-ar), system-ui, sans-serif;
+  --font-kufi: var(--f-kufi), var(--f-cairo-ar), sans-serif;
+  --font-hadith: var(--f-amiri), "Noto Naskh Arabic", serif;
+  --font-quran: var(--f-amiri-quran), var(--f-amiri), serif;
 
   --radius-blob: 2rem;
   --shadow-soft: 0 6px 0 0 rgb(20 92 70 / 0.12), 0 14px 30px -12px rgb(20 92 70 / 0.25);
@@ -40,8 +40,8 @@
 }
 
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes sway {
   0%, 100% { transform: rotate(-2deg); }

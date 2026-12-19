@@ -72,7 +72,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         </div>
       ) : null}
       {waiting ? (
-        <div role="status" className="no-print fixed inset-x-3 bottom-24 z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-leaf-deep px-4 py-3 text-sm font-bold text-white shadow-lg lg:bottom-6" data-testid="update-banner">
+        <div role="status" className="no-print fixed inset-x-3 top-20 z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-leaf-deep px-4 py-3 text-sm font-bold text-white shadow-lg" data-testid="update-banner">
           <span>{t.app.updateReady}</span>
           <button type="button" className="min-h-12 rounded-xl bg-white px-4 font-extrabold text-leaf-deep" onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}>
             {t.app.updateNow}

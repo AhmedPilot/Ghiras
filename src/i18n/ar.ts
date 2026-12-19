@@ -11,6 +11,7 @@ export const ar = {
     back: "رجوع",
     close: "إغلاق",
     next: "التالي",
+    later: "لاحقاً",
     previous: "السابق",
     start: "ابدأ",
     continue: "متابعة",

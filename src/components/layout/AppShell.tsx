@@ -2,7 +2,7 @@
 import { Settings as SettingsIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/illustrations/Avatar";
 import { CategoryArt, type CategoryKey } from "@/components/illustrations/CategoryArt";
 import { LogoMark } from "@/components/illustrations/Logo";
@@ -18,6 +18,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
   const profile = useActiveProfile();
   const ready = useApp((s) => s.ready);
+  const [promptDismissed, setPromptDismissed] = useState(false);
+  const showPrompt = ready && !profile && !promptDismissed;
   const addActiveSeconds = useApp((s) => s.addActiveSeconds);
 
   // Estimated active learning time: counts 30s ticks only while the tab is visible.
@@ -98,9 +100,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           </ul>
         </nav>
         <main id="main" className="min-w-0 flex-1 py-4 sm:py-6">
-          {ready && !profile ? <GuestPrompt /> : null}
           {children}
+          {/* Space at the end of the page so the floating prompt never hides content (no layout shift above). */}
+          {showPrompt ? <div aria-hidden className="h-52 sm:h-36" /> : null}
         </main>
+        {showPrompt ? <GuestPrompt onDismiss={() => setPromptDismissed(true)} /> : null}
       </div>
 
       <nav aria-label={t.nav.bottomNav} className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-leaf/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
