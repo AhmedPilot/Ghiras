@@ -10,6 +10,7 @@
 | Counts cross-check | `quran-meta@7.1.0` (Hafs): 114 surahs, 6,236 ayahs |
 | Imported scope | Surah 1 and surahs 78–114 (38 surahs, 571 ayahs) plus the excerpt Ayat al-Kursi (2:255) |
 | Integrity | `pnpm quran:verify`: byte-for-byte comparison with the package, ayah counts and order, per-surah SHA-256 checksums recorded in `content/ar/quran/manifest.json` |
+| Package notice | npm now marks `quran-json@3.1.2` deprecated: "ships translations without redistribution rights and is unmaintained". Ghiras imports **only the Arabic text**, no translations. Before launch, re-import from a maintained, clearly licensed source (e.g. the author's current dataset or Tanzil) and re-run verification. |
 | Human verification | **Pending.** Production builds do not publish Quran text until a qualified reviewer verifies it against a printed mushaf. |
 
 Not used: text-to-speech for Quran. Quran audio is not included: the recitation sources we would use (e.g. everyayah.com) could not be reached from the build environment, and any recitation must have a license that allows redistribution. The UI states that recitation is unavailable.

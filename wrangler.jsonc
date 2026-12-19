@@ -1,0 +1,13 @@
+{
+  // Ghiras is a fully static export (out/). Deploy it as Workers static assets.
+  // This file also stops `wrangler deploy` from auto-configuring OpenNext,
+  // which is only needed for server-rendered Next.js apps.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghiras",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

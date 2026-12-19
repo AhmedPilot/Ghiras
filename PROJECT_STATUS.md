@@ -23,8 +23,9 @@ Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed
 - Real devices and screen readers (NVDA, VoiceOver, TalkBack).
 
 ## Awaiting dependencies or owner decisions
-- GitHub repository: none attached. Code is committed locally only; pushing requires the owner's approval.
-- Deployment to Cloudflare Pages: guide ready (DEPLOYMENT.md); requires owner approval and account.
+- GitHub repository: https://github.com/AhmedPilot/Ghiras (private), CI on push.
+- `quran-json@3.1.2` is now marked deprecated on npm (translations lack redistribution rights; we use only the Arabic text). Re-import from a maintained source before launch.
+- Deployment: the owner deploys to Cloudflare Workers static assets via `wrangler.jsonc` (DEPLOYMENT.md).
 - Quran recitation audio: no licensed source reachable/approved; UI states it is unavailable.
 - Code license choice and public contact address for privacy/security reports.
 - Confirm quranenc.com terms of use (package metadata says CC-BY-4.0, README says CC BY-SA 4.0; we follow BY-SA).

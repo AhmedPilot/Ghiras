@@ -1,4 +1,17 @@
-# Deployment (Cloudflare Pages)
+# Deployment (Cloudflare)
+
+## Cloudflare Workers (static assets) — current setup
+`wrangler.jsonc` deploys `out/` as Workers static assets (no server code). In the Workers project's build settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+
+Without `wrangler.jsonc`, `wrangler deploy` auto-detects Next.js and tries to set up OpenNext, which fails for a static export (`.next/standalone/... pages-manifest.json` not found). `public/_headers` is applied by Workers static assets too.
+
+## Cloudflare Pages (alternative)
 
 > Nothing has been deployed. Deploying publicly requires the project owner's explicit approval.
 
