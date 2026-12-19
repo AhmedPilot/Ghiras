@@ -3,6 +3,7 @@
  * Global app state (Zustand) with write-through persistence to IndexedDB.
  */
 import { create } from "zustand";
+import { levelForPoints } from "@/config/garden";
 import { achievements } from "@/content";
 import type { Achievement, AgeGroup } from "@/content/schema";
 import { evaluateAchievements } from "@/lib/achievements";
@@ -12,7 +13,7 @@ import { createProfile, resetProgress } from "@/lib/profile";
 import { applyAward, recordTopicResult, type AwardInput } from "@/lib/rewards";
 import { DEFAULT_SETTINGS, type FavoriteItem, type Profile, type RecentItem, type Settings, type ThemeKey } from "@/lib/types";
 
-export type Celebration = { id: number; points: number; achievements: Achievement[]; message?: string };
+export type Celebration = { id: number; points: number; achievements: Achievement[]; message?: string; levelUp?: string };
 
 type State = {
   ready: boolean;
@@ -159,7 +160,9 @@ export const useApp = create<State & Actions>((set, get) => {
       next = evald.profile;
       await get().updateProfile(p.id, () => next);
       if (!silent && (result.awarded || evald.unlocked.length)) {
-        set({ celebration: { id: ++celebrationSeq, points: result.points, achievements: evald.unlocked } });
+        const before = levelForPoints(p.points);
+        const after = levelForPoints(next.points);
+        set({ celebration: { id: ++celebrationSeq, points: result.points, achievements: evald.unlocked, levelUp: after.level > before.level ? after.name : undefined } });
       }
       return result.awarded;
     },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, levelForPoints, levelProgress, nextLevel } from "@/config/garden";
-import { isNight, moveItem, placeItem, removeItem, seasonFor, unlockedItems, waterGarden } from "@/features/garden/gardenLogic";
+import { GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, PALETTE_ITEMS, levelForPoints, levelProgress, nextLevel, plotsForLevel } from "@/config/garden";
+import { growthOf, grownCount, isNight, moveItem, openPlots, placeItem, removeItem, seasonFor, unlockedItems, waterPlant } from "@/features/garden/gardenLogic";
 import { createProfile } from "@/lib/profile";
 
 const kid = (points = 0) => ({ ...createProfile({ nickname: "علي", ageGroup: "buds", avatar: "sun" }), points });
@@ -27,7 +27,9 @@ describe("garden logic", () => {
     const lvl1 = unlockedItems(0);
     expect(lvl1.length).toBeGreaterThan(0);
     expect(lvl1.every((i) => i.unlockLevel === 1)).toBe(true);
-    expect(unlockedItems(5000)).toHaveLength(GARDEN_ITEMS.length);
+    expect(unlockedItems(5000)).toHaveLength(PALETTE_ITEMS.length);
+    expect(unlockedItems(5000).some((i) => i.visitor)).toBe(false);
+    expect(GARDEN_ITEMS.length).toBeGreaterThan(PALETTE_ITEMS.length);
   });
 
   it("places an unlocked item in an empty slot only", () => {
@@ -37,6 +39,13 @@ describe("garden logic", () => {
     expect(placeItem(p1, item, 3)).toBe(p1); // occupied
     expect(placeItem(p1, item, -1)).toBe(p1);
     expect(placeItem(p1, item, GARDEN_SLOTS)).toBe(p1);
+    expect(placeItem(p1, item, openPlots(0))).toBe(p1); // plot not open yet at level 1
+  });
+
+  it("opens plots with level: 6 at level 1, +3 per level, all 24 at level 7", () => {
+    expect([1, 2, 3, 4, 5, 6, 7].map(plotsForLevel)).toEqual([6, 9, 12, 15, 18, 21, 24]);
+    expect(openPlots(0)).toBe(6);
+    expect(openPlots(5000)).toBe(GARDEN_SLOTS);
   });
 
   it("refuses locked items", () => {
@@ -56,12 +65,45 @@ describe("garden logic", () => {
     expect(removeItem(p3, uid).garden.placed).toHaveLength(1);
   });
 
-  it("watering uses one can and plants never wilt without water", () => {
-    const p = { ...kid(), garden: { ...kid().garden, water: 2 } };
-    const w = waterGarden(p, 1000);
-    expect(w.garden.water).toBe(1);
-    const none = { ...kid(), garden: { ...kid().garden, water: 0 } };
-    expect(waterGarden(none)).toBe(none);
+  it("plants a seed that grows one stage per watering and keeps its type", () => {
+    const base = { ...kid(), garden: { ...kid().garden, water: 10 } };
+    let p = placeItem(base, "flower-orange", 0);
+    const plant = p.garden.placed[0];
+    expect(plant.stage).toBe(0);
+    expect(growthOf(plant)).toMatchObject({ stage: 0, growth: 3, grown: false, left: 3 });
+    const r1 = waterPlant(p, plant.uid, 1000);
+    expect(r1.result).toBe("grew");
+    expect(r1.profile.garden.water).toBe(9);
+    expect(r1.profile.garden.wateredAt[0]).toBe(1000);
+    p = r1.profile;
+    p = waterPlant(p, plant.uid).profile;
+    const r3 = waterPlant(p, plant.uid);
+    expect(r3.result).toBe("grownNow");
+    p = r3.profile;
+    expect(p.garden.placed[0].item).toBe("flower-orange"); // a flower stays a flower
+    const r4 = waterPlant(p, plant.uid);
+    expect(r4.result).toBe("alreadyGrown");
+    expect(r4.profile).toBe(p); // no water wasted
+    expect(p.garden.water).toBe(7);
+  });
+
+  it("needs water, and decorations do not take water", () => {
+    const dry = placeItem(kid(), "flower-purple", 1);
+    expect(waterPlant(dry, dry.garden.placed[0].uid).result).toBe("noWater");
+    const wet = { ...kid(), garden: { ...kid().garden, water: 2 } };
+    const deco = placeItem(wet, "stone", 2);
+    const r = waterPlant(deco, deco.garden.placed[0].uid);
+    expect(r.result).toBe("notPlant");
+    expect(r.profile.garden.water).toBe(2);
+    expect(waterPlant(wet, "nope").result).toBe("missing");
+  });
+
+  it("treats gardens saved before seeds existed as fully grown and counts grown items", () => {
+    const old = { ...kid(), garden: { ...kid().garden, placed: [{ uid: "a", item: "tree-round", slot: 0 }, { uid: "b", item: "butterfly", slot: 1 }] } };
+    expect(growthOf(old.garden.placed[0]).grown).toBe(true);
+    expect(grownCount(old)).toBe(2);
+    const seeded = placeItem(old, "flower-orange", 2);
+    expect(grownCount(seeded)).toBe(2);
   });
 
   it("derives season and night", () => {

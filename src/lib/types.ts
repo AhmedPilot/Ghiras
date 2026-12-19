@@ -2,7 +2,8 @@ import type { AgeGroup } from "@/content/schema";
 
 export type ThemeKey = "garden" | "sky" | "sunset";
 
-export type PlacedItem = { uid: string; item: string; slot: number };
+/** `stage` counts waterings a plant has had. Missing means fully grown (gardens saved before seeds existed). */
+export type PlacedItem = { uid: string; item: string; slot: number; stage?: number };
 
 export type GardenState = {
   placed: PlacedItem[];

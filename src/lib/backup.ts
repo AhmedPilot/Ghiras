@@ -30,7 +30,7 @@ const ProfileBackupSchema = z.object({
   favorites: z.array(z.object({ key: str(160), title: str(120), href: str(200).regex(/^\/[a-z0-9\-/]*$/i) })).max(500),
   achievements: z.record(str(64), num),
   garden: z.object({
-    placed: z.array(z.object({ uid: str(64), item: str(40), slot: z.number().int().min(0).max(200) })).max(200),
+    placed: z.array(z.object({ uid: str(64), item: str(40), slot: z.number().int().min(0).max(200), stage: z.number().int().min(0).max(20).optional() })).max(200),
     water: num.max(100000),
     wateredAt: z.record(z.string().regex(/^\d+$/), num),
     timeOfDay: z.enum(["auto", "day", "night"]),

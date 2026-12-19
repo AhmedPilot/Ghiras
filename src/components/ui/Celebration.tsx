@@ -1,4 +1,5 @@
 "use client";
+import { Droplets } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect } from "react";
 import { Nabta } from "@/components/illustrations/Nabta";
@@ -18,7 +19,7 @@ export function Celebration() {
   useEffect(() => {
     if (!c) return;
     playTone(c.achievements.length ? "celebrate" : "success", sound);
-    const timer = window.setTimeout(dismiss, c.achievements.length ? 6000 : 3200);
+    const timer = window.setTimeout(dismiss, c.achievements.length || c.levelUp ? 6500 : 4500);
     return () => window.clearTimeout(timer);
   }, [c, dismiss, sound]);
 
@@ -37,7 +38,13 @@ export function Celebration() {
           <Nabta mood="celebrating" className="h-20 w-20 shrink-0" />
           <div className="flex-1">
             <p className="text-lg font-extrabold text-leaf-deep">{c.points ? t.rewards.earned(c.points) : t.rewards.great}</p>
-            {c.points ? <p className="text-sm text-ink-soft">{t.rewards.water}</p> : null}
+            {c.points ? (
+              <p className="mt-1 flex items-start gap-1 font-bold text-[#1F5F8B]">
+                <Droplets className="mt-0.5 h-5 w-5 shrink-0 text-sky" aria-hidden />
+                {t.rewards.water}
+              </p>
+            ) : null}
+            {c.levelUp ? <p className="mt-1 font-extrabold text-leaf-deep">{t.rewards.levelUp(c.levelUp)}</p> : null}
             {c.achievements.map((a) => (
               <p key={a.id} className="mt-1 font-bold text-[#b07a00]">
                 {t.rewards.newAchievement} «{a.title}»

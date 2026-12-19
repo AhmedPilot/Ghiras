@@ -31,27 +31,54 @@ export function levelProgress(points: number): number {
 
 export type GardenItemKind = "tree" | "flower" | "butterfly" | "bird" | "pond" | "stone" | "path" | "fruit" | "bench" | "lantern";
 
-export type GardenItemDef = { id: string; kind: GardenItemKind; name: string; unlockLevel: number; color?: string };
+/**
+ * A garden item. Plants (`growth` set) are planted as a seed and grow one stage per watering
+ * until they reach `growth` waterings. A plant never changes type: a flower seed always becomes
+ * a flower and a tree seed always becomes a tree. Decorations have no `growth` and are placed
+ * ready-made. Visitors (butterflies, birds) are not placed by the child: they come by themselves
+ * when flowers bloom and trees grow (`visitor: true` keeps old saved ones displayable).
+ */
+export type GardenItemDef = {
+  id: string;
+  kind: GardenItemKind;
+  name: string;
+  unlockLevel: number;
+  color?: string;
+  /** Waterings needed to fully grow. Only plants have it. */
+  growth?: number;
+  visitor?: boolean;
+};
 
 export const GARDEN_ITEMS: GardenItemDef[] = [
-  { id: "flower-orange", kind: "flower", name: "زهرة برتقالية", unlockLevel: 1, color: "#FF9F68" },
-  { id: "flower-purple", kind: "flower", name: "زهرة بنفسجية", unlockLevel: 1, color: "#A78BFA" },
+  { id: "flower-orange", kind: "flower", name: "زهرة برتقالية", unlockLevel: 1, color: "#FF9F68", growth: 3 },
+  { id: "flower-purple", kind: "flower", name: "زهرة بنفسجية", unlockLevel: 1, color: "#A78BFA", growth: 3 },
   { id: "stone", kind: "stone", name: "حجر الزينة", unlockLevel: 1 },
-  { id: "flower-yellow", kind: "flower", name: "زهرة صفراء", unlockLevel: 2, color: "#FFD166" },
-  { id: "butterfly", kind: "butterfly", name: "فراشة", unlockLevel: 2, color: "#A78BFA" },
+  { id: "flower-yellow", kind: "flower", name: "زهرة صفراء", unlockLevel: 2, color: "#FFD166", growth: 3 },
   { id: "path", kind: "path", name: "ممر الحديقة", unlockLevel: 2 },
-  { id: "tree-round", kind: "tree", name: "شجرة مستديرة", unlockLevel: 3 },
-  { id: "bird", kind: "bird", name: "عصفور", unlockLevel: 3 },
-  { id: "butterfly-blue", kind: "butterfly", name: "فراشة زرقاء", unlockLevel: 3, color: "#74C9F4" },
+  { id: "tree-round", kind: "tree", name: "شجرة مستديرة", unlockLevel: 3, growth: 4 },
   { id: "pond", kind: "pond", name: "بركة صغيرة", unlockLevel: 4 },
-  { id: "fruit-tree", kind: "fruit", name: "شجرة مثمرة", unlockLevel: 4 },
+  { id: "fruit-tree", kind: "fruit", name: "شجرة مثمرة", unlockLevel: 4, growth: 5 },
   { id: "bench", kind: "bench", name: "مقعد خشبي", unlockLevel: 5 },
-  { id: "palm", kind: "tree", name: "نخلة", unlockLevel: 5 },
+  { id: "palm", kind: "tree", name: "نخلة", unlockLevel: 5, growth: 5 },
   { id: "lantern", kind: "lantern", name: "فانوس مضيء", unlockLevel: 6 },
-  { id: "flower-white", kind: "flower", name: "زهرة بيضاء", unlockLevel: 6, color: "#FFFFFF" },
-  { id: "tree-big", kind: "tree", name: "شجرة كبيرة", unlockLevel: 7 },
+  { id: "flower-white", kind: "flower", name: "زهرة بيضاء", unlockLevel: 6, color: "#FFFFFF", growth: 3 },
+  { id: "tree-big", kind: "tree", name: "شجرة كبيرة", unlockLevel: 7, growth: 6 },
+  // Visitors: never offered in the palette.
+  { id: "butterfly", kind: "butterfly", name: "فراشة", unlockLevel: 1, color: "#A78BFA", visitor: true },
+  { id: "butterfly-blue", kind: "butterfly", name: "فراشة زرقاء", unlockLevel: 1, color: "#74C9F4", visitor: true },
+  { id: "bird", kind: "bird", name: "عصفور", unlockLevel: 1, visitor: true },
 ];
+
+/** Items the child can choose from (seeds and decorations). */
+export const PALETTE_ITEMS = GARDEN_ITEMS.filter((i) => !i.visitor);
+
+export const isPlant = (def: GardenItemDef | undefined): def is GardenItemDef & { growth: number } => typeof def?.growth === "number";
 
 export const GARDEN_COLS = 6;
 export const GARDEN_ROWS = 4;
 export const GARDEN_SLOTS = GARDEN_COLS * GARDEN_ROWS;
+
+/** Plots open as the child learns: 6 at level 1, then 3 more per level, up to all 24. */
+export function plotsForLevel(level: number): number {
+  return Math.min(GARDEN_SLOTS, 6 + 3 * (Math.max(1, level) - 1));
+}

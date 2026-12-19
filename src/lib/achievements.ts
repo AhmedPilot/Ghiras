@@ -1,5 +1,6 @@
 import type { Achievement } from "@/content/schema";
 import { countCompleted } from "./rewards";
+import { grownCount } from "@/features/garden/gardenLogic";
 import type { Profile } from "./types";
 
 export function metricFor(profile: Profile, type: Achievement["rule"]["type"], now: Date = new Date()): number {
@@ -19,7 +20,7 @@ export function metricFor(profile: Profile, type: Achievement["rule"]["type"], n
     case "points":
       return profile.points;
     case "gardenItems":
-      return profile.garden.placed.length;
+      return grownCount(profile);
     case "challenges":
       return Object.values(profile.challengeLog).reduce((a, ids) => a + ids.length, 0);
     case "activeDaysInWeek": {

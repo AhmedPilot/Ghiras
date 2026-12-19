@@ -62,7 +62,7 @@
  {
   "id": "garden-owner",
   "title": "صاحب الحديقة",
-  "description": "زرعت 5 عناصر في حديقتك.",
+  "description": "أصبح في حديقتك 5 نباتات مكتملة النمو أو زينات.",
   "icon": "tree",
   "rule": {
    "type": "gardenItems",
