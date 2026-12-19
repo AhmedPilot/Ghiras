@@ -8,7 +8,7 @@ import type { QuranSurah, SurahNotes } from "@/content/schema";
 import { emptySurahProgress, review } from "@/lib/spaced";
 import { playTone } from "@/lib/sound";
 import { useActiveProfile, useApp } from "@/store/app";
-import { buildMissingWord, findSimilarAyahs } from "./quranUtils";
+import { buildMissingWord, type SimilarPair } from "./quranUtils";
 
 type Mode = "read" | "memorize" | "exercise" | "meanings" | "review";
 const MODES: { key: Mode; label: string }[] = [
@@ -27,7 +27,7 @@ function AyahNumber({ n }: { n: number }) {
   );
 }
 
-export function SurahView({ surah, notes, basmala, all, verified }: { surah: QuranSurah; notes: SurahNotes | null; basmala: string | null; all: QuranSurah[]; verified: boolean }) {
+export function SurahView({ surah, notes, basmala, similar, verified }: { surah: QuranSurah; notes: SurahNotes | null; basmala: string | null; similar: SimilarPair[]; verified: boolean }) {
   const profile = useActiveProfile();
   const update = useApp((s) => s.updateProfile);
   const award = useApp((s) => s.award);
@@ -53,7 +53,6 @@ export function SurahView({ surah, notes, basmala, all, verified }: { surah: Qur
     void addRecent({ key: `quran:${surah.number}`, title: `سورة ${surah.nameAr}`, href });
   }, [addRecent, surah, href]);
 
-  const similar = useMemo(() => findSimilarAyahs(surah, all), [surah, all]);
   const exercise = useMemo(() => {
     let s = exSeed * 9301 + surah.number * 49297;
     const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
@@ -303,7 +302,8 @@ export function SurahView({ surah, notes, basmala, all, verified }: { surah: Qur
 
       <p className="text-center text-xs text-ink-soft">
         <BookmarkPlus className="me-1 inline h-3 w-3" aria-hidden />
-        النص القرآني من مصدر موثّق دون أي تعديل • {surah.sourceId}@{surah.sourceVersion}
+        النص القرآني بالرسم العثماني من موسوعة القرآن الكريم (quranenc.com)، منقول دون أي تعديل.{" "}
+        <a href="/sources/" className="underline">المصادر</a>
       </p>
     </div>
   );

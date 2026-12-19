@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/layout/PageHeader";
 import type { QuranSurah, SurahNotes } from "@/content/schema";
 import { SurahView } from "@/features/quran/SurahView";
+import { findSimilarAyahs } from "@/features/quran/quranUtils";
 import notesJson from "@/generated/quran-notes.json";
 import sourceJson from "@/generated/quran-source.json";
 import surahsJson from "@/generated/quran-surahs.json";
@@ -39,7 +40,7 @@ export default async function SurahPage({ params }: { params: Promise<{ surah: s
   return (
     <>
       <PageHeader title="" back={{ href: "/quran/", label: "قرآني" }} />
-      <SurahView surah={surah} notes={notes.find((x) => x.surah === surah.number) ?? null} basmala={basmala} all={surahs} verified={sourceJson.humanVerification.status === "verified"} />
+      <SurahView surah={surah} notes={notes.find((x) => x.surah === surah.number) ?? null} basmala={basmala} similar={findSimilarAyahs(surah, surahs)} verified={sourceJson.humanVerification.status === "verified"} />
     </>
   );
 }

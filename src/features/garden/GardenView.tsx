@@ -169,7 +169,7 @@ export function GardenView() {
                 <Droplets className="h-6 w-6 text-sky" aria-hidden />
                 {t.garden.water}: <Num value={g.water} />
               </span>
-              <Button size="sm" onClick={water} disabled={!profile} data-testid="water-button">
+              <Button size="sm" onClick={water} disabled={!profile} className="whitespace-nowrap" data-testid="water-button">
                 {t.garden.waterAction}
               </Button>
             </div>
