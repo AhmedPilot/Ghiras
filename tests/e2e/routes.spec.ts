@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 import { collectErrors, noHorizontalScroll, ROUTES, startAsGuest } from "./helpers";
 
 test.describe("@layout every route", () => {
+  // The service worker is covered by offline.spec.ts. Here it is blocked because Firefox logs every
+  // prefetch that a fast page.goto aborts mid-flight as a service-worker console error.
+  test.use({ serviceWorkers: "block" });
   test("loads, is Arabic RTL, has one h1, no errors and no horizontal scroll", async ({ page }) => {
     test.setTimeout(180_000);
     const errors = collectErrors(page);
