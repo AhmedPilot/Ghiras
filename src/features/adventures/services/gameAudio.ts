@@ -9,14 +9,32 @@
  * No background music. Effects are short synthesised sounds (water, pop, chime, steps).
  */
 import { AudioQueue, PRIORITY, type Line, type Priority } from "./audioQueue";
+import recordedJson from "./recorded.json";
 
 type Effect =
   "pop" | "chime" | "soft" | "step" | "water" | "whoosh" | "sparkle" | "bird";
 
 export type CaptionListener = (line: Line | null) => void;
 
-/** Recorded narration available on disk (none yet: the recording script is in ARABIC_VOICE_RECORDING_SCRIPT.csv). */
-const RECORDED: Record<string, string> = {};
+/**
+ * Recorded narration keyed by the exact spoken text (filled from recordings made with
+ * docs/games/ARABIC_VOICE_RECORDING_SCRIPT.csv). Empty until recordings exist.
+ */
+const RECORDED: Record<string, string> = recordedJson;
+
+/** Prefers natural/neural Arabic voices (Google, Microsoft, Apple enhanced), then any Arabic voice. */
+function bestArabicVoice(): SpeechSynthesisVoice | undefined {
+  const score = (v: SpeechSynthesisVoice) =>
+    (/natural|neural|online|premium|enhanced|google/i.test(v.name) ? 10 : 0) +
+    (/salma|zariyah|laila|mariam|hoda|amina|fatima|sana|female/i.test(v.name)
+      ? 3
+      : 0) +
+    (/ar-(eg|sa)/i.test(v.lang) ? 1 : 0);
+  return window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().startsWith("ar"))
+    .sort((a, b) => score(b) - score(a))[0];
+}
 /** Verified, licensed human Adhan recordings (none yet: listed as a release dependency). */
 export const ADHAN_RECORDINGS: Partial<Record<"fajr" | "standard", string>> =
   {};
@@ -241,7 +259,7 @@ class GameAudioService {
       this.emit(null);
       done();
     };
-    const recorded = RECORDED[line.id];
+    const recorded = RECORDED[line.text];
     if (recorded && this.voiceOn) {
       const a = new Audio(recorded);
       this.el = a;
@@ -268,12 +286,14 @@ class GameAudioService {
     }
     const u = new SpeechSynthesisUtterance(line.text);
     u.lang = "ar-SA";
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang.toLowerCase().startsWith("ar"));
-    if (voice) u.voice = voice;
-    u.rate = 0.85;
-    u.pitch = 1.05;
+    const voice = bestArabicVoice();
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    }
+    // Slower and a little higher: clearer for young children.
+    u.rate = 0.78;
+    u.pitch = 1.3;
     let ended = false;
     const end = () => {
       if (ended) return;
