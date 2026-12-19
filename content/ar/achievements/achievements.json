@@ -1,0 +1,122 @@
+[
+ {
+  "id": "first-step",
+  "title": "أول خطوة",
+  "description": "أكملت أول نشاط تعليمي.",
+  "icon": "sprout",
+  "rule": {
+   "type": "activities",
+   "threshold": 1
+  }
+ },
+ {
+  "id": "knowledge-lover",
+  "title": "محب المعرفة",
+  "description": "أكملت 10 أنشطة تعليمية.",
+  "icon": "book",
+  "rule": {
+   "type": "activities",
+   "threshold": 10
+  }
+ },
+ {
+  "id": "story-friend",
+  "title": "صديق القصص",
+  "description": "قرأت 3 قصص كاملة.",
+  "icon": "story",
+  "rule": {
+   "type": "stories",
+   "threshold": 3
+  }
+ },
+ {
+  "id": "puzzle-hero",
+  "title": "بطل الألغاز",
+  "description": "أكملت 5 ألعاب.",
+  "icon": "puzzle",
+  "rule": {
+   "type": "games",
+   "threshold": 5
+  }
+ },
+ {
+  "id": "akhlaq-explorer",
+  "title": "مستكشف الأخلاق",
+  "description": "جربت 5 مواقف من «ماذا تفعل لو؟».",
+  "icon": "heart",
+  "rule": {
+   "type": "scenarios",
+   "threshold": 5
+  }
+ },
+ {
+  "id": "little-reader",
+  "title": "القارئ الصغير",
+  "description": "أتممت قراءة 3 سور.",
+  "icon": "quran",
+  "rule": {
+   "type": "quran",
+   "threshold": 3
+  }
+ },
+ {
+  "id": "garden-owner",
+  "title": "صاحب الحديقة",
+  "description": "زرعت 5 عناصر في حديقتك.",
+  "icon": "tree",
+  "rule": {
+   "type": "gardenItems",
+   "threshold": 5
+  }
+ },
+ {
+  "id": "week-creator",
+  "title": "مبدع الأسبوع",
+  "description": "تعلمت في 4 أيام مختلفة خلال أسبوع.",
+  "icon": "star",
+  "rule": {
+   "type": "activeDaysInWeek",
+   "threshold": 4
+  }
+ },
+ {
+  "id": "lesson-learner",
+  "title": "تلميذ نجيب",
+  "description": "أكملت 5 دروس عن الصلاة والوضوء.",
+  "icon": "mosque",
+  "rule": {
+   "type": "lessons",
+   "threshold": 5
+  }
+ },
+ {
+  "id": "challenge-champ",
+  "title": "بطل التحديات",
+  "description": "أكملت 5 تحديات يومية.",
+  "icon": "target",
+  "rule": {
+   "type": "challenges",
+   "threshold": 5
+  }
+ },
+ {
+  "id": "hundred-points",
+  "title": "مئة نقطة تعلم",
+  "description": "جمعت 100 نقطة تعلم.",
+  "icon": "sparkle",
+  "rule": {
+   "type": "points",
+   "threshold": 100
+  }
+ },
+ {
+  "id": "palm-grower",
+  "title": "زارع النخيل",
+  "description": "وصلت حديقتك إلى مستوى النخلة (1500 نقطة).",
+  "icon": "palm",
+  "rule": {
+   "type": "points",
+   "threshold": 1500
+  }
+ }
+]

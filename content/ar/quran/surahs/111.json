@@ -1,0 +1,32 @@
+{
+ "number": 111,
+ "nameAr": "المسد",
+ "transliteration": "Al-Masad",
+ "revelation": "meccan",
+ "ayahCount": 5,
+ "sourceId": "quranenc-uthmani-via-quran-json",
+ "sourceVersion": "3.1.2",
+ "checksum": "5d54d9bfe28e9fdcfb5b1127bfef42c134a1520aad44e4b2b0049c4134bb53d4",
+ "ayahs": [
+  {
+   "n": 1,
+   "text": "تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ"
+  },
+  {
+   "n": 2,
+   "text": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ"
+  },
+  {
+   "n": 3,
+   "text": "سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ"
+  },
+  {
+   "n": 4,
+   "text": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ"
+  },
+  {
+   "n": 5,
+   "text": "فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ"
+  }
+ ]
+}

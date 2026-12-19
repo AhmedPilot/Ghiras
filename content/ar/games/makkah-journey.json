@@ -1,0 +1,226 @@
+[
+ {
+  "id": "journey-1",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 1,
+  "title": "الميقات والإحرام",
+  "place": "الميقات",
+  "content": "يبدأ الحاج أو المعتمر رحلته من الميقات، فيلبس ملابس الإحرام وينوي، ويقول: لبيك اللهم لبيك.",
+  "question": {
+   "prompt": "ماذا يقول الحاج بعد الإحرام؟",
+   "options": [
+    "لبيك اللهم لبيك",
+    "سبحان ربي العظيم",
+    "غفرانك"
+   ],
+   "answerIndex": 0,
+   "explanation": "التلبية: لبيك اللهم لبيك."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (1549)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-2",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 2,
+  "title": "الطواف",
+  "place": "الكعبة المشرفة",
+  "content": "يطوف المعتمر حول الكعبة سبعة أشواط، ويجعل الكعبة عن يساره.",
+  "question": {
+   "prompt": "كم شوطاً يطوف المعتمر حول الكعبة؟",
+   "options": [
+    "سبعة",
+    "ثلاثة",
+    "عشرة"
+   ],
+   "answerIndex": 0,
+   "explanation": "الطواف سبعة أشواط."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (1218)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-3",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 3,
+  "title": "ماء زمزم",
+  "place": "بئر زمزم",
+  "content": "يشرب الحجاج والمعتمرون من ماء زمزم المبارك.",
+  "question": {
+   "prompt": "ما اسم الماء المبارك في المسجد الحرام؟",
+   "options": [
+    "زمزم",
+    "النيل",
+    "الفرات"
+   ],
+   "answerIndex": 0,
+   "explanation": "ماء زمزم."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (2473)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-4",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 4,
+  "title": "السعي",
+  "place": "الصفا والمروة",
+  "content": "يسعى المعتمر بين جبلي الصفا والمروة سبعة أشواط، تذكراً لسعي هاجر.",
+  "question": {
+   "prompt": "بين أي جبلين يكون السعي؟",
+   "options": [
+    "الصفا والمروة",
+    "أحد وثور",
+    "عرفات ومنى"
+   ],
+   "answerIndex": 0,
+   "explanation": "السعي بين الصفا والمروة."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة البقرة: 158",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-5",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 5,
+  "title": "الحلق أو التقصير",
+  "place": "مكة المكرمة",
+  "content": "بعد السعي يحلق المعتمر رأسه أو يقصّر، وبذلك تنتهي العمرة.",
+  "question": {
+   "prompt": "بماذا تنتهي العمرة؟",
+   "options": [
+    "الحلق أو التقصير",
+    "الطواف",
+    "الإحرام"
+   ],
+   "answerIndex": 0,
+   "explanation": "تنتهي العمرة بالحلق أو التقصير."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (1691)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-6",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 6,
+  "title": "يوم عرفة",
+  "place": "جبل عرفات",
+  "content": "في الحج يقف الحجاج في عرفة يوم التاسع من ذي الحجة، وهو ركن الحج الأعظم.",
+  "question": {
+   "prompt": "في أي يوم يقف الحجاج بعرفة؟",
+   "options": [
+    "التاسع من ذي الحجة",
+    "الأول من رمضان",
+    "العاشر من محرم"
+   ],
+   "answerIndex": 0,
+   "explanation": "يوم عرفة هو التاسع من ذي الحجة."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سنن الترمذي (889) «الحج عرفة»",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "journey-7",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 7,
+  "title": "منى ورمي الجمرات",
+  "place": "منى",
+  "content": "يبيت الحجاج في منى ويرمون الجمرات بالحصى الصغيرة.",
+  "question": {
+   "prompt": "أين يرمي الحجاج الجمرات؟",
+   "options": [
+    "في منى",
+    "في المدينة",
+    "في الطائف"
+   ],
+   "answerIndex": 0,
+   "explanation": "رمي الجمرات في منى."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (1297)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

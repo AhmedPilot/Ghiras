@@ -1,0 +1,330 @@
+[
+ {
+  "id": "name-01",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "الرحمن",
+  "meaning": "الذي وسعت رحمته كل شيء",
+  "ayahRef": "سورة الفاتحة: 3",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الفاتحة: 3؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-02",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "الرحيم",
+  "meaning": "كثير الرحمة بعباده المؤمنين",
+  "ayahRef": "سورة الفاتحة: 3",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الفاتحة: 3؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-03",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "الملك",
+  "meaning": "مالك كل شيء والمتصرف فيه",
+  "ayahRef": "سورة الحشر: 23",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الحشر: 23؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-04",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "القدوس",
+  "meaning": "المنزّه عن كل نقص",
+  "ayahRef": "سورة الحشر: 23",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الحشر: 23؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-05",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "السلام",
+  "meaning": "السالم من كل عيب، ومنه السلام",
+  "ayahRef": "سورة الحشر: 23",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الحشر: 23؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-06",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "name": "الخالق",
+  "meaning": "الذي أوجد كل شيء",
+  "ayahRef": "سورة الحشر: 24",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الحشر: 24؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-07",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "الرزاق",
+  "meaning": "الذي يرزق جميع المخلوقات",
+  "ayahRef": "سورة الذاريات: 58",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الذاريات: 58؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-08",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "العليم",
+  "meaning": "الذي يعلم كل شيء",
+  "ayahRef": "سورة البقرة: 32",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة البقرة: 32؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-09",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "السميع",
+  "meaning": "الذي يسمع كل صوت",
+  "ayahRef": "سورة البقرة: 127",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة البقرة: 127؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-10",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "البصير",
+  "meaning": "الذي يرى كل شيء",
+  "ayahRef": "سورة الإسراء: 1",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الإسراء: 1؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-11",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "الغفور",
+  "meaning": "الذي يغفر الذنوب",
+  "ayahRef": "سورة البقرة: 173",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة البقرة: 173؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-12",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "name": "الكريم",
+  "meaning": "كثير الخير والعطاء",
+  "ayahRef": "سورة الانفطار: 6",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الانفطار: 6؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-13",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "name": "الحكيم",
+  "meaning": "الذي يضع كل شيء في موضعه",
+  "ayahRef": "سورة البقرة: 32",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة البقرة: 32؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-14",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "name": "الودود",
+  "meaning": "الذي يحب عباده الصالحين ويحبونه",
+  "ayahRef": "سورة البروج: 14",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة البروج: 14؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-15",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "name": "اللطيف",
+  "meaning": "الرفيق بعباده العالم بدقائق الأمور",
+  "ayahRef": "سورة الملك: 14",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة الملك: 14؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "name-16",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "name": "الشكور",
+  "meaning": "الذي يثيب على العمل القليل بالكثير",
+  "ayahRef": "سورة فاطر: 30",
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وكتب التفسير",
+  "sourceReference": "سورة فاطر: 30؛ والمعاني مقتبسة من كتب شرح الأسماء الحسنى",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

@@ -1,0 +1,2781 @@
+[
+ {
+  "id": "q-001",
+  "category": "pillars",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "كم عدد أركان الإسلام؟",
+  "options": [
+   "ثلاثة",
+   "خمسة",
+   "سبعة"
+  ],
+  "answerIndex": 1,
+  "explanation": "أركان الإسلام خمسة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (8)، صحيح مسلم (16)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-002",
+  "category": "pillars",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما أول ركن من أركان الإسلام؟",
+  "options": [
+   "الصلاة",
+   "الشهادتان",
+   "الصوم"
+  ],
+  "answerIndex": 1,
+  "explanation": "أول الأركان شهادة أن لا إله إلا الله وأن محمداً رسول الله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (8)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-003",
+  "category": "pillars",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "في أي شهر يصوم المسلمون؟",
+  "options": [
+   "رمضان",
+   "شعبان",
+   "رجب"
+  ],
+  "answerIndex": 0,
+  "explanation": "يصوم المسلمون شهر رمضان.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 185",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-004",
+  "category": "pillars",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "أين يؤدي المسلمون فريضة الحج؟",
+  "options": [
+   "مكة المكرمة",
+   "القدس",
+   "المدينة المنورة"
+  ],
+  "answerIndex": 0,
+  "explanation": "الحج إلى بيت الله الحرام في مكة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة آل عمران: 97",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-005",
+  "category": "pillars",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "الزكاة هي الركن ... من أركان الإسلام.",
+  "options": [
+   "الثاني",
+   "الثالث",
+   "الخامس"
+  ],
+  "answerIndex": 1,
+  "explanation": "ترتيب الأركان: الشهادتان، الصلاة، الزكاة، الصوم، الحج.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (8)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-006",
+  "category": "pillars",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كم عدد أركان الإيمان؟",
+  "options": [
+   "أربعة",
+   "ستة",
+   "عشرة"
+  ],
+  "answerIndex": 1,
+  "explanation": "أركان الإيمان ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح مسلم (8)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-007",
+  "category": "pillars",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "لمن تُعطى الزكاة؟",
+  "options": [
+   "للمحتاجين ومن ذكرهم الله في القرآن",
+   "للأغنياء فقط",
+   "لأي أحد"
+  ],
+  "answerIndex": 0,
+  "explanation": "بيّن الله مصارف الزكاة في سورة التوبة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة التوبة: 60",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-008",
+  "category": "pillars",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما الحج المبرور؟",
+  "options": [
+   "الحج الذي لا معصية فيه",
+   "الحج السريع",
+   "الحج بلا إحرام"
+  ],
+  "answerIndex": 0,
+  "explanation": "الحج المبرور ليس له جزاء إلا الجنة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (1773)، صحيح مسلم (1349)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-009",
+  "category": "pillars",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "متى يفطر الصائم في رمضان؟",
+  "options": [
+   "عند غروب الشمس",
+   "عند الظهر",
+   "عند الفجر"
+  ],
+  "answerIndex": 0,
+  "explanation": "يفطر الصائم عند غروب الشمس.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 187",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-010",
+  "category": "pillars",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نسمي العيد الذي يأتي بعد رمضان؟",
+  "options": [
+   "عيد الفطر",
+   "عيد الأضحى",
+   "يوم عرفة"
+  ],
+  "answerIndex": 0,
+  "explanation": "عيد الفطر يأتي بعد صيام رمضان.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (1990)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-011",
+  "category": "prayer",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "كم عدد الصلوات المفروضة في اليوم؟",
+  "options": [
+   "ثلاث",
+   "خمس",
+   "ست"
+  ],
+  "answerIndex": 1,
+  "explanation": "الصلوات المفروضة خمس.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (349)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-012",
+  "category": "prayer",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما الصلاة التي نصليها قبل شروق الشمس؟",
+  "options": [
+   "الفجر",
+   "العصر",
+   "العشاء"
+  ],
+  "answerIndex": 0,
+  "explanation": "صلاة الفجر قبل الشروق.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "إجماع المسلمين",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-013",
+  "category": "prayer",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "كم ركعة في صلاة الظهر؟",
+  "options": [
+   "ركعتان",
+   "ثلاث",
+   "أربع"
+  ],
+  "answerIndex": 2,
+  "explanation": "صلاة الظهر أربع ركعات.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "إجماع المسلمين",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-014",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كم ركعة في صلاة العشاء؟",
+  "options": [
+   "ثلاث",
+   "أربع",
+   "خمس"
+  ],
+  "answerIndex": 1,
+  "explanation": "صلاة العشاء أربع ركعات.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "إجماع المسلمين",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-015",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول عند الرفع من الركوع؟",
+  "options": [
+   "سمع الله لمن حمده",
+   "سبحان ربي الأعلى",
+   "السلام عليكم"
+  ],
+  "answerIndex": 0,
+  "explanation": "نقول: سمع الله لمن حمده، ربنا ولك الحمد.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (789)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-016",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "على كم عضو نسجد؟",
+  "options": [
+   "خمسة",
+   "سبعة",
+   "ثلاثة"
+  ],
+  "answerIndex": 1,
+  "explanation": "نسجد على سبعة أعظم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (812)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-017",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي نقرؤها في كل ركعة؟",
+  "options": [
+   "الفاتحة",
+   "الإخلاص",
+   "الناس"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا صلاة لمن لم يقرأ بفاتحة الكتاب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (756)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-018",
+  "category": "prayer",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "كم مجموع ركعات الفرائض في اليوم والليلة؟",
+  "options": [
+   "خمس عشرة",
+   "سبع عشرة",
+   "عشرون"
+  ],
+  "answerIndex": 1,
+  "explanation": "2+4+4+3+4 = 17 ركعة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "إجماع المسلمين",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-019",
+  "category": "prayer",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "كم عدد ركعات السنن الرواتب؟",
+  "options": [
+   "عشر",
+   "اثنتا عشرة",
+   "ثماني"
+  ],
+  "answerIndex": 1,
+  "explanation": "من صلى اثنتي عشرة ركعة بُني له بيت في الجنة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح مسلم (728)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-020",
+  "category": "prayer",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "إلى أين نتجه في الصلاة؟",
+  "options": [
+   "القبلة",
+   "الشرق دائماً",
+   "الشمس"
+  ],
+  "answerIndex": 0,
+  "explanation": "نستقبل القبلة وهي الكعبة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 144",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-021",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نسمي النداء الذي يعلن دخول وقت الصلاة؟",
+  "options": [
+   "الإقامة",
+   "الأذان",
+   "الخطبة"
+  ],
+  "answerIndex": 1,
+  "explanation": "الأذان إعلام بدخول الوقت.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سنن أبي داود (499)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-022",
+  "category": "prayer",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما الجملة التي تُزاد في أذان الفجر؟",
+  "options": [
+   "الصلاة خير من النوم",
+   "قد قامت الصلاة",
+   "حي على الفلاح"
+  ],
+  "answerIndex": 0,
+  "explanation": "يُزاد في أذان الفجر: الصلاة خير من النوم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سنن أبي داود (500)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-023",
+  "category": "prayer",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "أي يوم من أيام الأسبوع فيه صلاة الجمعة؟",
+  "options": [
+   "الخميس",
+   "الجمعة",
+   "السبت"
+  ],
+  "answerIndex": 1,
+  "explanation": "صلاة الجمعة يوم الجمعة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الجمعة: 9",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-024",
+  "category": "prayer",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "بماذا تبدأ الصلاة؟",
+  "options": [
+   "تكبيرة الإحرام",
+   "التسليم",
+   "التشهد"
+  ],
+  "answerIndex": 0,
+  "explanation": "تحريمها التكبير وتحليلها التسليم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سنن أبي داود (61)، سنن الترمذي (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-025",
+  "category": "wudu",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا نفعل قبل الصلاة لنكون طاهرين؟",
+  "options": [
+   "نتوضأ",
+   "نأكل",
+   "نركض"
+  ],
+  "answerIndex": 0,
+  "explanation": "الوضوء قبل الصلاة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح مسلم (224)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-026",
+  "category": "wudu",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "بأي يد نبدأ في الغسل؟",
+  "options": [
+   "اليمنى",
+   "اليسرى",
+   "لا يهم أبداً"
+  ],
+  "answerIndex": 0,
+  "explanation": "يُستحب التيامن في الطهور.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (168)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-027",
+  "category": "wudu",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "إلى أين نغسل اليدين في الوضوء؟",
+  "options": [
+   "إلى المرفقين",
+   "إلى الرسغ فقط",
+   "إلى الكتف"
+  ],
+  "answerIndex": 0,
+  "explanation": "﴿وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ﴾",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة المائدة: 6",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-028",
+  "category": "wudu",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "إلى أين نغسل الرجلين؟",
+  "options": [
+   "إلى الكعبين",
+   "إلى الركبتين",
+   "الأصابع فقط"
+  ],
+  "answerIndex": 0,
+  "explanation": "﴿وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة المائدة: 6",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-029",
+  "category": "wudu",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "في أي سورة ذُكرت أعضاء الوضوء؟",
+  "options": [
+   "المائدة",
+   "البقرة",
+   "يس"
+  ],
+  "answerIndex": 0,
+  "explanation": "ذُكرت في سورة المائدة الآية 6.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة المائدة: 6",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-030",
+  "category": "wudu",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول بعد الوضوء؟",
+  "options": [
+   "الشهادتين",
+   "سبحان ربي العظيم",
+   "آمين"
+  ],
+  "answerIndex": 0,
+  "explanation": "نقول: أشهد أن لا إله إلا الله... وأشهد أن محمداً عبده ورسوله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح مسلم (234)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-031",
+  "category": "wudu",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "content": "هل نسرف في الماء عند الوضوء؟",
+  "options": [
+   "نعم",
+   "لا، نستخدم ما نحتاجه"
+  ],
+  "answerIndex": 1,
+  "explanation": "لا نسرف في الماء.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (201)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-032",
+  "category": "wudu",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "كم مرة نمسح الرأس في الوضوء؟",
+  "options": [
+   "مرة",
+   "مرتان",
+   "ثلاث"
+  ],
+  "answerIndex": 0,
+  "explanation": "مسح الرأس مرة واحدة كما في صفة وضوء النبي ﷺ.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (185)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-033",
+  "category": "quran",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما أول سورة في المصحف؟",
+  "options": [
+   "الفاتحة",
+   "البقرة",
+   "الناس"
+  ],
+  "answerIndex": 0,
+  "explanation": "الفاتحة أول سورة في المصحف.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "ترتيب المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-034",
+  "category": "quran",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما آخر سورة في المصحف؟",
+  "options": [
+   "الناس",
+   "الفلق",
+   "الإخلاص"
+  ],
+  "answerIndex": 0,
+  "explanation": "سورة الناس آخر سورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "ترتيب المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-035",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كم عدد سور القرآن الكريم؟",
+  "options": [
+   "100",
+   "114",
+   "120"
+  ],
+  "answerIndex": 1,
+  "explanation": "عدد سور القرآن 114 سورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "ترتيب المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-036",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كم عدد آيات سورة الفاتحة؟",
+  "options": [
+   "خمس",
+   "سبع",
+   "عشر"
+  ],
+  "answerIndex": 1,
+  "explanation": "سورة الفاتحة سبع آيات.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الحجر: 87",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-037",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي تعدل ثلث القرآن؟",
+  "options": [
+   "الإخلاص",
+   "الكوثر",
+   "العصر"
+  ],
+  "answerIndex": 0,
+  "explanation": "قل هو الله أحد تعدل ثلث القرآن.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (5013)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-038",
+  "category": "quran",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما أقصر سورة في القرآن؟",
+  "options": [
+   "الكوثر",
+   "البقرة",
+   "يس"
+  ],
+  "answerIndex": 0,
+  "explanation": "سورة الكوثر أقصر سورة، وآياتها ثلاث.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "ترتيب المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-039",
+  "category": "quran",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما أطول سورة في القرآن؟",
+  "options": [
+   "البقرة",
+   "آل عمران",
+   "النساء"
+  ],
+  "answerIndex": 0,
+  "explanation": "سورة البقرة أطول سورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "ترتيب المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-040",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "على من نزل القرآن الكريم؟",
+  "options": [
+   "سيدنا محمد ﷺ",
+   "سيدنا موسى",
+   "سيدنا عيسى"
+  ],
+  "answerIndex": 0,
+  "explanation": "نزل القرآن على النبي محمد ﷺ.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الفرقان: 1",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-041",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "في أي شهر بدأ نزول القرآن؟",
+  "options": [
+   "رمضان",
+   "محرم",
+   "ذو الحجة"
+  ],
+  "answerIndex": 0,
+  "explanation": "﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 185",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-042",
+  "category": "quran",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "كم عدد أجزاء القرآن الكريم؟",
+  "options": [
+   "عشرون",
+   "ثلاثون",
+   "أربعون"
+  ],
+  "answerIndex": 1,
+  "explanation": "القرآن ثلاثون جزءاً.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "تقسيم المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-043",
+  "category": "quran",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما اسم الجزء الثلاثين من القرآن؟",
+  "options": [
+   "جزء عمّ",
+   "جزء تبارك",
+   "جزء قد سمع"
+  ],
+  "answerIndex": 0,
+  "explanation": "الجزء الثلاثون يُسمى جزء عمّ.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "تقسيم المصحف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-044",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي تبدأ بـ ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾؟",
+  "options": [
+   "الفلق",
+   "الناس",
+   "الإخلاص"
+  ],
+  "answerIndex": 0,
+  "explanation": "هذه بداية سورة الفلق.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الفلق: 1",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-045",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي تبدأ بـ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾؟",
+  "options": [
+   "الإخلاص",
+   "الكافرون",
+   "الفلق"
+  ],
+  "answerIndex": 0,
+  "explanation": "هذه بداية سورة الإخلاص.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الإخلاص: 1",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-046",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي ذكر فيها الفيل؟",
+  "options": [
+   "الفيل",
+   "البقرة",
+   "النمل"
+  ],
+  "answerIndex": 0,
+  "explanation": "سورة الفيل تحكي قصة أصحاب الفيل.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الفيل",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-047",
+  "category": "quran",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما السورة التي ذكرت قريشاً ورحلتي الشتاء والصيف؟",
+  "options": [
+   "قريش",
+   "الماعون",
+   "الكوثر"
+  ],
+  "answerIndex": 0,
+  "explanation": "سورة قريش.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة قريش",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-048",
+  "category": "prophets",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "من أول نبي؟",
+  "options": [
+   "آدم",
+   "نوح",
+   "إبراهيم"
+  ],
+  "answerIndex": 0,
+  "explanation": "آدم عليه السلام أول الأنبياء وأبو البشر.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 31",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-049",
+  "category": "prophets",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "من النبي الذي بنى السفينة؟",
+  "options": [
+   "نوح",
+   "يونس",
+   "موسى"
+  ],
+  "answerIndex": 0,
+  "explanation": "صنع نوح السفينة بأمر الله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة هود: 37",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-050",
+  "category": "prophets",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "من النبي الذي التقمه الحوت؟",
+  "options": [
+   "يونس",
+   "يوسف",
+   "أيوب"
+  ],
+  "answerIndex": 0,
+  "explanation": "يونس عليه السلام التقمه الحوت.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الصافات: 142",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-051",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من النبي الذي جعل الله النار عليه برداً وسلاماً؟",
+  "options": [
+   "إبراهيم",
+   "إسماعيل",
+   "سليمان"
+  ],
+  "answerIndex": 0,
+  "explanation": "إبراهيم عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الأنبياء: 69",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-052",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من النبي الذي فهم كلام النملة؟",
+  "options": [
+   "سليمان",
+   "داود",
+   "موسى"
+  ],
+  "answerIndex": 0,
+  "explanation": "سليمان عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة النمل: 18-19",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-053",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من النبي الذي شق الله له البحر؟",
+  "options": [
+   "موسى",
+   "نوح",
+   "عيسى"
+  ],
+  "answerIndex": 0,
+  "explanation": "موسى عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الشعراء: 63",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-054",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من النبي الذي اشتهر بالصبر على المرض؟",
+  "options": [
+   "أيوب",
+   "يوسف",
+   "هود"
+  ],
+  "answerIndex": 0,
+  "explanation": "أيوب عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة ص: 44",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-055",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من النبي الذي ألقاه إخوته في البئر؟",
+  "options": [
+   "يوسف",
+   "يعقوب",
+   "إسحاق"
+  ],
+  "answerIndex": 0,
+  "explanation": "يوسف عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة يوسف: 15",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-056",
+  "category": "prophets",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "من أخو موسى الذي أرسله الله معه؟",
+  "options": [
+   "هارون",
+   "شعيب",
+   "يوشع"
+  ],
+  "answerIndex": 0,
+  "explanation": "هارون عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة طه: 29-36",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-057",
+  "category": "prophets",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "كم عدد الأنبياء المذكورين بأسمائهم في القرآن؟",
+  "options": [
+   "خمسة وعشرون",
+   "عشرة",
+   "مئة"
+  ],
+  "answerIndex": 0,
+  "explanation": "ذُكر في القرآن خمسة وعشرون نبياً ورسولاً بأسمائهم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "القرآن الكريم — يحتاج إلى مراجعة",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-058",
+  "category": "prophets",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "من والد سيدنا يوسف؟",
+  "options": [
+   "يعقوب",
+   "إبراهيم",
+   "إسحاق"
+  ],
+  "answerIndex": 0,
+  "explanation": "يعقوب عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة يوسف: 4",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-059",
+  "category": "prophets",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من الابن الذي ساعد أباه إبراهيم في بناء الكعبة؟",
+  "options": [
+   "إسماعيل",
+   "إسحاق",
+   "يعقوب"
+  ],
+  "answerIndex": 0,
+  "explanation": "إسماعيل عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة البقرة: 127",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-060",
+  "category": "prophets",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "أين استقرت سفينة نوح؟",
+  "options": [
+   "على الجودي",
+   "على الطور",
+   "على عرفات"
+  ],
+  "answerIndex": 0,
+  "explanation": "استوت على الجودي.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة هود: 44",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-061",
+  "category": "prophets",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما الطائر الذي أخبر سليمان عن قوم سبأ؟",
+  "options": [
+   "الهدهد",
+   "الغراب",
+   "الحمام"
+  ],
+  "answerIndex": 0,
+  "explanation": "الهدهد.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة النمل: 20-22",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-062",
+  "category": "seerah",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "في أي مدينة وُلد النبي ﷺ؟",
+  "options": [
+   "مكة",
+   "المدينة",
+   "الطائف"
+  ],
+  "answerIndex": 0,
+  "explanation": "وُلد في مكة المكرمة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-063",
+  "category": "seerah",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما اسم والدة النبي ﷺ؟",
+  "options": [
+   "آمنة بنت وهب",
+   "خديجة",
+   "فاطمة"
+  ],
+  "answerIndex": 0,
+  "explanation": "أمه آمنة بنت وهب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-064",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما اسم والد النبي ﷺ؟",
+  "options": [
+   "عبد الله",
+   "عبد المطلب",
+   "أبو طالب"
+  ],
+  "answerIndex": 0,
+  "explanation": "أبوه عبد الله بن عبد المطلب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-065",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "أين نزل الوحي على النبي ﷺ أول مرة؟",
+  "options": [
+   "غار حراء",
+   "غار ثور",
+   "جبل أحد"
+  ],
+  "answerIndex": 0,
+  "explanation": "نزل الوحي في غار حراء.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-066",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "إلى أي مدينة هاجر النبي ﷺ؟",
+  "options": [
+   "المدينة المنورة",
+   "الطائف",
+   "القدس"
+  ],
+  "answerIndex": 0,
+  "explanation": "هاجر إلى يثرب التي سُميت المدينة المنورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (3906)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-067",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من صاحب النبي ﷺ في الهجرة؟",
+  "options": [
+   "أبو بكر الصديق",
+   "عمر بن الخطاب",
+   "عثمان بن عفان"
+  ],
+  "answerIndex": 0,
+  "explanation": "أبو بكر الصديق رضي الله عنه.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة التوبة: 40",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-068",
+  "category": "seerah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما أول مسجد بُني في الإسلام؟",
+  "options": [
+   "مسجد قباء",
+   "المسجد النبوي",
+   "المسجد الأقصى"
+  ],
+  "answerIndex": 0,
+  "explanation": "مسجد قباء أول مسجد بناه النبي ﷺ عند الهجرة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-069",
+  "category": "seerah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما اسم المرضعة التي أرضعت النبي ﷺ في البادية؟",
+  "options": [
+   "حليمة السعدية",
+   "أم أيمن",
+   "سمية"
+  ],
+  "answerIndex": 0,
+  "explanation": "حليمة السعدية.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-070",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "بماذا لُقّب النبي ﷺ قبل البعثة؟",
+  "options": [
+   "الصادق الأمين",
+   "الفاروق",
+   "ذو النورين"
+  ],
+  "answerIndex": 0,
+  "explanation": "لُقّب بالصادق الأمين.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-071",
+  "category": "seerah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "من أول من آمن من النساء؟",
+  "options": [
+   "خديجة بنت خويلد",
+   "عائشة",
+   "فاطمة"
+  ],
+  "answerIndex": 0,
+  "explanation": "خديجة رضي الله عنها.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-072",
+  "category": "seerah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "في أي غار اختبأ النبي ﷺ وصاحبه أثناء الهجرة؟",
+  "options": [
+   "غار ثور",
+   "غار حراء",
+   "غار أحد"
+  ],
+  "answerIndex": 0,
+  "explanation": "غار ثور.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-073",
+  "category": "seerah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "من جدّ النبي ﷺ الذي كفله بعد وفاة أمه؟",
+  "options": [
+   "عبد المطلب",
+   "هاشم",
+   "أبو لهب"
+  ],
+  "answerIndex": 0,
+  "explanation": "كفله جده عبد المطلب ثم عمه أبو طالب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-074",
+  "category": "adhkar",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا نقول قبل الأكل؟",
+  "options": [
+   "بسم الله",
+   "الحمد لله",
+   "سبحان الله"
+  ],
+  "answerIndex": 0,
+  "explanation": "نقول بسم الله قبل الطعام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (5376)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-075",
+  "category": "adhkar",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا نقول بعد العطاس؟",
+  "options": [
+   "الحمد لله",
+   "بسم الله",
+   "آمين"
+  ],
+  "answerIndex": 0,
+  "explanation": "نقول: الحمد لله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (6224)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-076",
+  "category": "adhkar",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا نقول عندما نستيقظ؟",
+  "options": [
+   "الحمد لله الذي أحيانا بعد ما أماتنا",
+   "تصبحون على خير",
+   "لا شيء"
+  ],
+  "answerIndex": 0,
+  "explanation": "هذا دعاء الاستيقاظ.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (6312)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-077",
+  "category": "adhkar",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول عند نزول المطر؟",
+  "options": [
+   "اللهم صيباً نافعاً",
+   "سبحان ربي الأعلى",
+   "غفرانك"
+  ],
+  "answerIndex": 0,
+  "explanation": "اللهم صيباً نافعاً.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (1032)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-078",
+  "category": "adhkar",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول عند الخروج من الخلاء؟",
+  "options": [
+   "غفرانك",
+   "بسم الله",
+   "الله أكبر"
+  ],
+  "answerIndex": 0,
+  "explanation": "نقول: غفرانك.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سنن أبي داود (30)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-079",
+  "category": "adhkar",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول عند دخول المسجد؟",
+  "options": [
+   "اللهم افتح لي أبواب رحمتك",
+   "اللهم إني أسألك من فضلك",
+   "سبحان الله"
+  ],
+  "answerIndex": 0,
+  "explanation": "اللهم افتح لي أبواب رحمتك.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح مسلم (713)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-080",
+  "category": "adhkar",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "بأي رجل ندخل المسجد؟",
+  "options": [
+   "اليمنى",
+   "اليسرى"
+  ],
+  "answerIndex": 0,
+  "explanation": "ندخل المسجد بالرجل اليمنى.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري — كتاب الصلاة، باب التيمن في دخول المسجد",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-081",
+  "category": "adhkar",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ماذا نقول إذا ركبنا السيارة؟",
+  "options": [
+   "سبحان الذي سخر لنا هذا",
+   "اللهم صيباً نافعاً",
+   "غفرانك"
+  ],
+  "answerIndex": 0,
+  "explanation": "دعاء الركوب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الزخرف: 13",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-082",
+  "category": "adhkar",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما الدعاء الذي دعا به يونس في بطن الحوت؟",
+  "options": [
+   "لا إله إلا أنت سبحانك إني كنت من الظالمين",
+   "حسبنا الله ونعم الوكيل",
+   "ربنا آتنا في الدنيا حسنة"
+  ],
+  "answerIndex": 0,
+  "explanation": "دعاء ذي النون.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "سورة الأنبياء: 87",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-083",
+  "category": "adhkar",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ماذا نقول قبل النوم؟",
+  "options": [
+   "باسمك اللهم أموت وأحيا",
+   "صباح الخير",
+   "آمين"
+  ],
+  "answerIndex": 0,
+  "explanation": "باسمك اللهم أموت وأحيا.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "صحيح البخاري (6324)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-084",
+  "category": "akhlaq",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا تقول لمن أهداك هدية؟",
+  "options": [
+   "شكراً",
+   "لا شيء",
+   "أريد غيرها"
+  ],
+  "answerIndex": 0,
+  "explanation": "نشكر من أحسن إلينا.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-085",
+  "category": "akhlaq",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "إذا أخطأت في حق صديقك، ماذا تفعل؟",
+  "options": [
+   "أعتذر",
+   "أضحك",
+   "أهرب"
+  ],
+  "answerIndex": 0,
+  "explanation": "الاعتذار يصلح القلوب.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-086",
+  "category": "akhlaq",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "كيف نتكلم مع والدينا؟",
+  "options": [
+   "بأدب ولطف",
+   "بصوت عالٍ",
+   "لا نكلمهما"
+  ],
+  "answerIndex": 0,
+  "explanation": "نخاطب والدينا بأدب واحترام.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-087",
+  "category": "akhlaq",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "رأيت زميلاً وحيداً في الاستراحة، ماذا تفعل؟",
+  "options": [
+   "أدعوه للعب",
+   "أتجاهله",
+   "أضحك عليه"
+  ],
+  "answerIndex": 0,
+  "explanation": "اللطف يجعل الجميع سعداء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-088",
+  "category": "akhlaq",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما معنى الأمانة؟",
+  "options": [
+   "أن نحفظ ما يُؤتمن عندنا ونرده لأهله",
+   "أن نأخذ ما نجده",
+   "أن نكتم الحقيقة"
+  ],
+  "answerIndex": 0,
+  "explanation": "الأمانة حفظ الحقوق وردها.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-089",
+  "category": "akhlaq",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "أي تصرف يدل على احترام الجيران؟",
+  "options": [
+   "عدم إزعاجهم",
+   "رمي القمامة أمام بابهم",
+   "الصراخ ليلاً"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا نؤذي جيراننا.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-090",
+  "category": "akhlaq",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "صديقك غشّ في الامتحان وطلب منك أن تساعده مرة أخرى، ماذا تفعل؟",
+  "options": [
+   "أرفض بلطف وأنصحه",
+   "أساعده",
+   "أفضحه أمام الجميع"
+  ],
+  "answerIndex": 0,
+  "explanation": "نرفض الغش وننصح بلطف.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-091",
+  "category": "akhlaq",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما أفضل طريقة للتعامل مع الغضب؟",
+  "options": [
+   "الهدوء والتنفس العميق",
+   "الصراخ",
+   "كسر الأشياء"
+  ],
+  "answerIndex": 0,
+  "explanation": "التحكم في الغضب قوة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-092",
+  "category": "akhlaq",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "content": "ماذا نفعل بالألعاب بعد اللعب؟",
+  "options": [
+   "نرتبها في مكانها",
+   "نتركها مبعثرة",
+   "نرميها"
+  ],
+  "answerIndex": 0,
+  "explanation": "الترتيب من النظافة والمسؤولية.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-093",
+  "category": "akhlaq",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كيف نحافظ على الماء؟",
+  "options": [
+   "نغلق الصنبور عند عدم الحاجة",
+   "نتركه مفتوحاً",
+   "نلعب به"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا نسرف في الماء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-094",
+  "category": "safety",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "سألك شخص لا تعرفه على الإنترنت عن عنوانك، ماذا تفعل؟",
+  "options": [
+   "لا أجيب وأخبر والديّ",
+   "أخبره",
+   "أعطيه رقم هاتفي"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا نشارك معلوماتنا الشخصية مع الغرباء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-095",
+  "category": "safety",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "طلب منك شخص أن تخفي سراً عن والديك، ماذا تفعل؟",
+  "options": [
+   "أخبر والديّ",
+   "أحتفظ بالسر",
+   "أنسى الأمر"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا أسرار آمنة نخفيها عن والدينا.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-096",
+  "category": "safety",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "تهت في السوق، ماذا تفعل؟",
+  "options": [
+   "أطلب المساعدة من موظف أو رجل أمن",
+   "أخرج للشارع",
+   "أذهب مع غريب"
+  ],
+  "answerIndex": 0,
+  "explanation": "نبقى في مكاننا ونطلب المساعدة من موظف أو رجل أمن.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-097",
+  "category": "safety",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "أي معلومة لا يجب أن نشاركها على الإنترنت؟",
+  "options": [
+   "عنوان البيت",
+   "لوني المفضل",
+   "أنني أحب القراءة"
+  ],
+  "answerIndex": 0,
+  "explanation": "العنوان معلومة شخصية خاصة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-098",
+  "category": "safety",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "وصلتك رسالة غريبة فيها رابط، ماذا تفعل؟",
+  "options": [
+   "لا أضغط عليه وأخبر والديّ",
+   "أضغط عليه فوراً",
+   "أرسله لأصدقائي"
+  ],
+  "answerIndex": 0,
+  "explanation": "الروابط الغريبة قد تكون خطرة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-099",
+  "category": "safety",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "شخص في لعبة إلكترونية يطلب صورتك، ماذا تفعل؟",
+  "options": [
+   "أرفض وأخبر والديّ وأحظره",
+   "أرسلها",
+   "أرسل صورة صديقي"
+  ],
+  "answerIndex": 0,
+  "explanation": "لا نرسل صورنا لأحد لا نعرفه.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-100",
+  "category": "safety",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "content": "من الأشخاص الذين نطلب منهم المساعدة؟",
+  "options": [
+   "الكبار الموثوقون مثل الوالدين والمعلم",
+   "أي شخص غريب",
+   "لا أحد"
+  ],
+  "answerIndex": 0,
+  "explanation": "نطلب المساعدة من الكبار الموثوقين.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-101",
+  "category": "safety",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما كلمة المرور الجيدة؟",
+  "options": [
+   "كلمة طويلة لا يعرفها غيري ووالديّ",
+   "اسمي",
+   "123456"
+  ],
+  "answerIndex": 0,
+  "explanation": "كلمة المرور الجيدة طويلة وسرية.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-102",
+  "category": "general",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما اسم المسجد الموجود في مكة المكرمة؟",
+  "options": [
+   "المسجد الحرام",
+   "المسجد النبوي",
+   "المسجد الأقصى"
+  ],
+  "answerIndex": 0,
+  "explanation": "المسجد الحرام في مكة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-103",
+  "category": "general",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "content": "ما اسم المسجد الذي بناه النبي ﷺ في المدينة؟",
+  "options": [
+   "المسجد النبوي",
+   "المسجد الحرام",
+   "مسجد الحرام"
+  ],
+  "answerIndex": 0,
+  "explanation": "المسجد النبوي في المدينة المنورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-104",
+  "category": "general",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "في أي مدينة يوجد المسجد الأقصى؟",
+  "options": [
+   "القدس",
+   "مكة",
+   "دمشق"
+  ],
+  "answerIndex": 0,
+  "explanation": "المسجد الأقصى في القدس.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-105",
+  "category": "general",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما اسم البئر المباركة في مكة؟",
+  "options": [
+   "زمزم",
+   "بئر أريس",
+   "بئر رومة"
+  ],
+  "answerIndex": 0,
+  "explanation": "ماء زمزم في المسجد الحرام.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-106",
+  "category": "general",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "كم عدد أيام الأسبوع؟",
+  "options": [
+   "خمسة",
+   "سبعة",
+   "عشرة"
+  ],
+  "answerIndex": 1,
+  "explanation": "الأسبوع سبعة أيام.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-107",
+  "category": "general",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما اسم التقويم الذي يبدأ من هجرة النبي ﷺ؟",
+  "options": [
+   "التقويم الهجري",
+   "التقويم الميلادي",
+   "التقويم الشمسي"
+  ],
+  "answerIndex": 0,
+  "explanation": "التقويم الهجري يبدأ من الهجرة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-108",
+  "category": "general",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "content": "ما الشهر الأول في التقويم الهجري؟",
+  "options": [
+   "محرم",
+   "رمضان",
+   "صفر"
+  ],
+  "answerIndex": 0,
+  "explanation": "محرم أول شهور السنة الهجرية.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "q-109",
+  "category": "general",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "content": "ما الشهر الذي يكون فيه الحج؟",
+  "options": [
+   "ذو الحجة",
+   "رمضان",
+   "شوال"
+  ],
+  "answerIndex": 0,
+  "explanation": "الحج في شهر ذي الحجة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة — انظر المرجع",
+  "sourceReference": "يحتاج إلى مرجع",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

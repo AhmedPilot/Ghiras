@@ -1,0 +1,227 @@
+[
+ {
+  "id": "what-is-wudu",
+  "module": "wudu",
+  "order": 1,
+  "title": "ما هو الوضوء؟",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "wudu",
+  "learningObjective": "أن يعرف الطفل أن الوضوء طهارة نستعد بها للصلاة.",
+  "illustration": "water",
+  "steps": [
+   {
+    "title": "الوضوء طهارة",
+    "content": "الوضوء هو غسل أعضاء معينة بالماء بنية الطهارة، ونتوضأ قبل الصلاة.",
+    "illustration": "water"
+   },
+   {
+    "title": "أمر من الله",
+    "content": "أمرنا الله بالوضوء في القرآن الكريم في سورة المائدة.",
+    "illustration": "quran",
+    "note": "سورة المائدة: 6"
+   },
+   {
+    "title": "فضل الوضوء",
+    "content": "الوضوء يجعلنا نظيفين، وتخرج الخطايا مع قطرات الماء.",
+    "illustration": "sparkle",
+    "note": "صحيح مسلم (244)."
+   }
+  ],
+  "quiz": [
+   {
+    "prompt": "لماذا نتوضأ؟",
+    "options": [
+     "لنستعد للصلاة",
+     "لنلعب بالماء",
+     "لنشرب"
+    ],
+    "answerIndex": 0,
+    "explanation": "نتوضأ لنكون على طهارة للصلاة."
+   }
+  ],
+  "religious": true,
+  "sourceType": "quran",
+  "sourceName": "القرآن الكريم وصحيح مسلم",
+  "sourceReference": "سورة المائدة: 6، صحيح مسلم (244)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "wudu-steps",
+  "module": "wudu",
+  "order": 2,
+  "title": "خطوات الوضوء",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "wudu",
+  "learningObjective": "أن يتعلم الطفل خطوات الوضوء بالترتيب.",
+  "illustration": "hands",
+  "steps": [
+   {
+    "title": "النية والتسمية",
+    "content": "ننوي الوضوء بقلوبنا ونقول: بسم الله.",
+    "illustration": "heart",
+    "say": {
+     "text": "بسم الله",
+     "reference": "سنن أبي داود (101)"
+    }
+   },
+   {
+    "title": "غسل الكفين",
+    "content": "نغسل الكفين ثلاث مرات.",
+    "illustration": "hands"
+   },
+   {
+    "title": "المضمضة والاستنشاق",
+    "content": "نتمضمض ونستنشق الماء ثم نستنثره، ثلاث مرات.",
+    "illustration": "mouth"
+   },
+   {
+    "title": "غسل الوجه",
+    "content": "نغسل الوجه كاملاً ثلاث مرات.",
+    "illustration": "face"
+   },
+   {
+    "title": "غسل اليدين إلى المرفقين",
+    "content": "نغسل اليد اليمنى إلى المرفق ثلاثاً، ثم اليسرى ثلاثاً.",
+    "illustration": "arms"
+   },
+   {
+    "title": "مسح الرأس والأذنين",
+    "content": "نمسح الرأس مرة واحدة، ونمسح الأذنين.",
+    "illustration": "head"
+   },
+   {
+    "title": "غسل الرجلين إلى الكعبين",
+    "content": "نغسل الرجل اليمنى إلى الكعبين ثلاثاً، ثم اليسرى ثلاثاً.",
+    "illustration": "feet"
+   },
+   {
+    "title": "الدعاء بعد الوضوء",
+    "content": "بعد الوضوء نقول الشهادتين.",
+    "illustration": "sparkle",
+    "say": {
+     "text": "أشهدُ أن لا إله إلا الله وحده لا شريك له، وأشهدُ أن محمداً عبدُه ورسولُه",
+     "reference": "صحيح مسلم (234)"
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "prompt": "بماذا نبدأ الوضوء؟",
+    "options": [
+     "غسل الرجلين",
+     "النية والتسمية",
+     "مسح الرأس"
+    ],
+    "answerIndex": 1,
+    "explanation": "نبدأ بالنية والتسمية."
+   },
+   {
+    "prompt": "كم مرة نمسح الرأس؟",
+    "options": [
+     "مرة واحدة",
+     "ثلاث مرات",
+     "خمس مرات"
+    ],
+    "answerIndex": 0,
+    "explanation": "مسح الرأس مرة واحدة."
+   },
+   {
+    "prompt": "ما آخر عضو نغسله في الوضوء؟",
+    "options": [
+     "الوجه",
+     "اليدان",
+     "الرجلان"
+    ],
+    "answerIndex": 2,
+    "explanation": "آخر الوضوء غسل الرجلين إلى الكعبين."
+   }
+  ],
+  "ordering": {
+   "prompt": "رتّب خطوات الوضوء",
+   "items": [
+    "النية والتسمية",
+    "غسل الكفين",
+    "المضمضة والاستنشاق",
+    "غسل الوجه",
+    "غسل اليدين إلى المرفقين",
+    "مسح الرأس والأذنين",
+    "غسل الرجلين"
+   ]
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "صحيح البخاري وصحيح مسلم والقرآن الكريم",
+  "sourceReference": "سورة المائدة: 6، صحيح البخاري (159)، صحيح مسلم (226، 234)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "wudu-tips",
+  "module": "wudu",
+  "order": 3,
+  "title": "آداب الوضوء",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "wudu",
+  "learningObjective": "أن يتعلم الطفل آداب الوضوء مثل عدم الإسراف في الماء والبدء باليمين.",
+  "illustration": "water",
+  "steps": [
+   {
+    "title": "لا نسرف في الماء",
+    "content": "نستخدم الماء بقدر الحاجة حتى لو كان الماء كثيراً.",
+    "illustration": "water",
+    "note": "كان النبي ﷺ يتوضأ بالمُدّ — رواه البخاري (201) ومسلم (325)."
+   },
+   {
+    "title": "نبدأ باليمين",
+    "content": "نبدأ بغسل اليد اليمنى والرجل اليمنى.",
+    "illustration": "hands",
+    "note": "صحيح البخاري (168)."
+   },
+   {
+    "title": "نحافظ على النظافة",
+    "content": "نترك مكان الوضوء نظيفاً وجافاً لمن بعدنا.",
+    "illustration": "sparkle"
+   }
+  ],
+  "quiz": [
+   {
+    "prompt": "كيف نستخدم الماء في الوضوء؟",
+    "options": [
+     "نسرف فيه",
+     "بقدر الحاجة",
+     "لا نستخدمه"
+    ],
+    "answerIndex": 1,
+    "explanation": "لا نسرف في الماء."
+   }
+  ],
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "صحيح البخاري وصحيح مسلم",
+  "sourceReference": "صحيح البخاري (168، 201)، صحيح مسلم (325)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "number": 103,
+ "nameAr": "العصر",
+ "transliteration": "Al-'Asr",
+ "revelation": "meccan",
+ "ayahCount": 3,
+ "sourceId": "quranenc-uthmani-via-quran-json",
+ "sourceVersion": "3.1.2",
+ "checksum": "218f2fa7431aac92e82c54dbf12140edd7ca192c260cd962807724fb7c9ac787",
+ "ayahs": [
+  {
+   "n": 1,
+   "text": "وَٱلۡعَصۡرِ"
+  },
+  {
+   "n": 2,
+   "text": "إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ"
+  },
+  {
+   "n": 3,
+   "text": "إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"
+  }
+ ]
+}

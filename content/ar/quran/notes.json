@@ -1,0 +1,462 @@
+[
+ {
+  "id": "notes-1",
+  "surah": 1,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الفاتحة أعظم سورة في القرآن، نحمد فيها الله ونثني عليه، ونسأله أن يهدينا الطريق المستقيم.",
+  "words": [
+   {
+    "ayah": 2,
+    "word": "الحمد",
+    "meaning": "الثناء على الله بصفاته الكاملة"
+   },
+   {
+    "ayah": 2,
+    "word": "العالمين",
+    "meaning": "كل المخلوقات"
+   },
+   {
+    "ayah": 4,
+    "word": "يوم الدين",
+    "meaning": "يوم القيامة يوم الحساب"
+   },
+   {
+    "ayah": 6,
+    "word": "الصراط المستقيم",
+    "meaning": "الطريق الواضح الذي يوصل إلى رضا الله"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-112",
+  "surah": 112,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الإخلاص تعلّمنا أن الله واحد لا شريك له، ولا يشبهه أحد.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "أحد",
+    "meaning": "واحد لا شريك له"
+   },
+   {
+    "ayah": 2,
+    "word": "الصمد",
+    "meaning": "الذي يحتاج إليه الخلق كلهم"
+   },
+   {
+    "ayah": 4,
+    "word": "كفواً",
+    "meaning": "مثيلاً أو شبيهاً"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-113",
+  "surah": 113,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الفلق نستعيذ فيها بالله من الشرور.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "أعوذ",
+    "meaning": "أحتمي وألتجئ"
+   },
+   {
+    "ayah": 1,
+    "word": "الفلق",
+    "meaning": "الصبح"
+   },
+   {
+    "ayah": 3,
+    "word": "غاسق إذا وقب",
+    "meaning": "الليل إذا أظلم"
+   },
+   {
+    "ayah": 5,
+    "word": "حاسد",
+    "meaning": "الذي يتمنى زوال النعمة عن غيره"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-114",
+  "surah": 114,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الناس نستعيذ فيها بالله رب الناس من وسوسة الشيطان.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "رب الناس",
+    "meaning": "خالقهم ومدبر أمورهم"
+   },
+   {
+    "ayah": 4,
+    "word": "الوسواس",
+    "meaning": "الشيطان الذي يوسوس"
+   },
+   {
+    "ayah": 4,
+    "word": "الخناس",
+    "meaning": "الذي يختفي عند ذكر الله"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-108",
+  "surah": 108,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الكوثر تذكر نعمة الله على النبي ﷺ بالخير الكثير، ومنه نهر الكوثر في الجنة.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "الكوثر",
+    "meaning": "الخير الكثير، ومنه نهر في الجنة"
+   },
+   {
+    "ayah": 2,
+    "word": "وانحر",
+    "meaning": "واذبح لله"
+   },
+   {
+    "ayah": 3,
+    "word": "شانئك",
+    "meaning": "من يبغضك"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-103",
+  "surah": 103,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة العصر تعلمنا أن الفائزين هم الذين آمنوا وعملوا الصالحات وتواصوا بالحق والصبر.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "العصر",
+    "meaning": "الزمن والدهر"
+   },
+   {
+    "ayah": 2,
+    "word": "خسر",
+    "meaning": "خسارة ونقص"
+   },
+   {
+    "ayah": 3,
+    "word": "تواصوا",
+    "meaning": "نصح بعضهم بعضاً"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-105",
+  "surah": 105,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الفيل تحكي كيف حمى الله الكعبة من أصحاب الفيل.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "أصحاب الفيل",
+    "meaning": "جيش جاء لهدم الكعبة ومعهم الفيل"
+   },
+   {
+    "ayah": 3,
+    "word": "أبابيل",
+    "meaning": "جماعات متتابعة"
+   },
+   {
+    "ayah": 4,
+    "word": "سجيل",
+    "meaning": "طين متحجر"
+   },
+   {
+    "ayah": 5,
+    "word": "عصف مأكول",
+    "meaning": "ورق زرع أكلته الدواب"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-106",
+  "surah": 106,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة قريش تذكّر بنعمة الأمن والطعام، وتدعو إلى عبادة رب هذا البيت.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "لإيلاف",
+    "meaning": "لأُلفة واعتياد"
+   },
+   {
+    "ayah": 2,
+    "word": "رحلة الشتاء والصيف",
+    "meaning": "رحلتان للتجارة إلى اليمن والشام"
+   },
+   {
+    "ayah": 4,
+    "word": "آمنهم من خوف",
+    "meaning": "جعلهم في أمان"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-110",
+  "surah": 110,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة النصر تبشر بنصر الله ودخول الناس في الإسلام، وتأمر بالتسبيح والاستغفار.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "الفتح",
+    "meaning": "فتح مكة"
+   },
+   {
+    "ayah": 2,
+    "word": "أفواجاً",
+    "meaning": "جماعات كثيرة"
+   },
+   {
+    "ayah": 3,
+    "word": "تواباً",
+    "meaning": "كثير قبول التوبة"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-109",
+  "surah": 109,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الكافرون تعلمنا أن نعبد الله وحده.",
+  "words": [
+   {
+    "ayah": 2,
+    "word": "لا أعبد",
+    "meaning": "لا أعبد غير الله"
+   },
+   {
+    "ayah": 6,
+    "word": "لكم دينكم ولي دين",
+    "meaning": "لكل منا دينه"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-107",
+  "surah": 107,
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الماعون تحث على إكرام اليتيم وإطعام المسكين والمحافظة على الصلاة.",
+  "words": [
+   {
+    "ayah": 2,
+    "word": "يدع اليتيم",
+    "meaning": "يدفعه بقسوة"
+   },
+   {
+    "ayah": 5,
+    "word": "ساهون",
+    "meaning": "غافلون عن الصلاة"
+   },
+   {
+    "ayah": 7,
+    "word": "الماعون",
+    "meaning": "الأشياء البسيطة التي يتعاون بها الناس"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "notes-99",
+  "surah": 99,
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "quran",
+  "learningObjective": "أن يفهم الطفل المعنى العام للسورة ومعاني بعض كلماتها.",
+  "content": "سورة الزلزلة تخبرنا أن كل عمل خير أو شر سنراه ولو كان صغيراً.",
+  "words": [
+   {
+    "ayah": 1,
+    "word": "زلزلت",
+    "meaning": "اهتزت بقوة"
+   },
+   {
+    "ayah": 7,
+    "word": "مثقال ذرة",
+    "meaning": "وزن شيء صغير جداً"
+   }
+  ],
+  "religious": true,
+  "sourceType": "scholarly",
+  "sourceName": "التفسير الميسر",
+  "sourceReference": "التفسير الميسر (مجمع الملك فهد لطباعة المصحف الشريف)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

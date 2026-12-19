@@ -1,0 +1,1028 @@
+[
+ {
+  "number": 1,
+  "nameAr": "الفاتحة",
+  "transliteration": "Al-Fatihah",
+  "revelation": "meccan",
+  "ayahCount": 7,
+  "available": true,
+  "juz": null
+ },
+ {
+  "number": 2,
+  "nameAr": "البقرة",
+  "transliteration": "Al-Baqarah",
+  "revelation": "medinan",
+  "ayahCount": 286,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 3,
+  "nameAr": "آل عمران",
+  "transliteration": "Ali 'Imran",
+  "revelation": "medinan",
+  "ayahCount": 200,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 4,
+  "nameAr": "النساء",
+  "transliteration": "An-Nisa",
+  "revelation": "medinan",
+  "ayahCount": 176,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 5,
+  "nameAr": "المائدة",
+  "transliteration": "Al-Ma'idah",
+  "revelation": "medinan",
+  "ayahCount": 120,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 6,
+  "nameAr": "الأنعام",
+  "transliteration": "Al-An'am",
+  "revelation": "meccan",
+  "ayahCount": 165,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 7,
+  "nameAr": "الأعراف",
+  "transliteration": "Al-A'raf",
+  "revelation": "meccan",
+  "ayahCount": 206,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 8,
+  "nameAr": "الأنفال",
+  "transliteration": "Al-Anfal",
+  "revelation": "medinan",
+  "ayahCount": 75,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 9,
+  "nameAr": "التوبة",
+  "transliteration": "At-Tawbah",
+  "revelation": "medinan",
+  "ayahCount": 129,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 10,
+  "nameAr": "يونس",
+  "transliteration": "Yunus",
+  "revelation": "meccan",
+  "ayahCount": 109,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 11,
+  "nameAr": "هود",
+  "transliteration": "Hud",
+  "revelation": "meccan",
+  "ayahCount": 123,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 12,
+  "nameAr": "يوسف",
+  "transliteration": "Yusuf",
+  "revelation": "meccan",
+  "ayahCount": 111,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 13,
+  "nameAr": "الرعد",
+  "transliteration": "Ar-Ra'd",
+  "revelation": "medinan",
+  "ayahCount": 43,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 14,
+  "nameAr": "ابراهيم",
+  "transliteration": "Ibrahim",
+  "revelation": "meccan",
+  "ayahCount": 52,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 15,
+  "nameAr": "الحجر",
+  "transliteration": "Al-Hijr",
+  "revelation": "meccan",
+  "ayahCount": 99,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 16,
+  "nameAr": "النحل",
+  "transliteration": "An-Nahl",
+  "revelation": "meccan",
+  "ayahCount": 128,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 17,
+  "nameAr": "الإسراء",
+  "transliteration": "Al-Isra",
+  "revelation": "meccan",
+  "ayahCount": 111,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 18,
+  "nameAr": "الكهف",
+  "transliteration": "Al-Kahf",
+  "revelation": "meccan",
+  "ayahCount": 110,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 19,
+  "nameAr": "مريم",
+  "transliteration": "Maryam",
+  "revelation": "meccan",
+  "ayahCount": 98,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 20,
+  "nameAr": "طه",
+  "transliteration": "Taha",
+  "revelation": "meccan",
+  "ayahCount": 135,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 21,
+  "nameAr": "الأنبياء",
+  "transliteration": "Al-Anbya",
+  "revelation": "meccan",
+  "ayahCount": 112,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 22,
+  "nameAr": "الحج",
+  "transliteration": "Al-Hajj",
+  "revelation": "medinan",
+  "ayahCount": 78,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 23,
+  "nameAr": "المؤمنون",
+  "transliteration": "Al-Mu'minun",
+  "revelation": "meccan",
+  "ayahCount": 118,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 24,
+  "nameAr": "النور",
+  "transliteration": "An-Nur",
+  "revelation": "medinan",
+  "ayahCount": 64,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 25,
+  "nameAr": "الفرقان",
+  "transliteration": "Al-Furqan",
+  "revelation": "meccan",
+  "ayahCount": 77,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 26,
+  "nameAr": "الشعراء",
+  "transliteration": "Ash-Shu'ara",
+  "revelation": "meccan",
+  "ayahCount": 227,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 27,
+  "nameAr": "النمل",
+  "transliteration": "An-Naml",
+  "revelation": "meccan",
+  "ayahCount": 93,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 28,
+  "nameAr": "القصص",
+  "transliteration": "Al-Qasas",
+  "revelation": "meccan",
+  "ayahCount": 88,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 29,
+  "nameAr": "العنكبوت",
+  "transliteration": "Al-'Ankabut",
+  "revelation": "meccan",
+  "ayahCount": 69,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 30,
+  "nameAr": "الروم",
+  "transliteration": "Ar-Rum",
+  "revelation": "meccan",
+  "ayahCount": 60,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 31,
+  "nameAr": "لقمان",
+  "transliteration": "Luqman",
+  "revelation": "meccan",
+  "ayahCount": 34,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 32,
+  "nameAr": "السجدة",
+  "transliteration": "As-Sajdah",
+  "revelation": "meccan",
+  "ayahCount": 30,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 33,
+  "nameAr": "الأحزاب",
+  "transliteration": "Al-Ahzab",
+  "revelation": "medinan",
+  "ayahCount": 73,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 34,
+  "nameAr": "سبإ",
+  "transliteration": "Saba",
+  "revelation": "meccan",
+  "ayahCount": 54,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 35,
+  "nameAr": "فاطر",
+  "transliteration": "Fatir",
+  "revelation": "meccan",
+  "ayahCount": 45,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 36,
+  "nameAr": "يس",
+  "transliteration": "Ya-Sin",
+  "revelation": "meccan",
+  "ayahCount": 83,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 37,
+  "nameAr": "الصافات",
+  "transliteration": "As-Saffat",
+  "revelation": "meccan",
+  "ayahCount": 182,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 38,
+  "nameAr": "ص",
+  "transliteration": "Sad",
+  "revelation": "meccan",
+  "ayahCount": 88,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 39,
+  "nameAr": "الزمر",
+  "transliteration": "Az-Zumar",
+  "revelation": "meccan",
+  "ayahCount": 75,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 40,
+  "nameAr": "غافر",
+  "transliteration": "Ghafir",
+  "revelation": "meccan",
+  "ayahCount": 85,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 41,
+  "nameAr": "فصلت",
+  "transliteration": "Fussilat",
+  "revelation": "meccan",
+  "ayahCount": 54,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 42,
+  "nameAr": "الشورى",
+  "transliteration": "Ash-Shuraa",
+  "revelation": "meccan",
+  "ayahCount": 53,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 43,
+  "nameAr": "الزخرف",
+  "transliteration": "Az-Zukhruf",
+  "revelation": "meccan",
+  "ayahCount": 89,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 44,
+  "nameAr": "الدخان",
+  "transliteration": "Ad-Dukhan",
+  "revelation": "meccan",
+  "ayahCount": 59,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 45,
+  "nameAr": "الجاثية",
+  "transliteration": "Al-Jathiyah",
+  "revelation": "meccan",
+  "ayahCount": 37,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 46,
+  "nameAr": "الأحقاف",
+  "transliteration": "Al-Ahqaf",
+  "revelation": "meccan",
+  "ayahCount": 35,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 47,
+  "nameAr": "محمد",
+  "transliteration": "Muhammad",
+  "revelation": "medinan",
+  "ayahCount": 38,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 48,
+  "nameAr": "الفتح",
+  "transliteration": "Al-Fath",
+  "revelation": "medinan",
+  "ayahCount": 29,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 49,
+  "nameAr": "الحجرات",
+  "transliteration": "Al-Hujurat",
+  "revelation": "medinan",
+  "ayahCount": 18,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 50,
+  "nameAr": "ق",
+  "transliteration": "Qaf",
+  "revelation": "meccan",
+  "ayahCount": 45,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 51,
+  "nameAr": "الذاريات",
+  "transliteration": "Adh-Dhariyat",
+  "revelation": "meccan",
+  "ayahCount": 60,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 52,
+  "nameAr": "الطور",
+  "transliteration": "At-Tur",
+  "revelation": "meccan",
+  "ayahCount": 49,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 53,
+  "nameAr": "النجم",
+  "transliteration": "An-Najm",
+  "revelation": "meccan",
+  "ayahCount": 62,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 54,
+  "nameAr": "القمر",
+  "transliteration": "Al-Qamar",
+  "revelation": "meccan",
+  "ayahCount": 55,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 55,
+  "nameAr": "الرحمن",
+  "transliteration": "Ar-Rahman",
+  "revelation": "medinan",
+  "ayahCount": 78,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 56,
+  "nameAr": "الواقعة",
+  "transliteration": "Al-Waqi'ah",
+  "revelation": "meccan",
+  "ayahCount": 96,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 57,
+  "nameAr": "الحديد",
+  "transliteration": "Al-Hadid",
+  "revelation": "medinan",
+  "ayahCount": 29,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 58,
+  "nameAr": "المجادلة",
+  "transliteration": "Al-Mujadila",
+  "revelation": "medinan",
+  "ayahCount": 22,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 59,
+  "nameAr": "الحشر",
+  "transliteration": "Al-Hashr",
+  "revelation": "medinan",
+  "ayahCount": 24,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 60,
+  "nameAr": "الممتحنة",
+  "transliteration": "Al-Mumtahanah",
+  "revelation": "medinan",
+  "ayahCount": 13,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 61,
+  "nameAr": "الصف",
+  "transliteration": "As-Saf",
+  "revelation": "medinan",
+  "ayahCount": 14,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 62,
+  "nameAr": "الجمعة",
+  "transliteration": "Al-Jumu'ah",
+  "revelation": "medinan",
+  "ayahCount": 11,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 63,
+  "nameAr": "المنافقون",
+  "transliteration": "Al-Munafiqun",
+  "revelation": "medinan",
+  "ayahCount": 11,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 64,
+  "nameAr": "التغابن",
+  "transliteration": "At-Taghabun",
+  "revelation": "medinan",
+  "ayahCount": 18,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 65,
+  "nameAr": "الطلاق",
+  "transliteration": "At-Talaq",
+  "revelation": "medinan",
+  "ayahCount": 12,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 66,
+  "nameAr": "التحريم",
+  "transliteration": "At-Tahrim",
+  "revelation": "medinan",
+  "ayahCount": 12,
+  "available": false,
+  "juz": null
+ },
+ {
+  "number": 67,
+  "nameAr": "الملك",
+  "transliteration": "Al-Mulk",
+  "revelation": "meccan",
+  "ayahCount": 30,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 68,
+  "nameAr": "القلم",
+  "transliteration": "Al-Qalam",
+  "revelation": "meccan",
+  "ayahCount": 52,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 69,
+  "nameAr": "الحاقة",
+  "transliteration": "Al-Haqqah",
+  "revelation": "meccan",
+  "ayahCount": 52,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 70,
+  "nameAr": "المعارج",
+  "transliteration": "Al-Ma'arij",
+  "revelation": "meccan",
+  "ayahCount": 44,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 71,
+  "nameAr": "نوح",
+  "transliteration": "Nuh",
+  "revelation": "meccan",
+  "ayahCount": 28,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 72,
+  "nameAr": "الجن",
+  "transliteration": "Al-Jinn",
+  "revelation": "meccan",
+  "ayahCount": 28,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 73,
+  "nameAr": "المزمل",
+  "transliteration": "Al-Muzzammil",
+  "revelation": "meccan",
+  "ayahCount": 20,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 74,
+  "nameAr": "المدثر",
+  "transliteration": "Al-Muddaththir",
+  "revelation": "meccan",
+  "ayahCount": 56,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 75,
+  "nameAr": "القيامة",
+  "transliteration": "Al-Qiyamah",
+  "revelation": "meccan",
+  "ayahCount": 40,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 76,
+  "nameAr": "الانسان",
+  "transliteration": "Al-Insan",
+  "revelation": "medinan",
+  "ayahCount": 31,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 77,
+  "nameAr": "المرسلات",
+  "transliteration": "Al-Mursalat",
+  "revelation": "meccan",
+  "ayahCount": 50,
+  "available": false,
+  "juz": 29
+ },
+ {
+  "number": 78,
+  "nameAr": "النبإ",
+  "transliteration": "An-Naba",
+  "revelation": "meccan",
+  "ayahCount": 40,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 79,
+  "nameAr": "النازعات",
+  "transliteration": "An-Nazi'at",
+  "revelation": "meccan",
+  "ayahCount": 46,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 80,
+  "nameAr": "عبس",
+  "transliteration": "'Abasa",
+  "revelation": "meccan",
+  "ayahCount": 42,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 81,
+  "nameAr": "التكوير",
+  "transliteration": "At-Takwir",
+  "revelation": "meccan",
+  "ayahCount": 29,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 82,
+  "nameAr": "الإنفطار",
+  "transliteration": "Al-Infitar",
+  "revelation": "meccan",
+  "ayahCount": 19,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 83,
+  "nameAr": "المطففين",
+  "transliteration": "Al-Mutaffifin",
+  "revelation": "meccan",
+  "ayahCount": 36,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 84,
+  "nameAr": "الإنشقاق",
+  "transliteration": "Al-Inshiqaq",
+  "revelation": "meccan",
+  "ayahCount": 25,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 85,
+  "nameAr": "البروج",
+  "transliteration": "Al-Buruj",
+  "revelation": "meccan",
+  "ayahCount": 22,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 86,
+  "nameAr": "الطارق",
+  "transliteration": "At-Tariq",
+  "revelation": "meccan",
+  "ayahCount": 17,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 87,
+  "nameAr": "الأعلى",
+  "transliteration": "Al-A'la",
+  "revelation": "meccan",
+  "ayahCount": 19,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 88,
+  "nameAr": "الغاشية",
+  "transliteration": "Al-Ghashiyah",
+  "revelation": "meccan",
+  "ayahCount": 26,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 89,
+  "nameAr": "الفجر",
+  "transliteration": "Al-Fajr",
+  "revelation": "meccan",
+  "ayahCount": 30,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 90,
+  "nameAr": "البلد",
+  "transliteration": "Al-Balad",
+  "revelation": "meccan",
+  "ayahCount": 20,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 91,
+  "nameAr": "الشمس",
+  "transliteration": "Ash-Shams",
+  "revelation": "meccan",
+  "ayahCount": 15,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 92,
+  "nameAr": "الليل",
+  "transliteration": "Al-Layl",
+  "revelation": "meccan",
+  "ayahCount": 21,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 93,
+  "nameAr": "الضحى",
+  "transliteration": "Ad-Duhaa",
+  "revelation": "meccan",
+  "ayahCount": 11,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 94,
+  "nameAr": "الشرح",
+  "transliteration": "Ash-Sharh",
+  "revelation": "meccan",
+  "ayahCount": 8,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 95,
+  "nameAr": "التين",
+  "transliteration": "At-Tin",
+  "revelation": "meccan",
+  "ayahCount": 8,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 96,
+  "nameAr": "العلق",
+  "transliteration": "Al-'Alaq",
+  "revelation": "meccan",
+  "ayahCount": 19,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 97,
+  "nameAr": "القدر",
+  "transliteration": "Al-Qadr",
+  "revelation": "meccan",
+  "ayahCount": 5,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 98,
+  "nameAr": "البينة",
+  "transliteration": "Al-Bayyinah",
+  "revelation": "medinan",
+  "ayahCount": 8,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 99,
+  "nameAr": "الزلزلة",
+  "transliteration": "Az-Zalzalah",
+  "revelation": "medinan",
+  "ayahCount": 8,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 100,
+  "nameAr": "العاديات",
+  "transliteration": "Al-'Adiyat",
+  "revelation": "meccan",
+  "ayahCount": 11,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 101,
+  "nameAr": "القارعة",
+  "transliteration": "Al-Qari'ah",
+  "revelation": "meccan",
+  "ayahCount": 11,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 102,
+  "nameAr": "التكاثر",
+  "transliteration": "At-Takathur",
+  "revelation": "meccan",
+  "ayahCount": 8,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 103,
+  "nameAr": "العصر",
+  "transliteration": "Al-'Asr",
+  "revelation": "meccan",
+  "ayahCount": 3,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 104,
+  "nameAr": "الهمزة",
+  "transliteration": "Al-Humazah",
+  "revelation": "meccan",
+  "ayahCount": 9,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 105,
+  "nameAr": "الفيل",
+  "transliteration": "Al-Fil",
+  "revelation": "meccan",
+  "ayahCount": 5,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 106,
+  "nameAr": "قريش",
+  "transliteration": "Quraysh",
+  "revelation": "meccan",
+  "ayahCount": 4,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 107,
+  "nameAr": "الماعون",
+  "transliteration": "Al-Ma'un",
+  "revelation": "meccan",
+  "ayahCount": 7,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 108,
+  "nameAr": "الكوثر",
+  "transliteration": "Al-Kawthar",
+  "revelation": "meccan",
+  "ayahCount": 3,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 109,
+  "nameAr": "الكافرون",
+  "transliteration": "Al-Kafirun",
+  "revelation": "meccan",
+  "ayahCount": 6,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 110,
+  "nameAr": "النصر",
+  "transliteration": "An-Nasr",
+  "revelation": "medinan",
+  "ayahCount": 3,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 111,
+  "nameAr": "المسد",
+  "transliteration": "Al-Masad",
+  "revelation": "meccan",
+  "ayahCount": 5,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 112,
+  "nameAr": "الإخلاص",
+  "transliteration": "Al-Ikhlas",
+  "revelation": "meccan",
+  "ayahCount": 4,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 113,
+  "nameAr": "الفلق",
+  "transliteration": "Al-Falaq",
+  "revelation": "meccan",
+  "ayahCount": 5,
+  "available": true,
+  "juz": 30
+ },
+ {
+  "number": 114,
+  "nameAr": "الناس",
+  "transliteration": "An-Nas",
+  "revelation": "meccan",
+  "ayahCount": 6,
+  "available": true,
+  "juz": 30
+ }
+]

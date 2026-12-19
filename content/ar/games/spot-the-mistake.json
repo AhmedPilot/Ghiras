@@ -1,0 +1,396 @@
+[
+ {
+  "id": "sm-queue",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "situation": "في المقصف، وقف الأطفال في الطابور.",
+  "statements": [
+   {
+    "text": "سلمى انتظرت دورها بهدوء.",
+    "mistake": false
+   },
+   {
+    "text": "خالد تجاوز الطابور ووقف في المقدمة.",
+    "mistake": true
+   },
+   {
+    "text": "عمر قال شكراً للبائع.",
+    "mistake": false
+   }
+  ],
+  "explanation": "تجاوز الطابور ليس عدلاً مع من ينتظرون.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-park",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "situation": "ذهبت العائلة إلى الحديقة.",
+  "statements": [
+   {
+    "text": "رمى أحمد علبة العصير على العشب.",
+    "mistake": true
+   },
+   {
+    "text": "سقت ليلى الزهور بالماء المتبقي.",
+    "mistake": false
+   },
+   {
+    "text": "جلس الجميع على المقعد بهدوء.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نضع القمامة في السلة ونحافظ على نظافة الحديقة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-online",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "situation": "تلعب مريم لعبة على الإنترنت.",
+  "statements": [
+   {
+    "text": "أرسلت مريم عنوان بيتها لشخص لا تعرفه.",
+    "mistake": true
+   },
+   {
+    "text": "لعبت مريم في الوقت الذي سمح به والداها.",
+    "mistake": false
+   },
+   {
+    "text": "أخبرت مريم أمها عن رسالة غريبة.",
+    "mistake": false
+   }
+  ],
+  "explanation": "لا نشارك العنوان مع الغرباء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-class",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "situation": "في الفصل أثناء الدرس.",
+  "statements": [
+   {
+    "text": "رفع يوسف يده قبل أن يتكلم.",
+    "mistake": false
+   },
+   {
+    "text": "أخذت هند قلم زميلتها دون إذن.",
+    "mistake": true
+   },
+   {
+    "text": "استمع الطلاب إلى المعلم.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نستأذن قبل أخذ أشياء غيرنا.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-home",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "situation": "في البيت بعد العشاء.",
+  "statements": [
+   {
+    "text": "ساعد زيد أمه في ترتيب المائدة.",
+    "mistake": false
+   },
+   {
+    "text": "ترك سامي الماء يجري وهو يغسل يديه طويلاً.",
+    "mistake": true
+   },
+   {
+    "text": "شكر الجميع الله على الطعام.",
+    "mistake": false
+   }
+  ],
+  "explanation": "لا نسرف في الماء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-neighbor",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "situation": "في العمارة التي يسكنها جارنا المريض.",
+  "statements": [
+   {
+    "text": "لعب الأطفال بالكرة بقوة عند باب الجار ليلاً.",
+    "mistake": true
+   },
+   {
+    "text": "حملت فاطمة الأكياس عن الجارة الكبيرة.",
+    "mistake": false
+   },
+   {
+    "text": "ألقى علي التحية على الجيران.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نراعي راحة جيراننا.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-game",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "situation": "في مباراة كرة القدم المدرسية.",
+  "statements": [
+   {
+    "text": "صافح الفريقان بعضهما بعد المباراة.",
+    "mistake": false
+   },
+   {
+    "text": "غضب حسن من الخسارة ودفع زميله.",
+    "mistake": true
+   },
+   {
+    "text": "هنّأ الفريق الخاسر الفريق الفائز.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نتحكم في غضبنا ونتقبل الخسارة بروح رياضية.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-wudu",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "situation": "تتعلم سارة الوضوء.",
+  "statements": [
+   {
+    "text": "بدأت سارة بالنية والتسمية.",
+    "mistake": false
+   },
+   {
+    "text": "غسلت سارة رجليها قبل وجهها.",
+    "mistake": true
+   },
+   {
+    "text": "لم تسرف سارة في الماء.",
+    "mistake": false
+   }
+  ],
+  "explanation": "الترتيب في الوضوء: الوجه ثم اليدان ثم مسح الرأس ثم الرجلان كما في الآية.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة المائدة: 6",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-prayer",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "situation": "يصلي عمر صلاة الظهر.",
+  "statements": [
+   {
+    "text": "صلى عمر أربع ركعات.",
+    "mistake": false
+   },
+   {
+    "text": "أسرع عمر في الركوع والسجود دون طمأنينة.",
+    "mistake": true
+   },
+   {
+    "text": "استقبل عمر القبلة.",
+    "mistake": false
+   }
+  ],
+  "explanation": "الطمأنينة في الصلاة ركن، ولا نسرع فيها.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (757)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-library",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "situation": "في مكتبة المدرسة.",
+  "statements": [
+   {
+    "text": "تحدث بلال بصوت عالٍ جداً.",
+    "mistake": true
+   },
+   {
+    "text": "أعادت نور الكتاب إلى مكانه.",
+    "mistake": false
+   },
+   {
+    "text": "حافظ سليم على صفحات الكتاب.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نتحدث بهدوء في المكتبة احتراماً للآخرين.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-street",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "situation": "في الطريق إلى المدرسة.",
+  "statements": [
+   {
+    "text": "عبر ماجد الشارع من ممر المشاة.",
+    "mistake": false
+   },
+   {
+    "text": "عبر رامي الشارع بين السيارات وهو يجري.",
+    "mistake": true
+   },
+   {
+    "text": "أمسك الصغير يد أخيه الكبير.",
+    "mistake": false
+   }
+  ],
+  "explanation": "نعبر الشارع من ممر المشاة بحذر.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sm-eat",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "situation": "على مائدة الطعام.",
+  "statements": [
+   {
+    "text": "قال إبراهيم: بسم الله قبل الأكل.",
+    "mistake": false
+   },
+   {
+    "text": "أكل إبراهيم باليد اليمنى.",
+    "mistake": false
+   },
+   {
+    "text": "عاب رامي الطعام وقال إنه سيئ.",
+    "mistake": true
+   }
+  ],
+  "explanation": "لا نعيب الطعام، فإن أعجبنا أكلناه وإلا تركناه.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3563)، صحيح مسلم (2064)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

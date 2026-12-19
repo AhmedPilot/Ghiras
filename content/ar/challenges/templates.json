@@ -1,0 +1,221 @@
+[
+ {
+  "id": "listen-surah",
+  "kind": "scored",
+  "title": "استمع إلى سورة قصيرة واقرأها",
+  "description": "افتح سورة قصيرة من جزء عمّ واقرأها آية آية.",
+  "activity": "quran",
+  "href": "/quran/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "review-surah",
+  "kind": "scored",
+  "title": "راجع سورة حفظتها",
+  "description": "اختبر حفظك بإخفاء الآيات ثم إظهارها.",
+  "activity": "quran",
+  "href": "/quran/",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "new-word",
+  "kind": "scored",
+  "title": "تعلّم معنى كلمة جديدة من القرآن",
+  "description": "اختر سورة واقرأ معاني كلماتها.",
+  "activity": "quran",
+  "href": "/quran/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "read-story",
+  "kind": "scored",
+  "title": "اقرأ قصة قصيرة",
+  "description": "اختر قصة من قصص الأنبياء واقرأ فصلاً منها.",
+  "activity": "story",
+  "href": "/stories/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "three-questions",
+  "kind": "scored",
+  "title": "أجب عن ثلاثة أسئلة",
+  "description": "العب سباق المعرفة وأجب عن ثلاثة أسئلة.",
+  "activity": "quiz",
+  "href": "/games/knowledge-race/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "akhlaq-scenario",
+  "kind": "scored",
+  "title": "تعلّم خُلقاً جميلاً",
+  "description": "جرّب موقفاً من «ماذا تفعل لو؟».",
+  "activity": "akhlaq",
+  "href": "/akhlaq/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "adhkar-one",
+  "kind": "scored",
+  "title": "تعلّم ذكراً جديداً",
+  "description": "اختر ذكراً من أذكار اليوم واحفظه.",
+  "activity": "adhkar",
+  "href": "/adhkar/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "play-game",
+  "kind": "scored",
+  "title": "العب لعبة تعليمية",
+  "description": "اختر لعبة من مدينة الألعاب.",
+  "activity": "game",
+  "href": "/games/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "prayer-lesson",
+  "kind": "scored",
+  "title": "تعلّم درساً عن الصلاة",
+  "description": "افتح درساً من دروس صلاتي.",
+  "activity": "lesson",
+  "href": "/prayer/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "wudu-lesson",
+  "kind": "scored",
+  "title": "راجع خطوات الوضوء",
+  "description": "افتح درس خطوات الوضوء ورتّب الخطوات.",
+  "activity": "lesson",
+  "href": "/wudu/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "memory-game",
+  "kind": "scored",
+  "title": "العب بطاقات الذاكرة",
+  "description": "طابق البطاقات المتشابهة.",
+  "activity": "game",
+  "href": "/games/memory-cards/",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ]
+ },
+ {
+  "id": "family-play",
+  "kind": "offline",
+  "title": "العب تحدي العائلة",
+  "description": "اجمع أفراد أسرتك والعبوا معاً.",
+  "activity": "family",
+  "href": "/family/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "help-family",
+  "kind": "offline",
+  "title": "ساعد أحد أفراد أسرتك",
+  "description": "ساعد أمك أو أباك أو أحد إخوتك في عمل من أعمال البيت. (نشاط اختياري خارج الشاشة)",
+  "activity": "kindness",
+  "href": "/challenges/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "kind-word",
+  "kind": "offline",
+  "title": "قل كلمة طيبة",
+  "description": "قل كلمة طيبة لشخص في بيتك أو مدرستك. (نشاط اختياري خارج الشاشة)",
+  "activity": "kindness",
+  "href": "/challenges/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ },
+ {
+  "id": "water-plant",
+  "kind": "offline",
+  "title": "اسقِ نبتة حقيقية",
+  "description": "إن كان في بيتك نبتة، اسقها بمساعدة أحد والديك. (نشاط اختياري خارج الشاشة)",
+  "activity": "kindness",
+  "href": "/challenges/",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ]
+ },
+ {
+  "id": "tidy-room",
+  "kind": "offline",
+  "title": "رتّب غرفتك",
+  "description": "رتّب ألعابك وكتبك في مكانها. (نشاط اختياري خارج الشاشة)",
+  "activity": "kindness",
+  "href": "/challenges/",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ]
+ }
+]

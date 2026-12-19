@@ -1,0 +1,346 @@
+[
+ {
+  "id": "mw-1",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "before": "نقول قبل الطعام: بسم",
+  "after": "",
+  "answer": "الله",
+  "distractors": [
+   "الرحمن",
+   "الحمد"
+  ],
+  "explanation": "نقول: بسم الله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (5376)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-2",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "before": "أركان الإسلام",
+  "after": "",
+  "answer": "خمسة",
+  "distractors": [
+   "ثلاثة",
+   "عشرة"
+  ],
+  "explanation": "أركان الإسلام خمسة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (8)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-3",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "before": "قبلة المسلمين هي",
+  "after": "المشرفة",
+  "answer": "الكعبة",
+  "distractors": [
+   "الأقصى",
+   "الجبل"
+  ],
+  "explanation": "الكعبة قبلة المسلمين.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة البقرة: 144",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-4",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "نقول في الركوع: سبحان ربي",
+  "after": "",
+  "answer": "العظيم",
+  "distractors": [
+   "الأعلى",
+   "الكريم"
+  ],
+  "explanation": "في الركوع: سبحان ربي العظيم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (772)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-5",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "نقول في السجود: سبحان ربي",
+  "after": "",
+  "answer": "الأعلى",
+  "distractors": [
+   "العظيم",
+   "الرحيم"
+  ],
+  "explanation": "في السجود: سبحان ربي الأعلى.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (772)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-6",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "«تبسمك في وجه أخيك لك",
+  "after": "»",
+  "answer": "صدقة",
+  "distractors": [
+   "هدية",
+   "فرحة"
+  ],
+  "explanation": "الابتسامة صدقة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سنن الترمذي (1956)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-7",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "«من غشنا فليس",
+  "after": "»",
+  "answer": "منا",
+  "distractors": [
+   "صديقنا",
+   "معنا"
+  ],
+  "explanation": "الحديث يحذّر من الغش.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح مسلم (101)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-8",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "before": "«ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند",
+  "after": "»",
+  "answer": "الغضب",
+  "distractors": [
+   "الفرح",
+   "الطعام"
+  ],
+  "explanation": "القوي من يملك نفسه عند الغضب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (6114)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-9",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "before": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب",
+  "after": "»",
+  "answer": "لنفسه",
+  "distractors": [
+   "لصديقه",
+   "لأبيه"
+  ],
+  "explanation": "نحب الخير للآخرين كما نحبه لأنفسنا.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (13)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-10",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "before": "نصوم في شهر",
+  "after": "",
+  "answer": "رمضان",
+  "distractors": [
+   "شعبان",
+   "رجب"
+  ],
+  "explanation": "نصوم شهر رمضان.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة البقرة: 185",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-11",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "وُلد النبي ﷺ في",
+  "after": "المكرمة",
+  "answer": "مكة",
+  "distractors": [
+   "المدينة",
+   "القدس"
+  ],
+  "explanation": "وُلد النبي ﷺ في مكة المكرمة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-12",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "before": "نزل الوحي أول مرة في غار",
+  "after": "",
+  "answer": "حراء",
+  "distractors": [
+   "ثور",
+   "أحد"
+  ],
+  "explanation": "نزل الوحي في غار حراء.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-13",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "before": "عندما نعطس نقول: الحمد",
+  "after": "",
+  "answer": "لله",
+  "distractors": [
+   "للناس",
+   "كثيراً"
+  ],
+  "explanation": "نقول: الحمد لله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (6224)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mw-14",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "before": "«الكلمة الطيبة",
+  "after": "»",
+  "answer": "صدقة",
+  "distractors": [
+   "جميلة",
+   "هدية"
+  ],
+  "explanation": "الكلمة الطيبة صدقة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (2989)، صحيح مسلم (1009)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

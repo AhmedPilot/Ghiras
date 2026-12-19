@@ -1,0 +1,246 @@
+[
+ {
+  "id": "seerah-1",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "order": 1,
+  "title": "المولد",
+  "content": "وُلد النبي ﷺ في مكة المكرمة في عام الفيل.",
+  "question": {
+   "prompt": "في أي عام وُلد النبي ﷺ؟",
+   "options": [
+    "عام الفيل",
+    "عام الحزن",
+    "عام الهجرة"
+   ],
+   "answerIndex": 0,
+   "explanation": "وُلد في عام الفيل."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-2",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "order": 2,
+  "title": "في البادية",
+  "content": "أرضعته حليمة السعدية في بادية بني سعد، فنشأ في هواء البادية النقي.",
+  "question": {
+   "prompt": "من أرضعت النبي ﷺ في البادية؟",
+   "options": [
+    "حليمة السعدية",
+    "آمنة",
+    "خديجة"
+   ],
+   "answerIndex": 0,
+   "explanation": "حليمة السعدية."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-3",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "order": 3,
+  "title": "الصادق الأمين",
+  "content": "عُرف بين قريش بالصدق والأمانة فلقبوه بالصادق الأمين.",
+  "question": {
+   "prompt": "بماذا لقبته قريش؟",
+   "options": [
+    "الصادق الأمين",
+    "الشجاع",
+    "الكريم"
+   ],
+   "answerIndex": 0,
+   "explanation": "الصادق الأمين."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-4",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 4,
+  "title": "غار حراء",
+  "content": "نزل عليه الوحي في غار حراء وعمره أربعون سنة، وأول ما نزل: اقرأ.",
+  "question": {
+   "prompt": "كم كان عمره ﷺ عند نزول الوحي؟",
+   "options": [
+    "أربعون سنة",
+    "عشرون سنة",
+    "ستون سنة"
+   ],
+   "answerIndex": 0,
+   "explanation": "كان عمره أربعين سنة."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-5",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 5,
+  "title": "الهجرة",
+  "content": "هاجر مع أبي بكر الصديق إلى المدينة، واختبآ في غار ثور ثلاث ليال.",
+  "question": {
+   "prompt": "في أي غار اختبأ النبي ﷺ وأبو بكر؟",
+   "options": [
+    "غار ثور",
+    "غار حراء",
+    "غار أحد"
+   ],
+   "answerIndex": 0,
+   "explanation": "غار ثور."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3905)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-6",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 6,
+  "title": "مسجد قباء",
+  "content": "عند وصوله بنى مسجد قباء، أول مسجد في الإسلام.",
+  "question": {
+   "prompt": "ما أول مسجد بُني في الإسلام؟",
+   "options": [
+    "مسجد قباء",
+    "المسجد النبوي",
+    "المسجد الحرام"
+   ],
+   "answerIndex": 0,
+   "explanation": "مسجد قباء."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-7",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 7,
+  "title": "المسجد النبوي",
+  "content": "بنى النبي ﷺ المسجد النبوي في المدينة وشارك أصحابه في بنائه بيده.",
+  "question": {
+   "prompt": "هل شارك النبي ﷺ في بناء المسجد النبوي؟",
+   "options": [
+    "نعم، بيده الشريفة",
+    "لا",
+    "لم يُبنَ في عهده"
+   ],
+   "answerIndex": 0,
+   "explanation": "شارك في البناء مع أصحابه."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (428)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seerah-8",
+  "ageGroup": [
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "medium",
+  "order": 8,
+  "title": "الرحمة",
+  "content": "كان رحيماً بالأطفال، يسلم عليهم ويلاطفهم، ورحيماً بالحيوان.",
+  "question": {
+   "prompt": "كيف كان النبي ﷺ يعامل الأطفال؟",
+   "options": [
+    "برحمة ولطف",
+    "بقسوة",
+    "لم يكن يهتم بهم"
+   ],
+   "answerIndex": 0,
+   "explanation": "كان يسلم على الصبيان ويلاطفهم — صحيح البخاري (6247)."
+  },
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (6247)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

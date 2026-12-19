@@ -1,0 +1,216 @@
+{
+  "source": {
+    "id": "quranenc-uthmani-via-quran-json",
+    "package": "quran-json",
+    "packageVersion": "3.1.2",
+    "name": "The Noble Qur'an Encyclopedia (quranenc.com) — Uthmani text",
+    "compiler": "quran-json by Risan Bagja Pradana",
+    "license": "CC BY-SA 4.0 (compilation); Quran text from quranenc.com",
+    "url": "https://github.com/risan/quran-json",
+    "upstreamUrl": "https://quranenc.com",
+    "riwaya": "Hafs 'an 'Asim",
+    "countsSource": "quran-meta@7.1.0 (Hafs)"
+  },
+  "importedAt": "2026-12-19",
+  "scope": [
+    1,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ],
+  "totalAyahsInSource": 6236,
+  "surahs": {
+    "1": {
+      "ayahCount": 7,
+      "checksum": "bad160c8bdce706b7373d6021317b9660ef1fa0787a09929bc0cd459bbf24790"
+    },
+    "78": {
+      "ayahCount": 40,
+      "checksum": "74d774e7dcce0513f488a8013e608688de3212bc1fd6fdb6cc5b3210eedc8149"
+    },
+    "79": {
+      "ayahCount": 46,
+      "checksum": "26e5c764154aea3902498e9df6c6c6bc0d0f7ef0253f563e8d46436436205135"
+    },
+    "80": {
+      "ayahCount": 42,
+      "checksum": "5c6a3d98bba6039529abbd14204b193383623f988d4654d0dd2f80336e521d85"
+    },
+    "81": {
+      "ayahCount": 29,
+      "checksum": "d112873700e41d3771cdd8d346ddd9a0cf54c650a89d47c92cbd99172e48f900"
+    },
+    "82": {
+      "ayahCount": 19,
+      "checksum": "7e4f03d2e2e92e17c93e20f70cfe281ecc76d592ff5f387c81b01f780ab25580"
+    },
+    "83": {
+      "ayahCount": 36,
+      "checksum": "e3f7c84d71d2494be388bc94682ac666dd5b0a4408b3ca5a9128878aaabb64d6"
+    },
+    "84": {
+      "ayahCount": 25,
+      "checksum": "b1d17a7ba56a03b417651651ab6cf485647289b69badfe438971ac5ce79065ff"
+    },
+    "85": {
+      "ayahCount": 22,
+      "checksum": "4dd22929f6b5a7b06b6f6a24919bfb379cc04bb8cdbd9aa119352fcd0c865713"
+    },
+    "86": {
+      "ayahCount": 17,
+      "checksum": "dd54cdd04c63b8a5b24d10e1d6a903c3b0d3a53600c755ca4dc988af7397afee"
+    },
+    "87": {
+      "ayahCount": 19,
+      "checksum": "9d3f19a03bec12200d1d58216ab7595fa363f6e5379c9b8039a332157420cc8f"
+    },
+    "88": {
+      "ayahCount": 26,
+      "checksum": "56d25ba9add48a9a370350589618d6cc4aa8e57559a81399420188b3bdce6de0"
+    },
+    "89": {
+      "ayahCount": 30,
+      "checksum": "527095751e4b0114b66e4ccdb2dd4b8e1885430f83b023752024d58e6de4129e"
+    },
+    "90": {
+      "ayahCount": 20,
+      "checksum": "2b24eafd3995ce94c95d96da86df4c1f69d6edba363895d2ef54ed6ae8a279ee"
+    },
+    "91": {
+      "ayahCount": 15,
+      "checksum": "eafb4c6ae891aa06238743da909143a10f30a3bd420a6ec7d02b4fc9716fb822"
+    },
+    "92": {
+      "ayahCount": 21,
+      "checksum": "3f8bcea55ac1d2a555e9a3db2e8081177e2a768c7281a99a310331ed796a46a3"
+    },
+    "93": {
+      "ayahCount": 11,
+      "checksum": "90421e37a3dfc27bf4e02168b70fdbb3f35262f70db6082f48ca8e102c85c6f9"
+    },
+    "94": {
+      "ayahCount": 8,
+      "checksum": "87c1e0a8b5bc1ac81e1e7b8398e52c650a4135f62bf89c87ac677d5e41a5d836"
+    },
+    "95": {
+      "ayahCount": 8,
+      "checksum": "05a693ace624bba07de799fd8fa9cb40975f6e5600b125523111e329981a2678"
+    },
+    "96": {
+      "ayahCount": 19,
+      "checksum": "cc2aa71dfee80d41f7d3b5a3dd557b800c41b99f38a8991cb009f1da76c2c4ea"
+    },
+    "97": {
+      "ayahCount": 5,
+      "checksum": "1ae0bb520b99c3d946ec0305b4501de76580f007291bec9b08c327103660c062"
+    },
+    "98": {
+      "ayahCount": 8,
+      "checksum": "5169efd371a576b99c3ac66b009cabd4459c0ecb5976c2caa58df54b90a663b5"
+    },
+    "99": {
+      "ayahCount": 8,
+      "checksum": "4a7db91c16ceab26063e24a604afdf872ed63681a0b6367a5635e0915ad0abb5"
+    },
+    "100": {
+      "ayahCount": 11,
+      "checksum": "15cd7ec99a1daf2c1979397b16f03924a151899a5fb5087c8f2039a16ae9f7cf"
+    },
+    "101": {
+      "ayahCount": 11,
+      "checksum": "39488a6f72dd1381b6d4211d3a7998b15e2c790b889f8ff3900c5333e9a5a234"
+    },
+    "102": {
+      "ayahCount": 8,
+      "checksum": "0b1e18fc7579dfcbd4953ffcea28d4284a876225d78b120d89fffb8863a5a353"
+    },
+    "103": {
+      "ayahCount": 3,
+      "checksum": "218f2fa7431aac92e82c54dbf12140edd7ca192c260cd962807724fb7c9ac787"
+    },
+    "104": {
+      "ayahCount": 9,
+      "checksum": "8361150846c40adf89f387b7dbb5a5ec9e9e52cff4ce9ebeb7c271e18945bd82"
+    },
+    "105": {
+      "ayahCount": 5,
+      "checksum": "c1950822e33d9258f3c3bcb5fa5d7adddeca381379adfc708b3290154be4bb9b"
+    },
+    "106": {
+      "ayahCount": 4,
+      "checksum": "970dbfe73ac4813b3469d1861d30abcebc9b60bd8c4e8661769900584fac31da"
+    },
+    "107": {
+      "ayahCount": 7,
+      "checksum": "d3386343bd2f9df378fb7849737e0cfbcd2ff373e172094876d662b9cce683ed"
+    },
+    "108": {
+      "ayahCount": 3,
+      "checksum": "93ade7e285d339385bbdfacdf2b0986491abb666bee8d389401d90310afad18b"
+    },
+    "109": {
+      "ayahCount": 6,
+      "checksum": "353f69b7a48e89bcff8c471e41c636b687608606755b4b4d093de787f890168f"
+    },
+    "110": {
+      "ayahCount": 3,
+      "checksum": "b31a7422b425759bddde5de24d1789bdf87e17ae210617362ca874695218a3b8"
+    },
+    "111": {
+      "ayahCount": 5,
+      "checksum": "5d54d9bfe28e9fdcfb5b1127bfef42c134a1520aad44e4b2b0049c4134bb53d4"
+    },
+    "112": {
+      "ayahCount": 4,
+      "checksum": "f66d57d215ab4cd3b3110ffaddcdce87f49ad2cc457a3ec43b975ef5b3b6b684"
+    },
+    "113": {
+      "ayahCount": 5,
+      "checksum": "8de946ee68c95d38c65676b51e36baf3dfea6c26fdd5fd5c9dc1f8e673143c41"
+    },
+    "114": {
+      "ayahCount": 6,
+      "checksum": "57d226845343b24b8d0f45f67abd30e0c0d3bd55914dd3a0484746460b288170"
+    }
+  },
+  "humanVerification": {
+    "status": "pending_review",
+    "note": "Text integrity is machine-verified (counts, order, checksums). A qualified human reviewer must compare the imported text against a printed Mushaf (Madinah Mushaf, Hafs) before public release and record their name and date here.",
+    "reviewedBy": null,
+    "reviewedAt": null
+  }
+}

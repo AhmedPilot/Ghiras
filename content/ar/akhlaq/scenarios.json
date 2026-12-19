@@ -1,0 +1,1394 @@
+[
+ {
+  "id": "found-money",
+  "slug": "found-money",
+  "title": "المال الضائع",
+  "topic": "الأمانة",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الأمانة في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "وجدت مبلغاً من المال على أرض الفصل في المدرسة، ماذا تفعل؟",
+  "options": [
+   {
+    "text": "آخذه وأشتري به الحلوى.",
+    "best": false,
+    "feedback": "المال ليس لنا، وصاحبه قد يكون حزيناً الآن ويبحث عنه. لنفكر معاً في طريقة تعيده إليه."
+   },
+   {
+    "text": "أعطيه للمعلم ليساعد في العثور على صاحبه.",
+    "best": true,
+    "feedback": "أحسنت! هذا تصرف أمين، فالمعلم يستطيع أن يجد صاحب المال ويعيده إليه."
+   },
+   {
+    "text": "أقسمه مع صديقي.",
+    "best": false,
+    "feedback": "مشاركة الأصدقاء جميلة، لكن هذا المال لشخص آخر. الأفضل أن نعيده لصاحبه."
+   }
+  ],
+  "advice": "إذا وجدت شيئاً ليس لك، سلّمه لشخص كبير موثوق مثل المعلم أو أحد والديك.",
+  "reference": {
+   "text": "﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا﴾",
+   "source": "سورة النساء: 58",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "broke-vase",
+  "slug": "broke-vase",
+  "title": "المزهرية المكسورة",
+  "topic": "الصدق",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الصدق في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "كنت تلعب بالكرة في البيت فانكسرت المزهرية، وسألتك أمك: من كسرها؟",
+  "options": [
+   {
+    "text": "أقول إن أخي الصغير هو من كسرها.",
+    "best": false,
+    "feedback": "إلقاء اللوم على غيرنا يؤذيه ويجعلنا غير صادقين. الصدق أجمل حتى لو كان صعباً."
+   },
+   {
+    "text": "أقول الحقيقة وأعتذر.",
+    "best": true,
+    "feedback": "رائع! الصدق شجاعة، وأمك ستقدّر صراحتك، ويمكنك أن تساعد في التنظيف."
+   },
+   {
+    "text": "أسكت وأختبئ في غرفتي.",
+    "best": false,
+    "feedback": "الاختباء لا يحل المشكلة. قول الحقيقة يريح القلب."
+   }
+  ],
+  "advice": "الصدق يبني الثقة. إذا أخطأت، قل الحقيقة واعتذر وحاول إصلاح الخطأ.",
+  "reference": {
+   "text": "«عليكم بالصدق، فإن الصدق يهدي إلى البر»",
+   "source": "صحيح البخاري (6094)، صحيح مسلم (2607)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "mother-tired",
+  "slug": "mother-tired",
+  "title": "أمي متعبة",
+  "topic": "بر الوالدين",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق بر الوالدين في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "عادت أمك من العمل متعبة، وكانت أطباق العشاء على الطاولة. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أساعدها في رفع الأطباق.",
+    "best": true,
+    "feedback": "أحسنت! مساعدة الأم من أجمل صور البر، وستُدخل السرور على قلبها."
+   },
+   {
+    "text": "أكمل اللعب على الجهاز.",
+    "best": false,
+    "feedback": "اللعب ممتع، لكن أمك تحتاج المساعدة الآن. يمكنك أن تلعب بعد ذلك."
+   },
+   {
+    "text": "أطلب منها أن تحضّر لي الحلوى.",
+    "best": false,
+    "feedback": "أمك متعبة الآن، فلنفكر كيف نساعدها بدلاً من أن نطلب منها المزيد."
+   }
+  ],
+  "advice": "بر الوالدين يكون بالكلمة الطيبة والمساعدة والطاعة في المعروف.",
+  "reference": {
+   "text": "﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾",
+   "source": "سورة الإسراء: 23",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "teacher-talking",
+  "slug": "teacher-talking",
+  "title": "المعلم يشرح",
+  "topic": "احترام المعلم",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق احترام المعلم في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "المعلم يشرح الدرس، وصديقك يريد أن يحكي لك قصة مضحكة. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أستمع لصديقي وأضحك بصوت عالٍ.",
+    "best": false,
+    "feedback": "هذا يشغلنا ويشغل زملاءنا عن الدرس، ويحزن المعلم."
+   },
+   {
+    "text": "أقول لصديقي بلطف: لنتحدث في الاستراحة.",
+    "best": true,
+    "feedback": "ممتاز! احترمت معلمك وصديقك معاً."
+   },
+   {
+    "text": "أخرج من الفصل.",
+    "best": false,
+    "feedback": "الخروج بلا إذن ليس تصرفاً مناسباً، والأفضل أن نؤجل الحديث."
+   }
+  ],
+  "advice": "نحترم المعلم بالإنصات له، ونؤجل أحاديثنا لوقت الاستراحة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "classmate-fell",
+  "slug": "classmate-fell",
+  "title": "زميل سقط",
+  "topic": "مساعدة الآخرين",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق مساعدة الآخرين في موقف من حياته اليومية.",
+  "scene": "playground",
+  "content": "سقط زميلك في ساحة المدرسة وتلوثت ملابسه، وبعض الأطفال يضحكون. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أضحك مع الأطفال.",
+    "best": false,
+    "feedback": "الضحك على من سقط يجرح مشاعره. تخيّل لو كنت مكانه."
+   },
+   {
+    "text": "أساعده على النهوض وأسأله إن كان بخير.",
+    "best": true,
+    "feedback": "أنت رائع! مساعدة الآخرين تجعل المدرسة مكاناً أجمل."
+   },
+   {
+    "text": "أتجاهله وأكمل اللعب.",
+    "best": false,
+    "feedback": "قد يحتاج زميلك المساعدة الآن، فلنقترب منه بلطف."
+   }
+  ],
+  "advice": "إذا رأيت أحداً يحتاج المساعدة، ساعده أو أخبر شخصاً كبيراً.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "one-sandwich",
+  "slug": "one-sandwich",
+  "title": "شطيرة واحدة",
+  "topic": "المشاركة",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق المشاركة في موقف من حياته اليومية.",
+  "scene": "school",
+  "content": "نسي صديقك طعامه في البيت وهو جائع، ومعك شطيرتان. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أعطيه شطيرة.",
+    "best": true,
+    "feedback": "أحسنت! المشاركة تُفرح القلوب وتقوّي الصداقة."
+   },
+   {
+    "text": "آكل الشطيرتين أمامه.",
+    "best": false,
+    "feedback": "صديقك جائع، والمشاركة أجمل من الأكل وحدنا."
+   },
+   {
+    "text": "أقول له: هذا ذنبك لأنك نسيت.",
+    "best": false,
+    "feedback": "كلنا ننسى أحياناً، والكلمة الطيبة والمساعدة أفضل."
+   }
+  ],
+  "advice": "نشارك ما لدينا مع من يحتاج، فالمشاركة تزيد المحبة.",
+  "reference": {
+   "text": "«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»",
+   "source": "صحيح البخاري (13)، صحيح مسلم (45)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "new-student",
+  "slug": "new-student",
+  "title": "طالب جديد",
+  "topic": "اللطف",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق اللطف في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "جاء طالب جديد إلى الفصل ويجلس وحيداً في الاستراحة. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أدعوه للعب معنا.",
+    "best": true,
+    "feedback": "ممتاز! اللطف مع الطالب الجديد يجعله يشعر بالأمان والسعادة."
+   },
+   {
+    "text": "أتركه وحده.",
+    "best": false,
+    "feedback": "قد يكون خائفاً أو خجولاً. ابتسامة صغيرة منك قد تغيّر يومه."
+   },
+   {
+    "text": "أهمس عنه مع أصدقائي.",
+    "best": false,
+    "feedback": "الهمس عن الآخرين يجرحهم. لنكن لطفاء."
+   }
+  ],
+  "advice": "الابتسامة والكلمة الطيبة صدقة، وتجعل الآخرين يشعرون بالترحيب.",
+  "reference": {
+   "text": "«تبسمك في وجه أخيك لك صدقة»",
+   "source": "سنن الترمذي (1956)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "friend-apologized",
+  "slug": "friend-apologized",
+  "title": "صديقي اعتذر",
+  "topic": "العفو",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق العفو في موقف من حياته اليومية.",
+  "scene": "playground",
+  "content": "أخذ صديقك لعبتك دون إذن ثم جاء يعتذر. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أقبل اعتذاره وأسامحه.",
+    "best": true,
+    "feedback": "رائع! العفو يجعل القلب صافياً ويحافظ على الصداقة."
+   },
+   {
+    "text": "أرفض وأقول لن أكلمك أبداً.",
+    "best": false,
+    "feedback": "صديقك اعترف بخطئه، والعفو أجمل من الخصام."
+   },
+   {
+    "text": "آخذ لعبته انتقاماً.",
+    "best": false,
+    "feedback": "الانتقام لا يصلح الأمور، بل يزيد المشكلة."
+   }
+  ],
+  "advice": "نقبل الاعتذار ونسامح، ويمكننا أن نتفق على قواعد للعب معاً.",
+  "reference": {
+   "text": "﴿وَلْيَعْفُوا وَلْيَصْفَحُوا﴾",
+   "source": "سورة النور: 22",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "long-queue",
+  "slug": "long-queue",
+  "title": "الطابور الطويل",
+  "topic": "الصبر",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الصبر في موقف من حياته اليومية.",
+  "scene": "shop",
+  "content": "تنتظر دورك في طابور طويل لشراء الطعام وأنت جائع. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أتجاوز الناس وأقف في المقدمة.",
+    "best": false,
+    "feedback": "الآخرون ينتظرون أيضاً، وتجاوزهم ليس عدلاً."
+   },
+   {
+    "text": "أنتظر دوري بهدوء.",
+    "best": true,
+    "feedback": "أحسنت! الصبر واحترام الدور من الأخلاق الجميلة."
+   },
+   {
+    "text": "أبكي وأصرخ.",
+    "best": false,
+    "feedback": "نفهم أنك جائع، لكن الصراخ لا يقرّب الدور. لنجرّب التنفس بهدوء."
+   }
+  ],
+  "advice": "الصبر يعني أن ننتظر بهدوء ونحترم حقوق الآخرين.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "new-gift",
+  "slug": "new-gift",
+  "title": "هدية جديدة",
+  "topic": "الشكر",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الشكر في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "أهداك جدك هدية لم تكن تتمناها. ماذا تقول؟",
+  "options": [
+   {
+    "text": "أقول: لا أحبها.",
+    "best": false,
+    "feedback": "هذه الكلمات قد تحزن جدك الذي فكّر فيك وأحبك."
+   },
+   {
+    "text": "أقول: شكراً يا جدي، جزاك الله خيراً.",
+    "best": true,
+    "feedback": "ما أجمل ذلك! الشكر يُسعد من أهدانا."
+   },
+   {
+    "text": "أرميها جانباً.",
+    "best": false,
+    "feedback": "الهدية تعبير عن المحبة، فلنحترمها ونشكر صاحبها."
+   }
+  ],
+  "advice": "نشكر من أحسن إلينا، ونقول: جزاك الله خيراً.",
+  "reference": {
+   "text": "«من صُنع إليه معروف فقال لفاعله: جزاك الله خيراً، فقد أبلغ في الثناء»",
+   "source": "سنن الترمذي (2035)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "messy-room",
+  "slug": "messy-room",
+  "title": "الغرفة المبعثرة",
+  "topic": "النظافة",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق النظافة في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "غرفتك مليئة بالألعاب المبعثرة وحان وقت النوم. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أرتّب ألعابي في مكانها.",
+    "best": true,
+    "feedback": "ممتاز! النظافة والترتيب يجعلان الغرفة جميلة ومريحة."
+   },
+   {
+    "text": "أتركها لأمي ترتبها.",
+    "best": false,
+    "feedback": "أمك تفعل الكثير، وترتيب ألعابك مسؤوليتك الصغيرة."
+   },
+   {
+    "text": "أخبئ الألعاب تحت السرير.",
+    "best": false,
+    "feedback": "إخفاء الفوضى ليس ترتيباً. لنضع كل لعبة في مكانها."
+   }
+  ],
+  "advice": "نحافظ على نظافة غرفتنا ونرتب أغراضنا بعد اللعب.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "promised-friend",
+  "slug": "promised-friend",
+  "title": "وعدت صديقي",
+  "topic": "الوفاء بالوعد",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الوفاء بالوعد في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "وعدت صديقك أن تعيد له قصته اليوم، لكنك لم تنهِ قراءتها بعد. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "لا أعيدها ولا أخبره.",
+    "best": false,
+    "feedback": "صديقك ينتظر الوفاء بالوعد، وقد يحتاج قصته."
+   },
+   {
+    "text": "أعيدها في الموعد، أو أطلب منه بأدب أن يسمح لي بيوم إضافي.",
+    "best": true,
+    "feedback": "أحسنت! الوفاء بالوعد والاستئذان بأدب من أخلاق المؤمن."
+   },
+   {
+    "text": "أقول إنني أضعتها.",
+    "best": false,
+    "feedback": "هذا ليس صدقاً، والصدق أجمل دائماً."
+   }
+  ],
+  "advice": "نفي بوعودنا، وإذا احتجنا وقتاً إضافياً نستأذن بأدب.",
+  "reference": {
+   "text": "﴿وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا﴾",
+   "source": "سورة الإسراء: 34",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "neighbor-noise",
+  "slug": "neighbor-noise",
+  "title": "الجار النائم",
+  "topic": "احترام الجيران",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق احترام الجيران في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "جارك المريض ينام، وأنت تريد أن تلعب بالكرة بقوة عند الجدار. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "ألعب بهدوء أو في مكان آخر.",
+    "best": true,
+    "feedback": "رائع! مراعاة الجيران خُلق عظيم."
+   },
+   {
+    "text": "ألعب بقوة لأنه بيتي.",
+    "best": false,
+    "feedback": "صحيح أنه بيتك، لكن الصوت يصل لجارك المريض ويزعجه."
+   },
+   {
+    "text": "أطرق بابه لأوقظه.",
+    "best": false,
+    "feedback": "جارك يحتاج الراحة، فلنتركه ينام."
+   }
+  ],
+  "advice": "نحترم جيراننا ولا نؤذيهم بالصوت أو غيره.",
+  "reference": {
+   "text": "«من كان يؤمن بالله واليوم الآخر فلا يؤذِ جاره»",
+   "source": "صحيح البخاري (6018)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "bullying",
+  "slug": "bullying",
+  "title": "زميل يتعرض للتنمر",
+  "topic": "تجنب التنمر",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق تجنب التنمر في موقف من حياته اليومية.",
+  "scene": "playground",
+  "content": "رأيت مجموعة من الأطفال يسخرون من زميل بسبب نظارته. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أنضم إليهم في السخرية.",
+    "best": false,
+    "feedback": "السخرية تؤذي القلب كثيراً. لا أحد يستحق أن يُسخر منه."
+   },
+   {
+    "text": "أقف مع زميلي وأخبر المعلم.",
+    "best": true,
+    "feedback": "أنت شجاع! الوقوف مع المظلوم وإخبار شخص كبير هو التصرف الصحيح."
+   },
+   {
+    "text": "أبتعد ولا أفعل شيئاً.",
+    "best": false,
+    "feedback": "زميلك يحتاج من يقف معه. يمكنك على الأقل أن تخبر المعلم."
+   }
+  ],
+  "advice": "التنمر خطأ. إذا رأيته أو تعرضت له، أخبر شخصاً كبيراً موثوقاً فوراً.",
+  "reference": {
+   "text": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ﴾",
+   "source": "سورة الحجرات: 11",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "asks-address",
+  "slug": "asks-address",
+  "title": "سؤال على الإنترنت",
+  "topic": "حماية المعلومات الشخصية",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق حماية المعلومات الشخصية في موقف من حياته اليومية.",
+  "scene": "screen",
+  "content": "أثناء لعبة على الإنترنت، سألك شخص لا تعرفه عن عنوان بيتك واسم مدرستك. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أخبره لأنه يبدو لطيفاً.",
+    "best": false,
+    "feedback": "لا نعطي معلوماتنا الشخصية لأي شخص لا نعرفه، حتى لو بدا لطيفاً."
+   },
+   {
+    "text": "لا أجيب وأخبر والديّ فوراً.",
+    "best": true,
+    "feedback": "ممتاز! هذا هو التصرف الآمن. والداك سيساعدانك."
+   },
+   {
+    "text": "أعطيه رقم هاتف صديقي بدلاً من رقمي.",
+    "best": false,
+    "feedback": "معلومات أصدقائنا خاصة أيضاً، ولا نعطيها لأحد."
+   }
+  ],
+  "advice": "لا نشارك عنواننا أو مدرستنا أو صورنا أو أرقامنا مع أحد على الإنترنت، ونخبر والدينا بأي سؤال غريب.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "secret-gift",
+  "slug": "secret-gift",
+  "title": "سر غريب",
+  "topic": "الأمان على الإنترنت",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الأمان على الإنترنت في موقف من حياته اليومية.",
+  "scene": "screen",
+  "content": "أرسل لك شخص في لعبة إلكترونية رسالة يقول فيها: سأعطيك هدية، لكن لا تخبر والديك. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أحتفظ بالسر لأحصل على الهدية.",
+    "best": false,
+    "feedback": "الأسرار التي تُطلب منا إخفاؤها عن والدينا ليست آمنة أبداً."
+   },
+   {
+    "text": "أخبر والديّ فوراً ولا أرد عليه.",
+    "best": true,
+    "feedback": "أحسنت جداً! لا توجد أسرار آمنة نخفيها عن والدينا، وأنت لم تخطئ بإخبارهما."
+   },
+   {
+    "text": "أرسل له صورتي.",
+    "best": false,
+    "feedback": "لا نرسل صورنا لأحد لا نعرفه. أخبر والديك فوراً."
+   }
+  ],
+  "advice": "إذا طلب منك أحد أن تخفي شيئاً عن والديك، فهذه علامة خطر. أخبر شخصاً كبيراً موثوقاً فوراً، ولن تكون في مشكلة.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "sibling-homework",
+  "slug": "sibling-homework",
+  "title": "أختي الصغيرة",
+  "topic": "مساعدة الإخوة",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق مساعدة الإخوة في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "أختك الصغيرة لا تستطيع ترتيب حقيبتها المدرسية وهي تبكي. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أساعدها وأعلّمها كيف ترتبها.",
+    "best": true,
+    "feedback": "رائع! مساعدة الإخوة تقوي المحبة في البيت."
+   },
+   {
+    "text": "أضحك عليها.",
+    "best": false,
+    "feedback": "أختك حزينة الآن، والضحك عليها يزيد حزنها."
+   },
+   {
+    "text": "أقول لها: لست مسؤولاً عنك.",
+    "best": false,
+    "feedback": "نحن عائلة واحدة، ومساعدة بعضنا من أجمل الأخلاق."
+   }
+  ],
+  "advice": "نساعد إخوتنا الصغار ونعلّمهم بلطف وصبر.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "thirsty-cat",
+  "slug": "thirsty-cat",
+  "title": "القطة العطشى",
+  "topic": "الرفق بالحيوان",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الرفق بالحيوان في موقف من حياته اليومية.",
+  "scene": "street",
+  "content": "رأيت قطة صغيرة عطشى في يوم حار. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أضع لها ماءً في إناء.",
+    "best": true,
+    "feedback": "ما أجملك! الرفق بالحيوان من الرحمة."
+   },
+   {
+    "text": "أرمي عليها الحجارة.",
+    "best": false,
+    "feedback": "الحيوانات تشعر بالألم مثلنا، وإيذاؤها خطأ كبير."
+   },
+   {
+    "text": "أطاردها لأمرح.",
+    "best": false,
+    "feedback": "القطة متعبة وعطشى، فلنساعدها بدلاً من إخافتها."
+   }
+  ],
+  "advice": "نرحم الحيوانات ونطعمها ونسقيها ولا نؤذيها، ونطلب من الكبار المساعدة إن كانت مصابة.",
+  "reference": {
+   "text": "«في كل كبدٍ رطبةٍ أجر»",
+   "source": "صحيح البخاري (2363)، صحيح مسلم (2244)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "found-phone",
+  "slug": "found-phone",
+  "title": "هاتف في الحديقة",
+  "topic": "رد الأمانات",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق رد الأمانات في موقف من حياته اليومية.",
+  "scene": "park",
+  "content": "وجدت هاتفاً على مقعد في الحديقة. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "آخذه لنفسي.",
+    "best": false,
+    "feedback": "الهاتف ملك لشخص آخر يبحث عنه الآن."
+   },
+   {
+    "text": "أعطيه لوالديّ أو لحارس الحديقة ليعيدوه لصاحبه.",
+    "best": true,
+    "feedback": "أحسنت! هكذا تعود الأمانة إلى صاحبها."
+   },
+   {
+    "text": "أتركه وأمشي.",
+    "best": false,
+    "feedback": "قد يأخذه شخص آخر. الأفضل أن نسلمه لشخص كبير موثوق."
+   }
+  ],
+  "advice": "الأشياء المفقودة نسلمها لشخص كبير موثوق ليعيدها إلى أصحابها.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "exam-cheat",
+  "slug": "exam-cheat",
+  "title": "ورقة الامتحان",
+  "topic": "تجنب الغش",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق تجنب الغش في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "في الامتحان، عرض عليك زميلك أن تنقل إجاباته. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أنقل الإجابات بسرعة.",
+    "best": false,
+    "feedback": "الغش يجعلنا لا نتعلم حقاً، وليس عدلاً مع زملائنا."
+   },
+   {
+    "text": "أرفض بلطف وأجيب بما أعرف.",
+    "best": true,
+    "feedback": "ممتاز! الأمانة في الامتحان تجعلك فخوراً بنفسك."
+   },
+   {
+    "text": "أطلب منه أن يعطيني ورقته كاملة.",
+    "best": false,
+    "feedback": "هذا غش أيضاً. لنعتمد على ما تعلمناه."
+   }
+  ],
+  "advice": "نجتهد في المذاكرة ونجيب بأمانة، فالدرجة الصادقة أجمل.",
+  "reference": {
+   "text": "«من غشنا فليس منا»",
+   "source": "صحيح مسلم (101)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "angry-game",
+  "slug": "angry-game",
+  "title": "خسرت في اللعبة",
+  "topic": "ضبط الغضب",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق ضبط الغضب في موقف من حياته اليومية.",
+  "scene": "home",
+  "content": "خسرت في لعبة مع أخيك وشعرت بالغضب الشديد. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أرمي اللعبة وأصرخ.",
+    "best": false,
+    "feedback": "الغضب شعور طبيعي، لكن رمي الأشياء والصراخ يؤذي الآخرين."
+   },
+   {
+    "text": "آخذ نفساً عميقاً وأهدأ، ثم أهنئ أخي.",
+    "best": true,
+    "feedback": "رائع! التحكم في الغضب قوة حقيقية."
+   },
+   {
+    "text": "أقول لأخي كلاماً جارحاً.",
+    "best": false,
+    "feedback": "الكلام الجارح يبقى في القلب. لنهدأ أولاً."
+   }
+  ],
+  "advice": "عند الغضب: نسكت، ونأخذ نفساً عميقاً، ونجلس إن كنا واقفين، ونقول: أعوذ بالله من الشيطان الرجيم.",
+  "reference": {
+   "text": "«ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب»",
+   "source": "صحيح البخاري (6114)، صحيح مسلم (2609)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "different-language",
+  "slug": "different-language",
+  "title": "زميل بلغة مختلفة",
+  "topic": "احترام الاختلاف",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق احترام الاختلاف في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "زميلك في الفصل يتحدث بلهجة مختلفة، وبعض الأطفال يقلدونه بسخرية. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أقلده معهم.",
+    "best": false,
+    "feedback": "تقليد الآخرين بسخرية يجرحهم. كل منا مختلف، وهذا جميل."
+   },
+   {
+    "text": "أتحدث معه وأتعلم منه كلمات جديدة.",
+    "best": true,
+    "feedback": "أحسنت! الاختلاف بين الناس فرصة للتعارف والتعلم."
+   },
+   {
+    "text": "أبتعد عنه.",
+    "best": false,
+    "feedback": "زميلك يحتاج أصدقاء، والاختلاف لا يمنع الصداقة."
+   }
+  ],
+  "advice": "خلق الله الناس مختلفين لنتعارف ونحترم بعضنا.",
+  "reference": {
+   "text": "﴿وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا﴾",
+   "source": "سورة الحجرات: 13",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "class-plant",
+  "slug": "class-plant",
+  "title": "نبتة الفصل",
+  "topic": "المسؤولية",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق المسؤولية في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "اختارك المعلم لتسقي نبتة الفصل كل يوم، لكنك نسيت أمس. ماذا تفعل اليوم؟",
+  "options": [
+   {
+    "text": "أسقيها اليوم وأضع لنفسي تذكيراً.",
+    "best": true,
+    "feedback": "ممتاز! المسؤول يتعلم من النسيان ويجد طريقة لتذكّر واجبه."
+   },
+   {
+    "text": "أقول إن غيري هو المسؤول.",
+    "best": false,
+    "feedback": "قول الحقيقة أفضل، والجميع ينسى أحياناً."
+   },
+   {
+    "text": "أترك المهمة نهائياً.",
+    "best": false,
+    "feedback": "المهمة الصغيرة تعلّمنا المسؤولية، فلنحاول من جديد."
+   }
+  ],
+  "advice": "المسؤولية تعني أن نقوم بواجباتنا، وإذا نسينا نصلح ونتعلم.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "tap-running",
+  "slug": "tap-running",
+  "title": "الصنبور المفتوح",
+  "topic": "تجنب الإسراف",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق تجنب الإسراف في موقف من حياته اليومية.",
+  "scene": "bathroom",
+  "content": "تغسل أسنانك والماء يجري من الصنبور طوال الوقت. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أغلق الصنبور أثناء التفريش.",
+    "best": true,
+    "feedback": "أحسنت! المحافظة على الماء نعمة نشكر الله عليها."
+   },
+   {
+    "text": "أتركه مفتوحاً، فالماء كثير.",
+    "best": false,
+    "feedback": "الماء نعمة عظيمة، والإسراف فيه ليس من الأخلاق الجميلة."
+   },
+   {
+    "text": "ألعب بالماء قليلاً.",
+    "best": false,
+    "feedback": "الماء ليس للعب الذي يضيّعه، فلنحافظ عليه."
+   }
+  ],
+  "advice": "نحافظ على الماء والطعام والكهرباء ولا نسرف.",
+  "reference": {
+   "text": "﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾",
+   "source": "سورة الأعراف: 31",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "elderly-bus",
+  "slug": "elderly-bus",
+  "title": "المقعد في الحافلة",
+  "topic": "مساعدة كبار السن",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق مساعدة كبار السن في موقف من حياته اليومية.",
+  "scene": "bus",
+  "content": "أنت جالس في الحافلة، وصعد رجل كبير في السن ولا يوجد مقعد فارغ. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أقوم وأعطيه مقعدي.",
+    "best": true,
+    "feedback": "ما أجمل أخلاقك! احترام الكبير من الأدب."
+   },
+   {
+    "text": "أتظاهر بالنوم.",
+    "best": false,
+    "feedback": "الرجل الكبير متعب، ومساعدته أجمل."
+   },
+   {
+    "text": "أبقى جالساً لأنني جئت أولاً.",
+    "best": false,
+    "feedback": "صحيح أنك جئت أولاً، لكن الرحمة بالكبير أفضل."
+   }
+  ],
+  "advice": "نحترم الكبار ونساعدهم ونرحمهم.",
+  "reference": {
+   "text": "«ليس منا من لم يرحم صغيرنا ويوقّر كبيرنا»",
+   "source": "سنن الترمذي (1919)",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "borrow-pencil",
+  "slug": "borrow-pencil",
+  "title": "قلم زميلي",
+  "topic": "الاستئذان",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الاستئذان في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "تحتاج قلماً ملوناً، وقلم زميلك على الطاولة وهو ليس موجوداً. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "آخذه دون أن أسأله.",
+    "best": false,
+    "feedback": "الأشياء التي ليست لنا نستأذن قبل أن نأخذها."
+   },
+   {
+    "text": "أنتظر حتى يعود وأستأذنه.",
+    "best": true,
+    "feedback": "أحسنت! الاستئذان يحفظ حقوق الآخرين ويحبب الناس فينا."
+   },
+   {
+    "text": "آخذه ولا أعيده.",
+    "best": false,
+    "feedback": "هذا ليس عدلاً. نستأذن ونعيد ما نستعيره."
+   }
+  ],
+  "advice": "نستأذن قبل أن نأخذ أشياء غيرنا، وقبل دخول غرف الآخرين.",
+  "reference": {
+   "text": "﴿لَا تَدْخُلُوا بُيُوتًا غَيْرَ بُيُوتِكُمْ حَتَّىٰ تَسْتَأْنِسُوا وَتُسَلِّمُوا عَلَىٰ أَهْلِهَا﴾",
+   "source": "سورة النور: 27",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "hurt-friend",
+  "slug": "hurt-friend",
+  "title": "كلمة جارحة",
+  "topic": "الاعتذار",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الاعتذار في موقف من حياته اليومية.",
+  "scene": "playground",
+  "content": "قلت لصديقك كلمة جارحة وأنت غاضب، فحزن وابتعد. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أذهب إليه وأعتذر بصدق.",
+    "best": true,
+    "feedback": "رائع! الاعتذار شجاعة ويُصلح القلوب."
+   },
+   {
+    "text": "أنتظر أن يعتذر هو.",
+    "best": false,
+    "feedback": "أنت من قال الكلمة الجارحة، والبدء بالاعتذار أجمل."
+   },
+   {
+    "text": "أقول إنني كنت أمزح.",
+    "best": false,
+    "feedback": "صديقك حزين حقاً، والاعتذار الصادق أفضل من التبرير."
+   }
+  ],
+  "advice": "إذا أخطأنا نعتذر بصدق ونحاول إصلاح ما حدث.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "group-project",
+  "slug": "group-project",
+  "title": "المشروع الجماعي",
+  "topic": "التعاون",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق التعاون في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "في مشروع جماعي، يريد كل فرد في فريقك أن يعمل وحده بطريقته. ماذا تقترح؟",
+  "options": [
+   {
+    "text": "أن نوزع المهام ونعمل معاً.",
+    "best": true,
+    "feedback": "ممتاز! التعاون يجعل العمل أسهل وأجمل."
+   },
+   {
+    "text": "أن أعمل وحدي وأترك الباقين.",
+    "best": false,
+    "feedback": "العمل الجماعي يحتاج مشاركة الجميع، ولكل واحد مهارة مفيدة."
+   },
+   {
+    "text": "أن نترك المشروع.",
+    "best": false,
+    "feedback": "لا داعي للاستسلام! بالتعاون نستطيع النجاح."
+   }
+  ],
+  "advice": "التعاون على الخير يجعلنا أقوى.",
+  "reference": {
+   "text": "﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾",
+   "source": "سورة المائدة: 2",
+   "reviewStatus": "pending_review"
+  },
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "speak-truth",
+  "slug": "speak-truth",
+  "title": "قول الحق بأدب",
+  "topic": "الشجاعة",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق الشجاعة في موقف من حياته اليومية.",
+  "scene": "classroom",
+  "content": "رأيت زميلاً يكتب على جدار المدرسة، وسأل المعلم من فعل ذلك وأنت تعرف. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أخبر المعلم بهدوء وأدب.",
+    "best": true,
+    "feedback": "أحسنت! قول الحق بأدب شجاعة تحافظ على مدرستنا."
+   },
+   {
+    "text": "أقول إنني لا أعرف.",
+    "best": false,
+    "feedback": "قول الحقيقة أفضل، ويمكنك أن تخبر المعلم على انفراد."
+   },
+   {
+    "text": "أصرخ أمام الجميع وأسخر منه.",
+    "best": false,
+    "feedback": "نقول الحق بأدب دون سخرية أو فضح."
+   }
+  ],
+  "advice": "الشجاعة أن نقول الحق بأدب ولطف، دون سخرية أو إيذاء.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "lost-market",
+  "slug": "lost-market",
+  "title": "تائه في السوق",
+  "topic": "طلب المساعدة من الكبار الموثوقين",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق طلب المساعدة من الكبار الموثوقين في موقف من حياته اليومية.",
+  "scene": "shop",
+  "content": "كنت مع والدك في السوق ثم لم تعد تراه. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أبقى في مكاني وأطلب المساعدة من موظف في المتجر أو شرطي.",
+    "best": true,
+    "feedback": "ممتاز! هذا تصرف آمن وذكي. الموظفون ورجال الأمن يساعدون الأطفال التائهين."
+   },
+   {
+    "text": "أخرج من السوق وأبحث عنه في الشارع.",
+    "best": false,
+    "feedback": "الخروج وحدك قد يكون خطراً. الأفضل أن تبقى وتطلب المساعدة."
+   },
+   {
+    "text": "أذهب مع أي شخص يقول إنه يعرف والدي.",
+    "best": false,
+    "feedback": "لا نذهب مع غرباء أبداً. نطلب المساعدة من موظف أو رجل أمن."
+   }
+  ],
+  "advice": "إذا تهت: ابقَ في مكانك، واطلب المساعدة من موظف أو رجل أمن، ولا تذهب مع غريب. احفظ رقم هاتف والديك.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "unsafe-dare",
+  "slug": "unsafe-dare",
+  "title": "تحدٍّ خطير",
+  "topic": "طلب المساعدة من الكبار الموثوقين",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "category": "akhlaq",
+  "learningObjective": "أن يتعلم الطفل خُلق طلب المساعدة من الكبار الموثوقين في موقف من حياته اليومية.",
+  "scene": "playground",
+  "content": "طلب منك أطفال أكبر سناً أن تتسلق سوراً عالياً لتثبت شجاعتك. ماذا تفعل؟",
+  "options": [
+   {
+    "text": "أرفض بثقة وأبتعد، وأخبر شخصاً كبيراً إن استمروا في الضغط.",
+    "best": true,
+    "feedback": "أحسنت! الشجاعة الحقيقية أن ترفض ما يؤذيك."
+   },
+   {
+    "text": "أتسلق حتى لا يسخروا مني.",
+    "best": false,
+    "feedback": "سلامتك أهم من كلام الآخرين. لا تفعل شيئاً خطيراً."
+   },
+   {
+    "text": "أبكي وحدي ولا أخبر أحداً.",
+    "best": false,
+    "feedback": "شعورك مهم، وإخبار شخص كبير موثوق يساعدك."
+   }
+  ],
+  "advice": "لا نطيع أحداً يطلب منا شيئاً خطيراً أو مؤذياً، ونخبر شخصاً كبيراً موثوقاً.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

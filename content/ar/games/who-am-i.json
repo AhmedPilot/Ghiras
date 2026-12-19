@@ -1,0 +1,404 @@
+[
+ {
+  "id": "kaaba",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "answer": "الكعبة المشرفة",
+  "options": [
+   "الكعبة المشرفة",
+   "المسجد الأقصى",
+   "جبل أحد"
+  ],
+  "clues": [
+   "أنا في مكة المكرمة.",
+   "يتجه إليّ المسلمون في صلاتهم.",
+   "رفع قواعدي إبراهيم وإسماعيل عليهما السلام."
+  ],
+  "explanation": "الكعبة المشرفة قبلة المسلمين.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة البقرة: 127، 144",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "zamzam",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "answer": "ماء زمزم",
+  "options": [
+   "ماء زمزم",
+   "نهر النيل",
+   "ماء البحر"
+  ],
+  "clues": [
+   "أنا ماء مبارك.",
+   "أخرجني الله لهاجر وابنها إسماعيل.",
+   "أوجد في المسجد الحرام."
+  ],
+  "explanation": "ماء زمزم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3364)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "ramadan",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "answer": "شهر رمضان",
+  "options": [
+   "شهر رمضان",
+   "شهر شعبان",
+   "شهر محرم"
+  ],
+  "clues": [
+   "أنا شهر من شهور السنة الهجرية.",
+   "يصوم فيّ المسلمون.",
+   "أُنزل فيّ القرآن."
+  ],
+  "explanation": "شهر رمضان.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة البقرة: 185",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "fatiha",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "answer": "سورة الفاتحة",
+  "options": [
+   "سورة الفاتحة",
+   "سورة الناس",
+   "سورة البقرة"
+  ],
+  "clues": [
+   "أنا سورة من القرآن.",
+   "آياتي سبع.",
+   "يقرؤني المسلم في كل ركعة."
+  ],
+  "explanation": "سورة الفاتحة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (756)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "hira",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "غار حراء",
+  "options": [
+   "غار حراء",
+   "غار ثور",
+   "جبل عرفات"
+  ],
+  "clues": [
+   "أنا مكان في جبل قرب مكة.",
+   "كان النبي ﷺ يتعبد فيّ.",
+   "نزل فيّ أول الوحي."
+  ],
+  "explanation": "غار حراء.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (3)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "quba",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "مسجد قباء",
+  "options": [
+   "مسجد قباء",
+   "المسجد النبوي",
+   "المسجد الحرام"
+  ],
+  "clues": [
+   "أنا مسجد قرب المدينة المنورة.",
+   "بناني النبي ﷺ عند وصوله في الهجرة.",
+   "أنا أول مسجد بُني في الإسلام."
+  ],
+  "explanation": "مسجد قباء.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "aqsa",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "المسجد الأقصى",
+  "options": [
+   "المسجد الأقصى",
+   "مسجد قباء",
+   "المسجد الحرام"
+  ],
+  "clues": [
+   "أنا مسجد مبارك.",
+   "أوجد في القدس.",
+   "كنت القبلة الأولى للمسلمين."
+  ],
+  "explanation": "المسجد الأقصى.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة الإسراء: 1",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "hoopoe",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "الهدهد",
+  "options": [
+   "الهدهد",
+   "الغراب",
+   "الحمامة"
+  ],
+  "clues": [
+   "أنا طائر ذُكرت في القرآن.",
+   "تفقدني سليمان عليه السلام.",
+   "جئت بخبر قوم سبأ."
+  ],
+  "explanation": "الهدهد.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة النمل: 20-22",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "ark",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "answer": "سفينة نوح",
+  "options": [
+   "سفينة نوح",
+   "عصا موسى",
+   "بئر يوسف"
+  ],
+  "clues": [
+   "صنعني نبي بأمر الله.",
+   "حملت المؤمنين ومن كل زوجين اثنين.",
+   "استويت على جبل الجودي."
+  ],
+  "explanation": "سفينة نوح عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة هود: 37-44",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "staff",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "عصا موسى",
+  "options": [
+   "عصا موسى",
+   "سفينة نوح",
+   "خاتم سليمان"
+  ],
+  "clues": [
+   "أنا شيء يحمله نبي في يده.",
+   "ضرب بي البحر فانفلق.",
+   "أنا من آيات الله لنبيه."
+  ],
+  "explanation": "عصا موسى عليه السلام.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة الشعراء: 63",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "ant",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "answer": "النملة",
+  "options": [
+   "النملة",
+   "النحلة",
+   "العنكبوت"
+  ],
+  "clues": [
+   "أنا حشرة صغيرة.",
+   "سُميت سورة في القرآن باسمي.",
+   "حذّرت قومي من جنود سليمان."
+  ],
+  "explanation": "النملة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة النمل: 18",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "bee",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "النحلة",
+  "options": [
+   "النحلة",
+   "النملة",
+   "الفراشة"
+  ],
+  "clues": [
+   "أنا حشرة نافعة.",
+   "سُميت سورة في القرآن باسمي.",
+   "يخرج من بطني شراب فيه شفاء للناس."
+  ],
+  "explanation": "النحلة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة النحل: 68-69",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "friday",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "answer": "يوم الجمعة",
+  "options": [
+   "يوم الجمعة",
+   "يوم الاثنين",
+   "يوم السبت"
+  ],
+  "clues": [
+   "أنا يوم من أيام الأسبوع.",
+   "يجتمع فيّ المسلمون لصلاة خاصة.",
+   "سُميت سورة في القرآن باسمي."
+  ],
+  "explanation": "يوم الجمعة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة الجمعة: 9",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "madinah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "answer": "المدينة المنورة",
+  "options": [
+   "المدينة المنورة",
+   "مكة المكرمة",
+   "الطائف"
+  ],
+  "clues": [
+   "كان اسمي القديم يثرب.",
+   "هاجر إليّ النبي ﷺ.",
+   "فيّ المسجد النبوي."
+  ],
+  "explanation": "المدينة المنورة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (1867)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]

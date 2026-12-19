@@ -1,0 +1,256 @@
+[
+ {
+  "id": "seq-wudu",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "title": "خطوات الوضوء",
+  "items": [
+   "النية والتسمية",
+   "غسل الكفين",
+   "المضمضة والاستنشاق",
+   "غسل الوجه",
+   "غسل اليدين إلى المرفقين",
+   "مسح الرأس والأذنين",
+   "غسل الرجلين"
+  ],
+  "explanation": "هذا ترتيب الوضوء كما في صفة وضوء النبي ﷺ.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة المائدة: 6، صحيح البخاري (159)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-prayers",
+  "ageGroup": [
+   "seeds",
+   "buds",
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "easy",
+  "title": "الصلوات الخمس حسب الوقت",
+  "items": [
+   "الفجر",
+   "الظهر",
+   "العصر",
+   "المغرب",
+   "العشاء"
+  ],
+  "explanation": "هذا ترتيب الصلوات في اليوم.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "إجماع المسلمين",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-rakah",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "title": "أفعال الركعة",
+  "items": [
+   "تكبيرة الإحرام",
+   "قراءة الفاتحة",
+   "الركوع",
+   "الرفع من الركوع",
+   "السجود",
+   "الجلوس بين السجدتين"
+  ],
+  "explanation": "هذا ترتيب أفعال الركعة الأولى.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (757)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-nuh",
+  "ageGroup": [
+   "buds",
+   "trees"
+  ],
+  "difficulty": "medium",
+  "title": "قصة نوح عليه السلام",
+  "items": [
+   "دعا نوح قومه زمناً طويلاً",
+   "أمره الله بصنع السفينة",
+   "ركب المؤمنون السفينة",
+   "جاء الطوفان",
+   "استوت السفينة على الجودي"
+  ],
+  "explanation": "أحداث قصة نوح كما في سورة هود.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة هود: 25-44",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-yusuf",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "title": "قصة يوسف عليه السلام",
+  "items": [
+   "رأى يوسف رؤيا الكواكب",
+   "ألقاه إخوته في البئر",
+   "دخل السجن ظلماً",
+   "فسّر رؤيا الملك",
+   "عفا عن إخوته"
+  ],
+  "explanation": "أحداث قصة يوسف كما في سورة يوسف.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة يوسف",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-musa",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "title": "قصة موسى عليه السلام",
+  "items": [
+   "وُضع في التابوت في النهر",
+   "رُدّ إلى أمه",
+   "كلّمه الله عند الطور",
+   "ذهب إلى فرعون مع هارون",
+   "شق الله له البحر"
+  ],
+  "explanation": "أحداث قصة موسى كما في القرآن.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "سورة القصص، سورة طه",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-seerah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "title": "من سيرة النبي ﷺ",
+  "items": [
+   "وُلد في مكة",
+   "لُقّب بالصادق الأمين",
+   "نزل عليه الوحي في غار حراء",
+   "هاجر إلى المدينة",
+   "بنى المسجد النبوي"
+  ],
+  "explanation": "ترتيب أحداث من السيرة.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "السيرة النبوية لابن هشام",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-umrah",
+  "ageGroup": [
+   "trees",
+   "fruits"
+  ],
+  "difficulty": "hard",
+  "title": "مناسك العمرة",
+  "items": [
+   "الإحرام من الميقات",
+   "الطواف حول الكعبة سبعاً",
+   "السعي بين الصفا والمروة سبعاً",
+   "الحلق أو التقصير"
+  ],
+  "explanation": "هذه مناسك العمرة بالترتيب.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (1545، 1691)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-morning",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "title": "روتين الصباح الجميل",
+  "items": [
+   "أستيقظ وأقول دعاء الاستيقاظ",
+   "أتوضأ",
+   "أصلي الفجر",
+   "أتناول الفطور وأقول بسم الله"
+  ],
+  "explanation": "روتين صباحي يبدأ بذكر الله.",
+  "religious": true,
+  "sourceType": "hadith",
+  "sourceName": "مصادر متعددة",
+  "sourceReference": "صحيح البخاري (6312)",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ },
+ {
+  "id": "seq-plant",
+  "ageGroup": [
+   "seeds",
+   "buds"
+  ],
+  "difficulty": "easy",
+  "title": "كيف تنمو النبتة؟",
+  "items": [
+   "نضع البذرة في التراب",
+   "نسقيها بالماء",
+   "تخرج نبتة صغيرة",
+   "تكبر وتصبح شجرة"
+  ],
+  "explanation": "هكذا تنمو النبتة بإذن الله.",
+  "religious": false,
+  "sourceType": "educational",
+  "sourceName": "فريق غراس التربوي",
+  "sourceReference": "محتوى تربوي من إعداد فريق غراس",
+  "reviewStatus": "pending_review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "version": 1
+ }
+]
