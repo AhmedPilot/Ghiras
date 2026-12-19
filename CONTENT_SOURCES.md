@@ -33,3 +33,10 @@ Akhlaq scenarios, challenge templates and achievements were written by the Ghira
 
 ## Fonts and libraries
 See [ASSET_LICENSES.md](ASSET_LICENSES.md).
+
+
+## Mushaf page images (added 2026-12-19)
+- Source: PDF "القرآن الكريم — المصحف الشريف للمدينة المنورة", 569 pages, provided by the project owner. PDF metadata: "صدقة جارية من www.therealholyquran.com"; created 2002, modified 2008. SHA-256 in `content/ar/quran/mushaf/manifest.json`.
+- Rendering: `scripts/quran/import-mushaf.py` (200 dpi, margins cropped, 960 px WebP). Page images are unchanged apart from cropping and scaling. Surah start pages come from the PDF's own bookmarks.
+- Review: the owner (Ahmed) reviewed and approved the PDF on 2026-12-19. A scholarly page-by-page review is still recommended.
+- Rights: the publisher's permission to redistribute is not documented, and the PDF is marked copy-protected. The King Fahd Complex site states all rights reserved. Confirm permission before a public launch.

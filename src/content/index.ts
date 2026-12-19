@@ -7,6 +7,7 @@ import achievementsJson from "@/generated/achievements.json";
 import challengesJson from "@/generated/challenges.json";
 import quranIndexJson from "@/generated/quran-index.json";
 import quranSourceJson from "@/generated/quran-source.json";
+import mushafJson from "@/generated/mushaf.json";
 import { CONTENT_MODE } from "@/generated/mode";
 import type { Achievement, AgeGroup, ChallengeTemplate, QuranIndexEntry, ReviewStatus } from "./schema";
 
@@ -16,6 +17,15 @@ export const isPreview = CONTENT_MODE === "preview";
 export const achievements = achievementsJson as Achievement[];
 export const challengeTemplates = challengesJson as ChallengeTemplate[];
 export const quranIndex = quranIndexJson as QuranIndexEntry[];
+/** Mushaf page images (public/mushaf/NNN.webp), present only when published. */
+export const mushaf = mushafJson as {
+  published: boolean;
+  pages: number;
+  title?: string;
+  riwaya?: string;
+  humanVerification?: { status: string; reviewedBy?: string; reviewedAt?: string };
+  surahStartPage: Record<string, number>;
+};
 export const quranSource = quranSourceJson as {
   id: string;
   package: string;

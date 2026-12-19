@@ -3,6 +3,7 @@ const VERSION = "__GHIRAS_VERSION__";
 const PRECACHE = self.__GHIRAS_PRECACHE || [];
 const CACHE = `ghiras-${VERSION}`;
 const OFFLINE_URL = "/offline/";
+const MUSHAF_CACHE = "mushaf-pages-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -61,6 +62,21 @@ self.addEventListener("fetch", (event) => {
             new Response("غير متصل", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } })
           );
         }
+      })(),
+    );
+    return;
+  }
+
+  // Mushaf pages never change: cache first in their own cache, kept across deploys.
+  if (url.pathname.startsWith("/mushaf/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(MUSHAF_CACHE);
+        const cached = await cache.match(url.pathname);
+        if (cached) return cached;
+        const res = await fetch(url.href, { credentials: "same-origin" });
+        if (res.ok) cache.put(url.pathname, res.clone()).catch(() => undefined);
+        return res;
       })(),
     );
     return;

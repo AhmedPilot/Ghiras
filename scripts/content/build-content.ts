@@ -10,7 +10,7 @@
  * caches or search indexes. scripts/content/verify-export.ts double-checks the
  * final `out/` folder.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import {
@@ -159,6 +159,7 @@ export function buildContent(mode: ContentMode) {
   write("quran-surahs.json", surahs);
   write("quran-notes.json", notes);
   write("quran-source.json", { ...manifest.source, humanVerification: manifest.humanVerification, published: quranPublishable });
+  write("mushaf.json", buildMushaf(mode, report));
   write("challenges.json", challenges);
   write("achievements.json", achievements);
   write("report.json", report);
@@ -169,6 +170,40 @@ export function buildContent(mode: ContentMode) {
   const sum = Object.entries(report.modules).map(([k, v]) => `${k} ${v.published}/${v.total}`).join(", ");
   console.log(`Content built in ${mode} mode: ${sum}`);
   return report;
+}
+
+/**
+ * Mushaf page images (content/ar/quran/mushaf). They are copied to public/mushaf only when the
+ * mushaf manifest is human-verified (or in preview), so the gate covers the images as well.
+ */
+function buildMushaf(mode: ContentMode, report: Report) {
+  const dir = path.join(ROOT, "content", LOCALE, "quran", "mushaf");
+  const target = path.join(ROOT, "public", "mushaf");
+  rmSync(target, { recursive: true, force: true });
+  if (!existsSync(path.join(dir, "manifest.json"))) return { published: false, pages: 0, surahStartPage: {} };
+  const manifest = JSON.parse(readFileSync(path.join(dir, "manifest.json"), "utf8")) as {
+    source: { title: string; pages: number; riwaya: string };
+    humanVerification: { status: string; reviewedBy?: string; reviewedAt?: string };
+    surahStartPage: Record<string, number>;
+  };
+  const files = existsSync(path.join(dir, "pages")) ? readdirSync(path.join(dir, "pages")).filter((f) => /^\d{3}\.webp$/.test(f)).sort() : [];
+  if (files.length !== manifest.source.pages) throw new Error(`mushaf: expected ${manifest.source.pages} pages, found ${files.length}`);
+  const starts = Object.values(manifest.surahStartPage);
+  if (starts.length !== 114 || starts.some((p, i) => p < 1 || p > files.length || (i > 0 && p < starts[i - 1]))) throw new Error("mushaf: surahStartPage must list 114 ascending pages");
+  const published = mode === "preview" || manifest.humanVerification.status === "verified";
+  report.modules.mushaf = { total: files.length, published: published ? files.length : 0, withheld: published ? [] : ["all (mushaf humanVerification pending)"] };
+  if (published) {
+    mkdirSync(target, { recursive: true });
+    for (const f of files) copyFileSync(path.join(dir, "pages", f), path.join(target, f));
+  }
+  return {
+    published,
+    pages: published ? files.length : 0,
+    title: manifest.source.title,
+    riwaya: manifest.source.riwaya,
+    humanVerification: manifest.humanVerification,
+    surahStartPage: published ? manifest.surahStartPage : {},
+  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename ?? "");

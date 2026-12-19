@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Mushaf viewer (/quran/mushaf/): all 569 pages of the owner-provided Madinah Mushaf PDF as WebP images, in a decorated child-friendly frame, with next/previous buttons, swipe and arrow keys, jump to any of the 114 surahs or a page number, and resume from the last page. The Quran page has an "open the Mushaf" card and a 114-surah index. Pages are cached when read (separate offline cache, not precached). No points are attached to reading.
+- Pages pass through the content gate (content/ar/quran/mushaf/manifest.json); verify-export fails if they ship while unverified. The owner reviewed and approved the PDF on 2026-12-19.
+
 ### Changed
 - Garden of good (owner feedback, second round): one drop of water rains over the **whole garden** and waters every thirsty plant. Each growth stage then takes real time (flowers 3, 8, 15 min; trees longer, palm about 3.5 h in total) with a countdown on every plot, and the plant is thirsty again afterwards. Time passes while the app is closed; plants never wilt.
 - Fruit trees mentioned in the Quran (fig, grape, olive, pomegranate, palm) plus apple. Grown trees ripen fruit after each rain; the child picks it into the basket of good and gives it (to the needy, neighbours or family). Each fruit is one giving point (نقاط عطاء, not learning points, never حسنات/أجر) toward projects of good: water cooler, well (gives one drop a day), waqf palm orchard, Quran school. Finished projects appear in the garden scene. A gentle note says real charity is rewarded by Allah, with a real-life idea after each gift.

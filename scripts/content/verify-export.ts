@@ -64,7 +64,7 @@ const quranOk = manifest.humanVerification?.status === "verified";
 
 for (const file of walkJson(SRC)) {
   const rel = path.relative(SRC, file).split(path.sep).join("/");
-  if (rel === "quran/manifest.json" || rel === "quran/index.json") continue;
+  if (rel === "quran/manifest.json" || rel === "quran/index.json" || rel.startsWith("quran/mushaf/")) continue;
   const data = JSON.parse(readFileSync(file, "utf8"));
   if (rel.startsWith("quran/surahs/") || rel === "quran/excerpts.json") {
     collect(data, quranOk);
@@ -108,6 +108,9 @@ function walkOut(dir: string): string[] {
 }
 
 const failures: string[] = [];
+const mushafManifest = path.join(SRC, "quran", "mushaf", "manifest.json");
+const mushafOk = existsSync(mushafManifest) && JSON.parse(readFileSync(mushafManifest, "utf8")).humanVerification?.status === "verified";
+if (!mushafOk && existsSync(path.join(OUT, "mushaf"))) failures.push("mushaf page images exist although the mushaf is not human-verified");
 for (const r of withheldRoutes) if (existsSync(path.join(OUT, r))) failures.push(`route exists for withheld item: /${r}/`);
 
 const outFiles = walkOut(OUT);
