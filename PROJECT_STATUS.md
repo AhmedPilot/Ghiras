@@ -1,11 +1,12 @@
 # Project Status — Ghiras
 
-Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed**, no remote repository yet (local git only).
+Last updated: 2026-12-19. Version 0.1.0, deployed by the owner from https://github.com/AhmedPilot/Ghiras (main) to Cloudflare.
 
 ## Implemented and tested (automated tests executed and passing)
 - Onboarding (5 steps + guest), local profiles, persistence in IndexedDB across reloads.
 - Reward engine with duplicate prevention (once / daily scopes), configured point values, no حسنات wording.
-- Learning cards: 37 owner-written items imported from the review workbook (pending review; preview only). The workbook came back with no decisions, reviewer names or dates on the existing sheets, so nothing else changed status.
+- Learning cards: 37 owner-written items imported from the review workbook, signed off by the owner on 2026-12-19 and published in production. The other workbook sheets came back with no decisions, reviewer names or dates, so nothing else changed status.
+- All 10 games played to the result screen by e2e tests (phone and desktop).
 - Mushaf viewer: 569 page images from the owner-approved PDF, surah index, page turning, resume; published in production (owner review recorded); redistribution rights still to confirm.
 - Garden of good: rain over the whole garden from learning water, real-time growth timers, Quranic fruit trees, harvest basket, giving points and projects of good (cooler, well, orchard, school); plots open by level; persists after reload.
 - Daily challenges (deterministic, 3 scored of distinct types + 1 offline); achievements; family challenge (2–6 players, age-adjusted pools and timers, no repeats); akhlaq scenarios with gentle feedback; quiz component; a full game (knowledge race) to the result screen.
@@ -14,11 +15,10 @@ Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed
 - PWA offline after first visit, offline fallback page (Chrome).
 - All 30 routes: status 200, Arabic RTL, visible h1, no console errors, no horizontal scroll at 360/390/430/768/1024/1440/1920 px (Chrome).
 - Accessibility: 0 serious/critical axe violations on 10 key pages; skip link; reduced-motion setting. Lighthouse accessibility 100 on 4 pages.
-- Results: Vitest 91/91, Playwright 49/49 (Chrome locally, after the garden of good); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
+- Results: Vitest 91/91, Playwright 75/75 (Chrome locally, 2026-12-19); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
 - Deployed by the owner to Cloudflare Workers static assets.
 
 ## Implemented, not yet covered by automated tests (manually checked or unchecked)
-- 9 of the 10 games beyond loading (memory, ordering, map quest, etc. were exercised manually during development only).
 - Quran memorize/exercise/meanings/review modes, story reader flow, prayer/wudu lessons and ordering, adhkar counter.
 - Parent PIN, print layout, custom challenges, profile editing, favorites, settings other than motion.
 - Service-worker update banner (needs two deployed versions to test).
@@ -45,4 +45,4 @@ Consequence for a production build today: prayer, wudu, stories, adhkar and Qura
 
 ## How to resume
 1. Read CLAUDE.md. 2. `pnpm install && pnpm verify`. 3. `pnpm e2e:build && PW_CHROME_CHANNEL=chrome PW_BROWSERS=chromium pnpm test:e2e`.
-Next tasks, in order: import scholar decisions from the review workbook (scripts/review/export_review.py produced it) → e2e coverage for remaining games and Quran modes → reviewer onboarding → deploy preview privately.
+Next tasks, in order: import scholar decisions from the review workbook (scripts/review/export_review.py produced it) → e2e coverage for Quran memorize/exercise modes → reviewer onboarding → deploy preview privately.

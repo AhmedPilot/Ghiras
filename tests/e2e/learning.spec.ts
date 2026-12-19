@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { startAsGuest } from "./helpers";
+import { playByChoosing, startAsGuest } from "./helpers";
 
 test("completing a scenario awards points once, even after reload and replay", async ({ page }) => {
   await startAsGuest(page);
@@ -32,13 +32,7 @@ test("a game can be played to the result screen and rewards once per day", async
   await startAsGuest(page);
   await page.goto("/games/knowledge-race/");
   await page.getByTestId("start-game").click();
-  await page.getByRole("button", { name: "انطلق!" }).click();
-  for (let i = 0; i < 30 && !(await page.getByTestId("game-result").isVisible()); i++) {
-    await page.locator("main section .grid button").first().click();
-    await page.getByRole("button", { name: "التالي" }).click();
-    // The result screen appears after the award is saved; wait for either outcome.
-    await expect(page.getByTestId("game-result").or(page.locator("main section .grid button").first())).toBeVisible();
-  }
+  await playByChoosing(page);
   await expect(page.getByTestId("game-result")).toBeVisible();
   await page.goto("/home/");
   await expect(page.getByTestId("points")).toContainText("10");

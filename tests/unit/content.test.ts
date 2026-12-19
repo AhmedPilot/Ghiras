@@ -56,8 +56,11 @@ describe("content honesty", () => {
     }
   });
 
-  it("no item is marked verified in this AI-prepared release", () => {
-    expect(items.filter((i) => i.reviewStatus === "verified")).toHaveLength(0);
+  it("AI-prepared items stay unverified; only human-written items carry a sign-off", () => {
+    // Verified items must come from a named human contributor (the owner's review workbook).
+    const verified = items.filter((i) => i.reviewStatus === "verified");
+    for (const it of verified) expect(it.contributor, String(it.id)).toBeTruthy();
+    expect(items.filter((i) => i.reviewStatus === "verified" && !i.contributor)).toHaveLength(0);
     expect(read("content/ar/quran/manifest.json").humanVerification.status).not.toBe("verified");
   });
 

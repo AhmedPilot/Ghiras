@@ -48,6 +48,8 @@ def main(path: str) -> None:
         refs, source, reference, grade = text(refs), text(source), text(reference), text(grade)
         hadith = any(k in source for k in ("صحيح", "سنن", "مسند"))
         reviewer, date = text(reviewer), text(date)[:10]
+        if not reviewer and SIGN_OFF:
+            reviewer, date = SIGN_OFF
         verified = bool(reviewer) and bool(re.match(r"^\d{4}-\d{2}-\d{2}$", date))
         card = {
             "id": slug,
@@ -82,5 +84,13 @@ def main(path: str) -> None:
     print(f"imported {len(cards)} cards: {by}; verified {sum(c['reviewStatus'] == 'verified' for c in cards)}")
 
 
+# Optional sign-off for rows the sheet left without a reviewer, used only when a
+# named person has explicitly approved them (recorded in PROJECT_STATUS.md):
+#   import_new_content.py <workbook.xlsx> --reviewed-by "<name>" --reviewed-at YYYY-MM-DD
+SIGN_OFF = None
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    args = sys.argv[1:]
+    if "--reviewed-by" in args and "--reviewed-at" in args:
+        SIGN_OFF = (args[args.index("--reviewed-by") + 1], args[args.index("--reviewed-at") + 1])
+    main(args[0])

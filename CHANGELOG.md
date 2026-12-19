@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 ### Added
+- End-to-end tests that play all ten games to the result screen (memory and ordering with small solvers) on phone and desktop, plus a check that replaying the same day gives no extra points. The older knowledge-race test now uses the same robust player.
+
+### Changed
+- The 37 learning cards are published: the owner signed off on them on 2026-12-19 (decision recorded in the project thread), so each carries `reviewedBy: "Ahmed (project owner)"`. `import_new_content.py` gained `--reviewed-by/--reviewed-at` for rows the sheet leaves without a reviewer. A scholar's review is still recommended.
+- Garden wording (owner request): the rain button says «أسأل الله إنزال المطر», and the related hints say «اسأل الله المطر»; after rain the message begins «الحمد لله».
+- Tailwind 4.3.3 → 4.3.5. `pnpm audit --prod`: no known vulnerabilities.
+
 - «حكايات ودروس» (/cards/): 37 items the owner wrote in the review workbook's «محتوى جديد» sheet: 10 Quran stories, 5 seerah, 4 companions, 10 prayer lessons, 6 hadith, 2 adhkar. Each card shows its source, grade and Quran references (no Quran text typed), a think-then-reveal question, and gives learning points once (none for adhkar). Imported by `scripts/review/import_new_content.py`, all `pending_review` because the sheet names no reviewer or date; visible in preview, withheld in production. The review workbook export now includes them.
 - Mushaf viewer (/quran/mushaf/): all 569 pages of the owner-provided Madinah Mushaf PDF as WebP images, in a decorated child-friendly frame, with next/previous buttons, swipe and arrow keys, jump to any of the 114 surahs or a page number, and resume from the last page. The Quran page has an "open the Mushaf" card and a 114-surah index. Pages are cached when read (separate offline cache, not precached). No points are attached to reading.
 - Pages pass through the content gate (content/ar/quran/mushaf/manifest.json); verify-export fails if they ship while unverified. The owner reviewed and approved the PDF on 2026-12-19.
