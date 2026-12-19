@@ -70,16 +70,22 @@ self.addEventListener("fetch", (event) => {
   const immutable = url.pathname.startsWith("/_next/static/") || /\.(woff2?|png|svg)$/.test(url.pathname);
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(req, { ignoreSearch: !immutable });
-      if (cached && immutable) return cached;
-      const network = fetch(req)
-        .then((res) => {
-          if (res.ok) cache.put(req, res.clone()).catch(() => undefined);
+      let cached;
+      try {
+        const cache = await caches.open(CACHE);
+        cached = await cache.match(req, { ignoreSearch: !immutable });
+        if (cached && immutable) return cached;
+        // Fetch by URL so the page's conditional headers are not forwarded: a 304 answered
+        // from a service worker is treated as a network error by Firefox.
+        const res = await fetch(url.href, { credentials: "same-origin" }).catch(() => undefined);
+        if (res && res.ok) {
+          cache.put(req, res.clone()).catch(() => undefined);
           return res;
-        })
-        .catch(() => undefined);
-      return cached || (await network) || new Response("", { status: 504 });
+        }
+        return cached || res || new Response("", { status: 504 });
+      } catch {
+        return cached || fetch(req);
+      }
     })(),
   );
 });
