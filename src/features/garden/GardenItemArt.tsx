@@ -6,11 +6,11 @@ import { Butterfly, Flower, PalmTree, RoundTree } from "@/components/illustratio
  * - `stage` (plants only): waterings so far. Missing means fully grown.
  * - `packet`: shows a plant as a seed packet, as offered in the palette.
  */
-export function GardenItemArt({ def, className, stage, packet }: { def: GardenItemDef; className?: string; stage?: number; packet?: boolean }) {
+export function GardenItemArt({ def, className, stage, packet, fruit }: { def: GardenItemDef; className?: string; stage?: number; packet?: boolean; fruit?: boolean }) {
   let body: React.ReactNode;
   if (packet && isPlant(def)) body = <SeedPacket def={def} />;
   else if (isPlant(def) && stage !== undefined && stage < def.growth) body = <Young def={def} stage={stage} growth={def.growth} />;
-  else body = render(def);
+  else body = render(def, fruit ?? !!def.fruit);
   return (
     <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
       {body}
@@ -90,7 +90,7 @@ function SeedPacket({ def }: { def: GardenItemDef }) {
     <g>
       <rect x="12" y="6" width="36" height="48" rx="5" fill="#F6E7C8" stroke="#C9A97B" strokeWidth="2" />
       <path d="M12 14 h36" stroke="#C9A97B" strokeWidth="2" strokeDasharray="3 2" />
-      <g transform="translate(15 15) scale(0.5)">{render(def)}</g>
+      <g transform="translate(15 15) scale(0.5)">{render(def, true)}</g>
       <ellipse cx="24" cy="48" rx="2.5" ry="1.8" fill="#C99A2E" />
       <ellipse cx="30" cy="49" rx="2.5" ry="1.8" fill="#C99A2E" />
       <ellipse cx="36" cy="48" rx="2.5" ry="1.8" fill="#C99A2E" />
@@ -98,8 +98,76 @@ function SeedPacket({ def }: { def: GardenItemDef }) {
   );
 }
 
-function render(def: GardenItemDef) {
+/** A simple fruit tree in the 60x60 box. */
+function FruitTree({ leaf, leaf2, fruit, fruitColor, small = false, crown = false }: { leaf: string; leaf2: string; fruit: boolean; fruitColor: string; small?: boolean; crown?: boolean }) {
+  const spots = small ? [[22, 24], [36, 20], [30, 30], [40, 30], [20, 32], [28, 16]] : [[21, 24], [37, 20], [30, 31], [41, 30], [24, 15]];
+  return (
+    <g>
+      <path d="M27 56 L28 34 L32 34 L33 56 Z" fill="#8A5A3B" />
+      <g className="animate-sway" style={{ transformOrigin: "30px 50px", transformBox: "view-box" }}>
+        <circle cx="30" cy="22" r="17" fill={leaf} />
+        <circle cx="18" cy="29" r="10" fill={leaf} />
+        <circle cx="42" cy="28" r="11" fill={leaf} />
+        <circle cx="25" cy="15" r="8" fill={leaf2} opacity="0.85" />
+        {fruit
+          ? spots.map(([x, y], i) => (
+              <g key={i}>
+                <circle cx={x} cy={y} r={small ? 2.2 : 3.6} fill={fruitColor} stroke="#3D2A1E" strokeWidth="0.6" />
+                {crown ? <path d={`M${x - 1.5} ${y - 3.4} l1.5 -1.6 l1.5 1.6`} stroke="#3D2A1E" strokeWidth="0.8" fill="none" /> : null}
+              </g>
+            ))
+          : null}
+      </g>
+    </g>
+  );
+}
+
+function render(def: GardenItemDef, fruit = true) {
   switch (def.kind) {
+    case "fig":
+      return <FruitTree leaf="#45AE7C" leaf2="#7FD1A6" fruit={fruit} fruitColor="#7B4A8C" />;
+    case "apple":
+      return <FruitTree leaf="#26966B" leaf2="#45AE7C" fruit={fruit} fruitColor="#E2483D" />;
+    case "olive":
+      return <FruitTree leaf="#7D9B6A" leaf2="#A9BF98" fruit={fruit} fruitColor="#3E4A22" small />;
+    case "pomegranate":
+      return <FruitTree leaf="#1F7F59" leaf2="#45AE7C" fruit={fruit} fruitColor="#C8323C" crown />;
+    case "grape":
+      return (
+        <g>
+          <path d="M10 56 V18 M50 56 V18 M8 18 H52" stroke="#8A5A3B" strokeWidth="3" strokeLinecap="round" />
+          <path d="M30 56 C 28 44, 34 34, 30 20" stroke="#6B4A2E" strokeWidth="3" fill="none" />
+          {[[16, 20], [26, 16], [36, 20], [46, 16], [21, 26], [40, 26]].map(([x, y], i) => (
+            <path key={i} d={`M${x} ${y} c -6 -2, -6 -8, 0 -8 c 6 0, 6 6, 0 8 Z`} fill={i % 2 ? "#26966B" : "#45AE7C"} />
+          ))}
+          {fruit
+            ? [[18, 30], [32, 30], [44, 30]].map(([x, y], i) => (
+                <g key={i} fill="#7C5CC4" stroke="#4B3A7A" strokeWidth="0.6">
+                  <circle cx={x - 2.5} cy={y} r="2.6" />
+                  <circle cx={x + 2.5} cy={y} r="2.6" />
+                  <circle cx={x} cy={y + 4} r="2.6" />
+                  <circle cx={x} cy={y + 8} r="2.4" />
+                </g>
+              ))
+            : null}
+        </g>
+      );
+    case "palm":
+      return (
+        <g>
+          <PalmTree x={30} y={14} scale={0.4} />
+          {fruit
+            ? [[24, 19], [36, 19]].map(([x, y], i) => (
+                <g key={i} fill="#9C5A2B" stroke="#5E3B24" strokeWidth="0.5">
+                  <ellipse cx={x} cy={y} rx="2" ry="2.8" />
+                  <ellipse cx={x + 3} cy={y + 2} rx="2" ry="2.8" />
+                  <ellipse cx={x - 3} cy={y + 2} rx="2" ry="2.8" />
+                  <ellipse cx={x} cy={y + 4.5} rx="2" ry="2.8" />
+                </g>
+              ))
+            : null}
+        </g>
+      );
     case "flower":
       return <Flower x={30} y={22} color={def.color} scale={1.3} />;
     case "butterfly":

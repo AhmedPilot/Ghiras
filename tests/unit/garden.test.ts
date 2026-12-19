@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, PALETTE_ITEMS, levelForPoints, levelProgress, nextLevel, plotsForLevel } from "@/config/garden";
-import { growthOf, grownCount, isNight, moveItem, openPlots, placeItem, removeItem, seasonFor, unlockedItems, waterPlant } from "@/features/garden/gardenLogic";
+import { chooseProject, claimWell, giveBasket, givingOf, growthOf, grownCount, harvest, isNight, itemDef, moveItem, openPlots, placeItem, rain, removeItem, seasonFor, unlockedItems } from "@/features/garden/gardenLogic";
 import { createProfile } from "@/lib/profile";
 
 const kid = (points = 0) => ({ ...createProfile({ nickname: "علي", ageGroup: "buds", avatar: "sun" }), points });
@@ -28,7 +28,7 @@ describe("garden logic", () => {
     expect(lvl1.length).toBeGreaterThan(0);
     expect(lvl1.every((i) => i.unlockLevel === 1)).toBe(true);
     expect(unlockedItems(5000)).toHaveLength(PALETTE_ITEMS.length);
-    expect(unlockedItems(5000).some((i) => i.visitor)).toBe(false);
+    expect(unlockedItems(5000).some((i) => i.legacy)).toBe(false);
     expect(GARDEN_ITEMS.length).toBeGreaterThan(PALETTE_ITEMS.length);
   });
 
@@ -49,7 +49,7 @@ describe("garden logic", () => {
   });
 
   it("refuses locked items", () => {
-    const locked = GARDEN_ITEMS.find((i) => i.unlockLevel > 1)!;
+    const locked = PALETTE_ITEMS.find((i) => i.unlockLevel > 1)!;
     const p = kid();
     expect(placeItem(p, locked.id, 0)).toBe(p);
   });
@@ -65,45 +65,99 @@ describe("garden logic", () => {
     expect(removeItem(p3, uid).garden.placed).toHaveLength(1);
   });
 
-  it("plants a seed that grows one stage per watering and keeps its type", () => {
-    const base = { ...kid(), garden: { ...kid().garden, water: 10 } };
-    let p = placeItem(base, "flower-orange", 0);
-    const plant = p.garden.placed[0];
-    expect(plant.stage).toBe(0);
-    expect(growthOf(plant)).toMatchObject({ stage: 0, growth: 3, grown: false, left: 3 });
-    const r1 = waterPlant(p, plant.uid, 1000);
-    expect(r1.result).toBe("grew");
-    expect(r1.profile.garden.water).toBe(9);
-    expect(r1.profile.garden.wateredAt[0]).toBe(1000);
-    p = r1.profile;
-    p = waterPlant(p, plant.uid).profile;
-    const r3 = waterPlant(p, plant.uid);
-    expect(r3.result).toBe("grownNow");
-    p = r3.profile;
-    expect(p.garden.placed[0].item).toBe("flower-orange"); // a flower stays a flower
-    const r4 = waterPlant(p, plant.uid);
-    expect(r4.result).toBe("alreadyGrown");
-    expect(r4.profile).toBe(p); // no water wasted
-    expect(p.garden.water).toBe(7);
+  const MIN = 60_000;
+  const wet = (water = 10, points = 0) => ({ ...kid(points), garden: { ...kid().garden, water } });
+
+  it("one rain waters every thirsty plant and uses one drop", () => {
+    let p = placeItem(wet(), "flower-orange", 0);
+    p = placeItem(p, "fig", 1);
+    expect(growthOf(p.garden.placed[0], 0).state).toBe("thirsty");
+    const r = rain(p, 0);
+    expect(r.result).toBe("rained");
+    expect(r.watered).toBe(2);
+    expect(r.soonestMin).toBe(3);
+    expect(r.profile.garden.water).toBe(9);
+    expect(growthOf(r.profile.garden.placed[0], 60_000).state).toBe("growing");
+    // Nothing thirsty while growing: no water is used.
+    const again = rain(r.profile, MIN);
+    expect(again.result).toBe("nothingThirsty");
+    expect(again.profile).toBe(r.profile);
   });
 
-  it("needs water, and decorations do not take water", () => {
+  it("a plant grows one stage after its timer, then is thirsty again; a flower stays a flower", () => {
+    let p = placeItem(wet(), "flower-orange", 0);
+    let t = 0;
+    for (const minutes of [3, 8, 15]) {
+      p = rain(p, t).profile;
+      expect(growthOf(p.garden.placed[0], t + minutes * MIN - 1).state).toBe("growing");
+      t += minutes * MIN;
+    }
+    const g = growthOf(p.garden.placed[0], t);
+    expect(g).toMatchObject({ stage: 3, grown: true, state: "done" });
+    expect(p.garden.placed[0].item).toBe("flower-orange");
+    expect(rain(p, t).result).toBe("nothingThirsty");
+  });
+
+  it("needs water and never wilts", () => {
     const dry = placeItem(kid(), "flower-purple", 1);
-    expect(waterPlant(dry, dry.garden.placed[0].uid).result).toBe("noWater");
-    const wet = { ...kid(), garden: { ...kid().garden, water: 2 } };
-    const deco = placeItem(wet, "stone", 2);
-    const r = waterPlant(deco, deco.garden.placed[0].uid);
-    expect(r.result).toBe("notPlant");
-    expect(r.profile.garden.water).toBe(2);
-    expect(waterPlant(wet, "nope").result).toBe("missing");
+    expect(rain(dry, 0).result).toBe("noWater");
+    // A week later it is still there and just thirsty.
+    expect(growthOf(dry.garden.placed[0], 7 * 24 * 60 * MIN).state).toBe("thirsty");
   });
 
-  it("treats gardens saved before seeds existed as fully grown and counts grown items", () => {
-    const old = { ...kid(), garden: { ...kid().garden, placed: [{ uid: "a", item: "tree-round", slot: 0 }, { uid: "b", item: "butterfly", slot: 1 }] } };
-    expect(growthOf(old.garden.placed[0]).grown).toBe(true);
+  it("fruit trees ripen after growing, are picked into the basket, then need rain again", () => {
+    let p = placeItem(wet(20), "fig", 0);
+    let t = 0;
+    for (const minutes of [3, 8, 15, 25]) {
+      p = rain(p, t).profile;
+      t += minutes * MIN;
+    }
+    expect(growthOf(p.garden.placed[0], t)).toMatchObject({ grown: true, state: "thirsty" });
+    expect(harvest(p, p.garden.placed[0].uid, t).picked).toBe(0);
+    p = rain(p, t).profile;
+    t += 20 * MIN;
+    expect(growthOf(p.garden.placed[0], t).state).toBe("fruit");
+    const h = harvest(p, p.garden.placed[0].uid, t);
+    expect(h.picked).toBe(4);
+    expect(givingOf(h.profile).basket.fig).toBe(4);
+    expect(growthOf(h.profile.garden.placed[0], t).state).toBe("thirsty");
+  });
+
+  it("giving empties the basket into giving points and builds projects in order", () => {
+    const base = wet();
+    const withFruit = { ...base, garden: { ...base.garden, giving: { ...givingOf(base), basket: { date: 60 } } } };
+    const r = giveBasket(withFruit, "needy");
+    expect(r.given).toBe(60);
+    expect(r.built).toEqual(["water-cooler"]);
+    const giving = givingOf(r.profile);
+    expect(giving.basket).toEqual({});
+    expect(giving.total).toBe(60);
+    expect(giving.current).toBe("well");
+    expect(giving.progress).toBe(10);
+    expect(r.profile.points).toBe(base.points); // giving points are not learning points
+    expect(giveBasket(r.profile, "family").given).toBe(0);
+    expect(givingOf(chooseProject(r.profile, "school")).current).toBe("school");
+    expect(chooseProject(r.profile, "water-cooler")).toBe(r.profile); // already built
+  });
+
+  it("a built well gives one drop a day", () => {
+    const base = wet(0);
+    const p = { ...base, garden: { ...base.garden, giving: { ...givingOf(base), built: ["well"] } } };
+    const c1 = claimWell(p, "2026-12-19");
+    expect(c1.claimed).toBe(true);
+    expect(c1.profile.garden.water).toBe(1);
+    expect(claimWell(c1.profile, "2026-12-19").claimed).toBe(false);
+    expect(claimWell(c1.profile, "2026-12-20").claimed).toBe(true);
+    expect(claimWell(base, "2026-12-19").claimed).toBe(false);
+  });
+
+  it("keeps gardens saved earlier: old trees become fruit trees, fully grown", () => {
+    expect(itemDef("tree-round")?.id).toBe("apple");
+    expect(itemDef("fruit-tree")?.id).toBe("fig");
+    const old = { ...kid(), garden: { ...kid().garden, placed: [{ uid: "a", item: "tree-round", slot: 0 }, { uid: "b", item: "stone", slot: 1 }] } };
+    expect(growthOf(old.garden.placed[0], 0)).toMatchObject({ grown: true, state: "thirsty" });
     expect(grownCount(old)).toBe(2);
-    const seeded = placeItem(old, "flower-orange", 2);
-    expect(grownCount(seeded)).toBe(2);
+    expect(grownCount(placeItem(old, "flower-orange", 2))).toBe(2);
   });
 
   it("derives season and night", () => {

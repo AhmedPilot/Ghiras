@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { startAsGuest } from "./helpers";
 
+async function earnWater(page: import("@playwright/test").Page) {
+  await page.goto("/akhlaq/found-money/");
+  await page.getByRole("button", { name: /أعطيه للمعلم/ }).click();
+  await expect(page.getByTestId("header-points")).toContainText("10");
+}
+
 test("planting a seed persists after reload", async ({ page }) => {
   await startAsGuest(page);
   await page.goto("/garden/");
@@ -13,29 +19,35 @@ test("planting a seed persists after reload", async ({ page }) => {
   await expect(page.getByTestId("garden-level")).toContainText("بذرة");
 });
 
-test("watering with no water explains how to earn it, and locked plots explain themselves", async ({ page }) => {
+test("rain with no water explains how to earn it, and locked plots explain themselves", async ({ page }) => {
   await startAsGuest(page);
   await page.goto("/garden/");
   await page.getByTestId("palette-flower-orange").click();
   await page.getByTestId("slot-0").click();
-  await page.getByTestId("water-selected").click();
+  await page.getByTestId("rain-button").click();
   await expect(page.getByTestId("garden-message")).toContainText("نفد الماء");
   await page.getByTestId("slot-23").click();
   await expect(page.getByTestId("garden-message")).toContainText("مغلق");
 });
 
-test("water earned from learning makes the chosen seed grow one stage, with rain on that plot", async ({ page }) => {
+test("rain from learning waters the whole garden, and plants grow after their timer", async ({ page }) => {
+  await page.clock.install();
   await startAsGuest(page);
-  await page.goto("/akhlaq/found-money/");
-  await page.getByRole("button", { name: /أعطيه للمعلم/ }).click();
-  await expect(page.getByTestId("header-points")).toContainText("10");
+  await earnWater(page);
   await page.goto("/garden/");
   await expect(page.getByTestId("water-count")).toContainText("1");
   await page.getByTestId("palette-flower-orange").click();
-  await page.getByTestId("slot-2").click();
-  await page.getByTestId("water-selected").click();
-  await expect(page.getByTestId("slot-2").getByTestId("rain")).toBeAttached();
-  await expect(page.getByTestId("garden-message")).toContainText("كبرت");
-  await expect(page.getByTestId("slot-2")).toHaveAccessibleName(/سُقيت 1 من 3/);
+  await page.getByTestId("slot-0").click();
+  await page.getByTestId("slot-1").click();
+  await expect(page.getByTestId("thirsty-count")).toContainText("نبتتان");
+  await page.getByTestId("rain-button").click();
+  await expect(page.getByTestId("rain")).toBeAttached();
+  await expect(page.getByTestId("garden-message")).toContainText("نزل المطر");
+  await expect(page.getByTestId("slot-0")).toHaveAttribute("data-state", "growing");
+  await expect(page.getByTestId("slot-1")).toHaveAttribute("data-state", "growing");
   await expect(page.getByTestId("water-count")).toContainText("0");
+  await page.clock.fastForward("03:05");
+  await expect(page.getByTestId("slot-0")).toHaveAttribute("data-state", "thirsty");
+  await expect(page.getByTestId("slot-0")).toHaveAccessibleName(/نبتة صغيرة/);
+  await expect(page.getByTestId("garden-message")).toContainText("كبرت");
 });

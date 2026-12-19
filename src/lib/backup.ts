@@ -30,11 +30,21 @@ const ProfileBackupSchema = z.object({
   favorites: z.array(z.object({ key: str(160), title: str(120), href: str(200).regex(/^\/[a-z0-9\-/]*$/i) })).max(500),
   achievements: z.record(str(64), num),
   garden: z.object({
-    placed: z.array(z.object({ uid: str(64), item: str(40), slot: z.number().int().min(0).max(200), stage: z.number().int().min(0).max(20).optional() })).max(200),
+    placed: z.array(z.object({ uid: str(64), item: str(40), slot: z.number().int().min(0).max(200), stage: z.number().int().min(0).max(20).optional(), growingUntil: num.optional(), fruitReady: z.boolean().optional() })).max(200),
     water: num.max(100000),
     wateredAt: z.record(z.string().regex(/^\d+$/), num),
     timeOfDay: z.enum(["auto", "day", "night"]),
     season: z.enum(["auto", "spring", "summer", "autumn", "winter"]),
+    giving: z
+      .object({
+        basket: z.record(str(40), num.max(1_000_000)),
+        total: num.max(10_000_000),
+        progress: num.max(10_000_000),
+        current: str(40).nullable(),
+        built: z.array(str(40)).max(50),
+        wellDay: dateKey.optional(),
+      })
+      .optional(),
   }),
   quran: z.record(
     z.string().regex(/^\d{1,3}$/),

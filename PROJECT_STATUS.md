@@ -5,14 +5,14 @@ Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed
 ## Implemented and tested (automated tests executed and passing)
 - Onboarding (5 steps + guest), local profiles, persistence in IndexedDB across reloads.
 - Reward engine with duplicate prevention (once / daily scopes), configured point values, no حسنات wording.
-- Garden: 7 levels; seeds grow one stage per watering (one drop of water per learning activity), plots open by level, rain on the watered plot, child-friendly notifications; move/remove, seasons, night; persists after reload.
+- Garden of good: rain over the whole garden from learning water, real-time growth timers, Quranic fruit trees, harvest basket, giving points and projects of good (cooler, well, orchard, school); plots open by level; persists after reload.
 - Daily challenges (deterministic, 3 scored of distinct types + 1 offline); achievements; family challenge (2–6 players, age-adjusted pools and timers, no repeats); akhlaq scenarios with gentle feedback; quiz component; a full game (knowledge race) to the result screen.
 - Parents: export, corrupted/oversized/invalid import rejection, wipe and restore, profile deletion with confirmation.
 - Content pipeline: Zod validation, publication gate, production export leak scan (0 leaks); Quran text byte-for-byte verification.
 - PWA offline after first visit, offline fallback page (Chrome).
 - All 30 routes: status 200, Arabic RTL, visible h1, no console errors, no horizontal scroll at 360/390/430/768/1024/1440/1920 px (Chrome).
 - Accessibility: 0 serious/critical axe violations on 10 key pages; skip link; reduced-motion setting. Lighthouse accessibility 100 on 4 pages.
-- Results: Vitest 84/84, Playwright 49/49 (Chrome locally, after the garden redesign); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
+- Results: Vitest 88/88, Playwright 49/49 (Chrome locally, after the garden of good); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
 - Deployed by the owner to Cloudflare Workers static assets.
 
 ## Implemented, not yet covered by automated tests (manually checked or unchecked)

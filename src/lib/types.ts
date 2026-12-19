@@ -2,8 +2,28 @@ import type { AgeGroup } from "@/content/schema";
 
 export type ThemeKey = "garden" | "sky" | "sunset";
 
-/** `stage` counts waterings a plant has had. Missing means fully grown (gardens saved before seeds existed). */
-export type PlacedItem = { uid: string; item: string; slot: number; stage?: number };
+/**
+ * A plant or legacy decoration in a plot.
+ * - `stage`: growth stages completed. Missing means fully grown (gardens saved before seeds existed).
+ * - `growingUntil`: set by rain; until then the plant is growing. When it passes, the plant gains a
+ *   stage (or, when fully grown, its fruit ripens) and becomes thirsty again.
+ * - `fruitReady`: ripe fruit waiting to be picked.
+ */
+export type PlacedItem = { uid: string; item: string; slot: number; stage?: number; growingUntil?: number; fruitReady?: boolean };
+
+/** Fruit in the basket of good deeds, and what the child has given. Giving points are not learning points and not حسنات. */
+export type GivingState = {
+  basket: Record<string, number>;
+  /** Giving points collected in total. */
+  total: number;
+  /** Giving points put into the current project so far. */
+  progress: number;
+  /** Project the child is collecting for. */
+  current: string | null;
+  built: string[];
+  /** yyyy-mm-dd the well last gave its daily drop. */
+  wellDay?: string;
+};
 
 export type GardenState = {
   placed: PlacedItem[];
@@ -12,6 +32,7 @@ export type GardenState = {
   wateredAt: Record<number, number>;
   timeOfDay: "auto" | "day" | "night";
   season: "auto" | "spring" | "summer" | "autumn" | "winter";
+  giving?: GivingState;
 };
 
 export type SurahProgress = {

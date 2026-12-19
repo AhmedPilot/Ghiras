@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 ### Changed
+- Garden of good (owner feedback, second round): one drop of water rains over the **whole garden** and waters every thirsty plant. Each growth stage then takes real time (flowers 3, 8, 15 min; trees longer, palm about 3.5 h in total) with a countdown on every plot, and the plant is thirsty again afterwards. Time passes while the app is closed; plants never wilt.
+- Fruit trees mentioned in the Quran (fig, grape, olive, pomegranate, palm) plus apple. Grown trees ripen fruit after each rain; the child picks it into the basket of good and gives it (to the needy, neighbours or family). Each fruit is one giving point (نقاط عطاء, not learning points, never حسنات/أجر) toward projects of good: water cooler, well (gives one drop a day), waqf palm orchard, Quran school. Finished projects appear in the garden scene. A gentle note says real charity is rewarded by Allah, with a real-life idea after each gift.
+- Plant cards link to the related surah (التين 1, عبس 24–32) only when that surah is published.
+- The garden is for planting only: decorations are no longer offered (old ones still display). Old trees become apple/fig/olive trees.
 - Garden redesigned around simple growth logic (owner feedback): the child plants **seeds**, not ready-made flowers. Each watering uses one drop of water and grows that one plant by one stage (seed → sprout → bud/sapling → grown). A flower always stays a flower; trees take more waterings. Decorations need no water. Butterflies and birds come by themselves when flowers bloom and trees grow.
 - Rain now falls from a small cloud onto the watered plot itself, and the plant pops as it grows.
 - Plots open with level (6 at level 1, +3 per level, 24 at level 7); locked plots explain when they open.
