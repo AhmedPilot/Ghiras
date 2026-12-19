@@ -35,6 +35,8 @@ type Actions = {
   /** Awards points with duplicate prevention; returns true if new points were given. */
   award: (input: AwardInput & { title?: string; href?: string; silent?: boolean }) => Promise<boolean>;
   recordAnswer: (topic: string, correct: boolean) => Promise<void>;
+  /** Records a completion in the ledger without awarding points (e.g. learning a dhikr). */
+  track: (key: string) => Promise<void>;
   addRecent: (item: Omit<RecentItem, "at">) => Promise<void>;
   toggleFavorite: (item: FavoriteItem) => Promise<void>;
   addActiveSeconds: (seconds: number) => Promise<void>;
@@ -160,6 +162,12 @@ export const useApp = create<State & Actions>((set, get) => {
         set({ celebration: { id: ++celebrationSeq, points: result.points, achievements: evald.unlocked } });
       }
       return result.awarded;
+    },
+
+    track: async (key) => {
+      const p = active();
+      if (!p || p.completed[key]) return;
+      await get().updateProfile(p.id, (x) => ({ ...x, completed: { ...x.completed, [key]: Date.now() } }));
     },
 
     recordAnswer: async (topic, correct) => {
