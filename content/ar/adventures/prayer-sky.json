@@ -1,0 +1,55 @@
+{
+ "id": "prayer-sky",
+ "religious": true,
+ "sourceType": "scholarly",
+ "sourceName": "صحيح البخاري وصحيح مسلم",
+ "sourceReference": "إجماع المسلمين على عدد الصلوات وركعاتها؛ صحيح البخاري (350) وصحيح مسلم (685) في فرض الصلاة",
+ "reviewStatus": "pending_review",
+ "reviewedBy": null,
+ "reviewedAt": null,
+ "version": 1,
+ "prayers": [
+  {
+   "id": "fajr",
+   "nameAr": "الفجر",
+   "rakahs": 2,
+   "countAr": "ركعتان",
+   "starsAr": "نجمتين"
+  },
+  {
+   "id": "dhuhr",
+   "nameAr": "الظهر",
+   "rakahs": 4,
+   "countAr": "أربع ركعات",
+   "starsAr": "أربع نجمات"
+  },
+  {
+   "id": "asr",
+   "nameAr": "العصر",
+   "rakahs": 4,
+   "countAr": "أربع ركعات",
+   "starsAr": "أربع نجمات"
+  },
+  {
+   "id": "maghrib",
+   "nameAr": "المغرب",
+   "rakahs": 3,
+   "countAr": "ثلاث ركعات",
+   "starsAr": "ثلاث نجمات"
+  },
+  {
+   "id": "isha",
+   "nameAr": "العشاء",
+   "rakahs": 4,
+   "countAr": "أربع ركعات",
+   "starsAr": "أربع نجمات"
+  }
+ ],
+ "scope": "عدد الركعات المفروضة للمقيم في الأحوال العادية.",
+ "countingAr": [
+  "واحدة",
+  "اثنتان",
+  "ثلاث",
+  "أربع"
+ ]
+}

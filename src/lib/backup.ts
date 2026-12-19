@@ -62,6 +62,28 @@ const ProfileBackupSchema = z.object({
   recent: z.array(z.object({ key: str(160), title: str(120), href: str(200).regex(/^\/[a-z0-9\-/]*$/i), at: num })).max(50),
   topicStats: z.record(str(40), z.object({ correct: num, wrong: num })),
   preferences: z.object({ difficulty: z.enum(["easy", "medium", "hard"]), dailyGoalMinutes: z.number().int().min(5).max(120).nullable() }),
+  adventures: z
+    .record(
+      str(40),
+      z.object({ stage: z.number().int().min(0).max(40), completed: z.array(str(40)).max(40), bestScore: num, stageBest: z.record(str(40), num), tutorialDone: z.boolean(), lastPlayedAt: num }),
+    )
+    .optional(),
+  mastery: z
+    .record(
+      str(80),
+      z.object({
+        ok: num,
+        wrong: num,
+        assisted: num,
+        independent: num,
+        days: z.array(dateKey).max(5),
+        wrongStreak: num,
+        last: num,
+        state: z.enum(["introduced", "practicing", "independent", "needs_revision", "mastered"]),
+      }),
+    )
+    .optional(),
+  lastAdventure: z.object({ gameId: str(40), at: num }).optional(),
   version: z.literal(1),
 });
 

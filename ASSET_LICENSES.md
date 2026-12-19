@@ -28,11 +28,15 @@ All illustrations — mascot Nabta, avatars, landscapes, category icons, story a
 | zustand | 5.1.0 | MIT |
 | dexie | 4.4.7 | Apache-2.0 |
 | zod | 4.6.7 | MIT |
+| phaser | 3.90.0 | MIT |
 
 Dev-only tools (Tailwind CSS, TypeScript, ESLint, Prettier, Vitest, Playwright, axe-core, Testing Library, fake-indexeddb, tsx) are MIT, Apache-2.0 or MPL-2.0 (axe-core) and are not shipped to users.
 
 ## Sounds
-Interface sounds are synthesized at runtime with the Web Audio API; no audio files are included.
+Interface sounds are synthesized at runtime with the Web Audio API; no audio files are included. Game narration currently uses the device's speech voice as a fallback; no recorded voice files and no Adhan recording are included.
+
+## Game artwork
+All movement-game art (caterpillar, flowers, maze, mosque, balloon, runner scenes, faceless wudu figure) is original vector drawing in code (`src/features/adventures/scenes/art.ts`, `ui/AdventureArt.tsx`).
 
 
 ## Mushaf page images

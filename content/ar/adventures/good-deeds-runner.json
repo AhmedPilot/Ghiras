@@ -1,0 +1,53 @@
+{
+ "id": "good-deeds-runner",
+ "religious": false,
+ "sourceType": "educational",
+ "sourceName": "أخلاق إسلامية عامة للأطفال",
+ "sourceReference": "موقف تعليمي بلا نص ديني",
+ "reviewStatus": "pending_review",
+ "reviewedBy": null,
+ "reviewedAt": null,
+ "version": 1,
+ "activities": [
+  {
+   "id": "remove-obstacle",
+   "objective": "akhlaq.remove.obstacle",
+   "nameAr": "إزالة الأذى عن الطريق",
+   "askAr": "انظر، هناك شيء في الطريق",
+   "doneAr": "رائع! أصبح الطريق نظيفًا",
+   "item": "branch"
+  },
+  {
+   "id": "water-cat",
+   "objective": "akhlaq.kindness.animals",
+   "nameAr": "سقي القطة",
+   "askAr": "القطة عطشانة، أين الماء؟",
+   "doneAr": "أحسنت! شربت القطة الماء",
+   "item": "water"
+  },
+  {
+   "id": "help-books",
+   "objective": "akhlaq.help.others",
+   "nameAr": "مساعدة صديق في جمع كتبه",
+   "askAr": "هيا نساعد صديقنا",
+   "doneAr": "أحسنت، لقد ساعدت صديقك",
+   "item": "books"
+  },
+  {
+   "id": "recycle",
+   "objective": "akhlaq.clean.environment",
+   "nameAr": "وضع المهملات في سلة إعادة التدوير",
+   "askAr": "أين نضع هذه العلبة؟",
+   "doneAr": "رائع! أصبح المكان أنظف",
+   "item": "can"
+  },
+  {
+   "id": "lost-item",
+   "objective": "akhlaq.honesty.return",
+   "nameAr": "إرجاع الشيء المفقود إلى حارس الحديقة",
+   "askAr": "وجدنا شيئًا ضائعًا، نعطيه لحارس الحديقة",
+   "doneAr": "أحسنت! عاد الشيء إلى صاحبه بأمان",
+   "item": "bag"
+  }
+ ]
+}

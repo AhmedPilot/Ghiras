@@ -311,3 +311,69 @@ export const AchievementSchema = z.object({
   }),
 });
 export type Achievement = z.infer<typeof AchievementSchema>;
+
+/* ---------------- Movement games (مدينة الألعاب الحركية) ---------------- */
+const AdventureMeta = ReviewMetaSchema.extend({ id: z.enum(["quran-journey", "mosque-maze", "good-deeds-runner", "prayer-sky", "wudu-hero"]) });
+const PrayerId = z.enum(["fajr", "dhuhr", "asr", "maghrib", "isha"]);
+
+export const QuranJourneyContentSchema = withReviewRules(
+  AdventureMeta.extend({
+    id: z.literal("quran-journey"),
+    juzCount: z.literal(30),
+    parts: z.array(z.object({ n: z.number().int().min(1).max(30), ordinalAr: z.string().min(3) })).length(30),
+    levels: z.array(z.object({ id: z.string(), from: z.number().int().min(1).max(30), to: z.number().int().min(1).max(30) })).min(1),
+    facts: z.array(z.string()),
+    note: z.string(),
+  }).refine((c) => c.parts.every((p, i) => p.n === i + 1), "parts must be numbered 1..30 in order"),
+);
+export type QuranJourneyContent = z.infer<typeof QuranJourneyContentSchema>;
+
+export const MosqueMazeContentSchema = withReviewRules(
+  AdventureMeta.extend({
+    id: z.literal("mosque-maze"),
+    prayers: z.array(z.object({ id: PrayerId, nameAr: z.string(), sky: z.enum(["dawn", "noon", "afternoon", "sunset", "night"]), timeAr: z.string().min(10), wudu: z.boolean() })).length(5),
+    wuduNote: z.string(),
+  }),
+);
+export type MosqueMazeContent = z.infer<typeof MosqueMazeContentSchema>;
+
+export const PrayerSkyContentSchema = withReviewRules(
+  AdventureMeta.extend({
+    id: z.literal("prayer-sky"),
+    prayers: z.array(z.object({ id: PrayerId, nameAr: z.string(), rakahs: z.number().int().min(2).max(4), countAr: z.string(), starsAr: z.string() })).length(5),
+    scope: z.string(),
+    countingAr: z.array(z.string()).length(4),
+  }),
+);
+export type PrayerSkyContent = z.infer<typeof PrayerSkyContentSchema>;
+
+export const WuduAreaSchema = z.enum(["hands", "mouth", "nose", "face", "armRight", "armLeft", "head", "ears", "footRight", "footLeft"]);
+export const WuduHeroContentSchema = withReviewRules(
+  AdventureMeta.extend({
+    id: z.literal("wudu-hero"),
+    steps: z.array(z.object({ id: z.string(), area: WuduAreaSchema, action: z.enum(["wash", "wipe", "rinse"]), nameAr: z.string(), sayAr: z.string(), ruling: z.enum(["fard", "sunnah", "varies"]) })).length(10),
+    intentionAr: z.string(),
+    closingAr: z.string(),
+    reminderAr: z.string(),
+    note: z.string(),
+  }),
+);
+export type WuduHeroContent = z.infer<typeof WuduHeroContentSchema>;
+
+export const GoodDeedsContentSchema = withReviewRules(
+  AdventureMeta.extend({
+    id: z.literal("good-deeds-runner"),
+    activities: z
+      .array(z.object({ id: z.string(), objective: z.string().regex(/^akhlaq\.[a-z.]+$/), nameAr: z.string(), askAr: z.string(), doneAr: z.string(), item: z.enum(["branch", "water", "books", "can", "bag"]) }))
+      .length(5),
+  }),
+);
+export type GoodDeedsContent = z.infer<typeof GoodDeedsContentSchema>;
+
+export type AdventuresContent = {
+  "quran-journey": QuranJourneyContent | null;
+  "mosque-maze": MosqueMazeContent | null;
+  "good-deeds-runner": GoodDeedsContent | null;
+  "prayer-sky": PrayerSkyContent | null;
+  "wudu-hero": WuduHeroContent | null;
+};

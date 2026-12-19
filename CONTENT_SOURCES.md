@@ -28,6 +28,9 @@ Prayer and wudu lessons, prophets' stories, adhkar, quiz and game questions, sur
 
 About 160 items currently cite "مصادر متعددة" (multiple sources) with a reference line. The reviewer should replace these with precise references during review. See [docs/RELIGIOUS_CONTENT_REVIEW_REPORT.md](docs/RELIGIOUS_CONTENT_REVIEW_REPORT.md).
 
+## Movement game content (drafted, pending review)
+`content/ar/adventures/*.json`: juz' ordinals (Arabic ordinal words, no Quran text), prayer times in simple words (سورة الإسراء 78، سورة النساء 103), rak'ah counts (consensus; صحيح البخاري 350، صحيح مسلم 685), wudu steps (سورة المائدة 6؛ البخاري 159؛ مسلم 226), and five non-religious kindness scenes. All `pending_review`; production publishes only the kindness game until a reviewer signs off.
+
 ## Educational content (non-religious)
 Akhlaq scenarios, challenge templates and achievements were written by the Ghiras team (`sourceType: educational`). The optional Islamic reference attached to a scenario is itself religious and is stripped from production builds until verified.
 

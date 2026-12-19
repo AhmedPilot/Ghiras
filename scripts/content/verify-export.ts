@@ -117,6 +117,8 @@ for (const r of withheldRoutes) if (existsSync(path.join(OUT, r))) failures.push
 const outFiles = walkOut(OUT);
 for (const file of outFiles) {
   const text = readFileSync(file, "utf8");
+  // Game test hooks exist only in test builds (NEXT_PUBLIC_TEST_HOOKS=1).
+  if (text.includes("__adventure")) failures.push(`${path.relative(OUT, file)} contains the game test hook`);
   for (const [fp, full] of prints) {
     if (text.includes(fp)) failures.push(`${path.relative(OUT, file)} contains withheld text: "${full.slice(0, 60)}…"`);
   }

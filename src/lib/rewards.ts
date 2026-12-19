@@ -1,4 +1,4 @@
-import { REWARDS, WATER_PER_ACTIVITY, type RewardKind, type RewardScope } from "@/config/rewards";
+import { REWARDS, WATER_BY_KIND, WATER_PER_ACTIVITY, type RewardKind, type RewardScope } from "@/config/rewards";
 import { todayKey } from "./dates";
 import type { Profile } from "./types";
 
@@ -37,7 +37,7 @@ export function applyAward(profile: Profile, input: AwardInput): AwardResult {
     points: profile.points + points,
     completed: { ...profile.completed, [lk]: now.getTime() },
     daily,
-    garden: { ...profile.garden, water: profile.garden.water + WATER_PER_ACTIVITY },
+    garden: { ...profile.garden, water: profile.garden.water + (WATER_BY_KIND[input.kind] ?? WATER_PER_ACTIVITY) },
   };
   return { profile: next, awarded: true, points, ledgerKey: lk };
 }

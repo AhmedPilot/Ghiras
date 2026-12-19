@@ -19,7 +19,12 @@ import {
   DhikrSchema,
   DivineNameSchema,
   JourneyStopSchema,
+  GoodDeedsContentSchema,
   LearningCardSchema,
+  MosqueMazeContentSchema,
+  PrayerSkyContentSchema,
+  QuranJourneyContentSchema,
+  WuduHeroContentSchema,
   LessonSchema,
   MemoryPairSchema,
   MissingWordSchema,
@@ -138,6 +143,16 @@ export function buildContent(mode: ContentMode) {
     return [{ ...d, quranParts: parts }];
   });
 
+  // Movement games: each game's educational data is one review-tracked item (withheld => null).
+  const one = <T extends z.ZodType>(name: string, schema: T) => load(name, schema, [readJson(`adventures/${name}.json`)])[0] ?? null;
+  const adventures = {
+    "quran-journey": one("quran-journey", QuranJourneyContentSchema),
+    "mosque-maze": one("mosque-maze", MosqueMazeContentSchema),
+    "good-deeds-runner": one("good-deeds-runner", GoodDeedsContentSchema),
+    "prayer-sky": one("prayer-sky", PrayerSkyContentSchema),
+    "wudu-hero": one("wudu-hero", WuduHeroContentSchema),
+  };
+
   // Cross-reference checks
   for (const n of notes) if (!index.find((s) => s.number === n.surah)?.available) errors.push(`quranNotes ${n.id}: surah ${n.surah} not imported`);
   for (const c of challenges) if (!c.href.startsWith("/")) errors.push(`challenge ${c.id}: bad href`);
@@ -163,6 +178,7 @@ export function buildContent(mode: ContentMode) {
   write("quran-notes.json", notes);
   write("quran-source.json", { ...manifest.source, humanVerification: manifest.humanVerification, published: quranPublishable });
   write("mushaf.json", buildMushaf(mode, report));
+  write("adventures.json", adventures);
   write("challenges.json", challenges);
   write("achievements.json", achievements);
   write("report.json", report);

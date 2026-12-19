@@ -15,8 +15,14 @@ Last updated: 2026-12-19. Version 0.1.0, deployed by the owner from https://gith
 - PWA offline after first visit, offline fallback page (Chrome).
 - All 30 routes: status 200, Arabic RTL, visible h1, no console errors, no horizontal scroll at 360/390/430/768/1024/1440/1920 px (Chrome).
 - Accessibility: 0 serious/critical axe violations on 10 key pages; skip link; reduced-motion setting. Lighthouse accessibility 100 on 4 pages.
-- Results: Vitest 91/91, Playwright 75/75 (Chrome locally, 2026-12-19); GitHub Actions CI green on Chromium, Firefox and WebKit (commit a058b5a). Typecheck and lint clean. Logs in `reports/`.
+- Results: Vitest 127/127; Playwright full suite on Chrome 92/94 on the first run (2 contrast failures fixed, then a11y 6/6 and the games spec 12/12), 2026-12-19. Typecheck and lint clean. Earlier CI green on Chromium, Firefox and WebKit (commit a058b5a). Logs in `reports/`.
 - Deployed by the owner to Cloudflare Workers static assets.
+
+### Movement games in مدينة الألعاب (2026-12-19)
+- Five Phaser games: رحلة الثلاثين جزءًا, متاهة المسجد, سباق الأخلاق, رحلة الصلوات الخمس, بطل الوضوء (53 stages in total), with tutorial, pause/resume and countdown, checkpoints every 4 s and on events, idle hints, mute, game score separate from learning points, idempotent rewards, mastery, garden water and a dashboard «واصل اللعب» card.
+- Tests: unit/property tests (1000 mazes, 1000 flower spawns, 1000 runner stages and star fields, rewards, mastery, checkpoints, audio queue); Playwright plays one stage of every game with real keyboard, mouse and on-screen buttons, including refresh-restore and duplicate-reward checks (phone and desktop, Chrome).
+- Production publishes only سباق الأخلاق; the four religious games wait for review of `content/ar/adventures/*.json`.
+- Not done: recorded narration (210 lines listed in docs/games/ARABIC_VOICE_RECORDING_SCRIPT.csv), a licensed Adhan recording, tests with real children, real-device performance. See docs/games/GAME_RELEASE_READINESS.md.
 
 ## Implemented, not yet covered by automated tests (manually checked or unchecked)
 - Quran memorize/exercise/meanings/review modes, story reader flow, prayer/wudu lessons and ordering, adhkar counter.
@@ -45,4 +51,4 @@ Consequence for a production build today: prayer, wudu, stories, adhkar and Qura
 
 ## How to resume
 1. Read CLAUDE.md. 2. `pnpm install && pnpm verify`. 3. `pnpm e2e:build && PW_CHROME_CHANNEL=chrome PW_BROWSERS=chromium pnpm test:e2e`.
-Next tasks, in order: import scholar decisions from the review workbook (scripts/review/export_review.py produced it) → e2e coverage for Quran memorize/exercise modes → reviewer onboarding → deploy preview privately.
+Next tasks, in order: owner/scholar review of content/ar/adventures/*.json and recording the game narration (docs/games/GAME_RELEASE_READINESS.md) → import scholar decisions from the review workbook (scripts/review/export_review.py produced it) → e2e coverage for Quran memorize/exercise modes → reviewer onboarding → deploy preview privately.

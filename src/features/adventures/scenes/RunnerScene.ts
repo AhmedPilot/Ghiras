@@ -1,0 +1,594 @@
+import * as Phaser from "phaser";
+import type { GoodDeedsContent } from "@/content/schema";
+import { PRIORITY } from "../services/audioQueue";
+import {
+  LANES,
+  RUNNER_SCORE,
+  buildRunnerStage,
+  speedAt,
+  type Interaction,
+  type RunnerStage,
+} from "../logic/runner";
+import { makeRunnerArt } from "./art";
+import { AdventureScene, H, W } from "./base";
+import type { Control } from "./bridge";
+
+type Saved = {
+  distance: number;
+  lane: number;
+  speed: number;
+  helped: string[];
+  carrying: string | null;
+  objective: string;
+};
+
+const LANE_X = [W / 2 - 170, W / 2, W / 2 + 170];
+const KID_Y = H - 120;
+const VIEW = KID_Y + 40;
+const ikey = (i: Pick<Interaction, "activityId" | "part">) =>
+  `${i.activityId}:${i.part}`;
+
+/**
+ * سباق الأخلاق: a calm three-lane run through the park. Obstacles are harmless (a bump only slows the
+ * runner for a moment), and the world stops at every kindness scene until the child helps.
+ */
+export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
+  private stage!: RunnerStage;
+  private act!: GoodDeedsContent["activities"][number];
+  private distance = 0;
+  private lane = 1;
+  private helped: string[] = [];
+  private carrying: string | null = null;
+  private score = 0;
+  private jumpUntil = 0;
+  private slideUntil = 0;
+  private slowUntil = 0;
+  private bumped = new Set<string>();
+  private kid!: Phaser.GameObjects.Image;
+  private shadow!: Phaser.GameObjects.Ellipse;
+  private objs: {
+    o: Phaser.GameObjects.Container;
+    at: number;
+    lane: number;
+    key?: string;
+  }[] = [];
+  private guard?: { o: Phaser.GameObjects.Container; at: number; lane: number };
+  private ground!: Phaser.GameObjects.TileSprite;
+  private waitingAt: string | null = null;
+  private hintObjs: Phaser.GameObjects.GameObject[] = [];
+  private assisted = false;
+  private finished = false;
+
+  constructor() {
+    super("good-deeds-runner");
+  }
+
+  protected build() {
+    makeRunnerArt(this);
+    const acts = this.bridge.content.activities;
+    const level = Math.floor(this.bridge.stageIndex / acts.length);
+    this.act = acts[this.bridge.stageIndex % acts.length];
+    this.stage = buildRunnerStage(this.act.id, level);
+    const r = this.bridge.restore;
+    if (r) {
+      this.distance = Math.min(r.distance, this.stage.length);
+      this.lane = r.lane;
+      this.helped = r.helped;
+      this.carrying = r.carrying;
+      this.score = this.bridge.restoreScore;
+    }
+
+    this.add.rectangle(W / 2, H / 2, W, H, 0x9fdcae);
+    this.ground = this.add.tileSprite(W / 2, H / 2, 540, H, "path");
+    for (const x of [LANE_X[0] + 85, LANE_X[1] + 85])
+      this.add.rectangle(x, H / 2, 4, H, 0xffffff, 0.5);
+    // Trees along both sides scroll with the world.
+    for (let i = 0; i < 8; i++) {
+      const side = i % 2 ? W - 110 : 110;
+      const t = this.add
+        .image(side, i * 90, i % 3 ? "tree" : "bush")
+        .setScale(0.7)
+        .setDepth(1);
+      this.tweens.add({
+        targets: t,
+        y: { from: t.y - 40, to: H + 80 },
+        duration: 6000,
+        repeat: -1,
+        delay: -i * 700,
+      });
+    }
+
+    for (const seg of this.stage.segments)
+      for (const ob of seg.obstacles) {
+        const c = this.add
+          .container(LANE_X[ob.lane], -100, [
+            this.add
+              .image(0, 0, ob.kind)
+              .setScale(ob.kind === "rope" ? 1.1 : 0.9),
+          ])
+          .setDepth(3);
+        c.setData("kind", ob.kind);
+        this.objs.push({
+          o: c,
+          at: seg.at,
+          lane: ob.lane,
+          key: `${seg.at}:${ob.lane}`,
+        });
+      }
+    for (const it of this.stage.interactions) {
+      if (this.helped.includes(ikey(it))) continue;
+      this.objs.push({
+        o: this.sceneFor(it),
+        at: it.at,
+        lane: it.lane,
+        key: ikey(it),
+      });
+    }
+    if (this.carrying) this.spawnGuard(this.distance + 260);
+
+    this.shadow = this.add
+      .ellipse(LANE_X[this.lane], KID_Y + 36, 54, 14, 0x000000, 0.18)
+      .setDepth(4);
+    this.kid = this.add
+      .image(LANE_X[this.lane], KID_Y, "kid")
+      .setScale(1.1)
+      .setDepth(6);
+    this.enableKeys((c) => this.control(c));
+    this.enableSwipe((x, y) => this.tap(x, y));
+    this.bridge.say(
+      `run-start-${this.act.id}`,
+      `هيا نركض في الحديقة، ونساعد من نقابله في الطريق`,
+      PRIORITY.task,
+      "goal",
+    );
+    this.pushHud();
+  }
+
+  /** The visible kindness scene for one interaction. */
+  private sceneFor(it: Interaction) {
+    const c = this.add.container(LANE_X[it.lane], -100).setDepth(3);
+    const glow = this.add.image(0, 0, "glow").setScale(1.1);
+    this.tweens.add({
+      targets: glow,
+      alpha: 0.45,
+      yoyo: true,
+      repeat: -1,
+      duration: 650,
+    });
+    c.add(glow);
+    const parts: Phaser.GameObjects.GameObject[] = [];
+    switch (this.act.item) {
+      case "branch":
+        parts.push(this.add.image(0, 0, "branch"));
+        break;
+      case "water":
+        parts.push(
+          this.add.image(-20, 0, "cat"),
+          this.add.image(30, 22, "bowl").setScale(0.8),
+        );
+        break;
+      case "books":
+        parts.push(
+          this.add.image(-30, -6, "kid").setScale(0.8).setTint(0xffe3b0),
+          this.add.image(26, 20, "books").setScale(0.8),
+        );
+        break;
+      case "can":
+        parts.push(
+          this.add.image(0, 10, "can"),
+          this.add
+            .image(LANE_X[it.lane] > W / 2 ? 110 : -110, -10, "bin")
+            .setScale(0.7),
+        );
+        break;
+      case "bag":
+        parts.push(this.add.image(0, 0, "bag"));
+        break;
+    }
+    c.add(parts);
+    c.setData("interaction", it);
+    c.setData("glow", glow);
+    c.setSize(160, 120).setInteractive({ useHandCursor: true });
+    return c;
+  }
+
+  private spawnGuard(at: number) {
+    const c = this.add.container(LANE_X[1], -100).setDepth(3);
+    const glow = this.add.image(0, 0, "glow").setScale(1.1);
+    this.tweens.add({
+      targets: glow,
+      alpha: 0.45,
+      yoyo: true,
+      repeat: -1,
+      duration: 650,
+    });
+    c.add([
+      glow,
+      this.add.image(0, 0, "kid").setScale(1.2).setTint(0x9ad0a8),
+      this.label(0, -64, "حارس", 22),
+    ]);
+    this.guard = { o: c, at, lane: 1 };
+  }
+
+  private pending() {
+    return new Set(
+      this.stage.interactions.map(ikey).filter((k) => !this.helped.includes(k)),
+    );
+  }
+
+  private pushHud() {
+    const total = this.stage.interactions.length;
+    this.bridge.hud({
+      score: this.score,
+      progress: Math.min(
+        1,
+        (this.helped.length / total) * 0.5 +
+          (this.distance / this.stage.length) * 0.5,
+      ),
+      goal: this.act.nameAr,
+    });
+  }
+
+  protected control(c: Control) {
+    if (this.finished) return;
+    const now = this.time.now;
+    if (c === "left" && this.lane > 0) this.setLane(this.lane - 1);
+    else if (c === "right" && this.lane < LANES - 1)
+      this.setLane(this.lane + 1);
+    else if (c === "up" && now > this.jumpUntil) {
+      this.jumpUntil = now + 650;
+      this.bridge.effect("whoosh");
+      this.tweens.add({
+        targets: this.kid,
+        y: KID_Y - 60,
+        scale: 1.3,
+        yoyo: true,
+        duration: 320,
+        ease: "Sine.out",
+      });
+    } else if (c === "down" && now > this.slideUntil) {
+      this.slideUntil = now + 650;
+      this.bridge.effect("whoosh");
+      this.tweens.add({
+        targets: this.kid,
+        scaleY: 0.6,
+        yoyo: true,
+        duration: 320,
+        onComplete: () => this.kid.setScale(1.1),
+      });
+    } else if (c === "action") this.tryHelp();
+  }
+
+  private setLane(l: number) {
+    this.lane = l;
+    this.bridge.effect("step");
+    this.tweens.add({
+      targets: [this.kid, this.shadow],
+      x: LANE_X[l],
+      duration: this.bridge.reducedMotion ? 1 : 140,
+    });
+  }
+
+  private tap(x: number, y: number) {
+    // Tapping the glowing scene helps (and moves the runner to its lane), so lane gestures are never required.
+    const near = this.objs.find(
+      (o) =>
+        o.key &&
+        o.o.getData("interaction") &&
+        Math.abs(o.o.x - x) < 120 &&
+        Math.abs(o.o.y - y) < 100,
+    );
+    if (near) {
+      if (near.lane !== this.lane) this.setLane(near.lane);
+      this.tryHelp(true);
+      return;
+    }
+    if (
+      this.guard &&
+      Math.abs(this.guard.o.x - x) < 120 &&
+      Math.abs(this.guard.o.y - y) < 120
+    )
+      return this.tryHelp(true);
+    // Otherwise a tap on the left or right side changes lane.
+    this.control(x < W / 2 ? "left" : "right");
+  }
+
+  /** Help if a kindness scene (or the park guard) is right in front of the runner. */
+  private tryHelp(byTap = false) {
+    // The guard stands in the middle path; any lane may hand over the bag.
+    if (this.guard && Math.abs(this.guard.at - this.distance) < 90) {
+      this.returnBag();
+      return;
+    }
+    const it = this.stage.interactions.find(
+      (i) =>
+        !this.helped.includes(ikey(i)) && Math.abs(i.at - this.distance) < 90,
+    );
+    if (!it) return;
+    if (it.lane !== this.lane && !byTap) {
+      this.bridge.say(
+        "run-lane",
+        "تحرّك إلى الطريق المضيء ثم ساعد",
+        PRIORITY.task,
+        "goal",
+      );
+      return;
+    }
+    this.help(it);
+  }
+
+  private help(it: Interaction) {
+    const k = ikey(it);
+    const entry = this.objs.find((o) => o.key === k);
+    this.clearHint();
+    this.waitingAt = null;
+    this.bridge.cancelTopic("goal");
+    if (this.act.item === "bag") {
+      // Two steps: pick up the lost bag, then hand it to the park guard a little further on.
+      this.carrying = "bag";
+      entry?.o.destroy();
+      this.objs = this.objs.filter((o) => o !== entry);
+      this.helped = [...this.helped, k];
+      this.bridge.effect("pop");
+      this.bridge.say(
+        "run-bag",
+        "نحمل الحقيبة بأمانة، ونعطيها لحارس الحديقة",
+        PRIORITY.task,
+        "goal",
+      );
+      this.spawnGuard(this.distance + 260);
+      this.bridge.checkpoint(
+        this.saved(),
+        this.score,
+        this.act.objective,
+        this.helped,
+        true,
+      );
+      return;
+    }
+    this.helped = [...this.helped, k];
+    this.praise(entry?.o);
+  }
+
+  private returnBag() {
+    if (!this.guard) return;
+    this.carrying = null;
+    const g = this.guard.o;
+    this.guard = undefined;
+    this.waitingAt = null;
+    this.praise(g);
+  }
+
+  private praise(obj?: Phaser.GameObjects.Container) {
+    this.score += RUNNER_SCORE.kindness;
+    this.bridge.effect("chime");
+    this.bridge.objective(
+      this.act.objective,
+      this.assisted ? "assisted" : "success",
+    );
+    this.assisted = false;
+    this.bridge.say(
+      `run-done-${this.act.id}`,
+      this.act.doneAr,
+      PRIORITY.praise,
+    );
+    if (obj) {
+      (obj.getData("glow") as Phaser.GameObjects.Image | undefined)?.setVisible(
+        false,
+      );
+      this.tweens.add({
+        targets: obj,
+        alpha: 0,
+        scale: 0.6,
+        duration: 700,
+        delay: 300,
+        onComplete: () => obj.destroy(),
+      });
+      this.objs = this.objs.filter((o) => o.o !== obj);
+      for (let i = 0; i < 6; i++) {
+        const h = this.add
+          .image(obj.x, obj.y, "star")
+          .setScale(0.25)
+          .setDepth(8);
+        this.tweens.add({
+          targets: h,
+          x: obj.x + (i - 2.5) * 30,
+          y: obj.y - 90,
+          alpha: 0,
+          duration: 900,
+        });
+      }
+    }
+    this.pushHud();
+    this.bridge.checkpoint(
+      this.saved(),
+      this.score,
+      this.act.objective,
+      this.helped,
+      true,
+    );
+  }
+
+  protected tick(time: number, delta: number) {
+    if (this.finished) return;
+    const pending = this.pending();
+    let speed = speedAt(this.stage, this.distance, pending);
+    if (time < this.slowUntil) speed *= 0.4;
+    let next = this.distance + (speed * delta) / 1000;
+    // The world waits at a kindness scene (or the guard) until the child helps.
+    const stopAt = [
+      ...this.stage.interactions
+        .filter((i) => pending.has(ikey(i)))
+        .map((i) => ({ at: i.at, key: ikey(i), ask: this.act.askAr })),
+      ...(this.guard
+        ? [
+            {
+              at: this.guard.at,
+              key: "guard",
+              ask: "أعطِ الحقيبة لحارس الحديقة",
+            },
+          ]
+        : []),
+    ]
+      .filter((s) => s.at >= this.distance - 1)
+      .sort((a, b) => a.at - b.at)[0];
+    if (stopAt && next >= stopAt.at) {
+      next = stopAt.at;
+      if (this.waitingAt !== stopAt.key) {
+        this.waitingAt = stopAt.key;
+        this.bridge.say(
+          `run-ask-${stopAt.key}`,
+          stopAt.ask,
+          PRIORITY.task,
+          "goal",
+        );
+      }
+    }
+    this.distance = next;
+    this.ground.tilePositionY = -this.distance;
+
+    for (const o of this.objs) {
+      const y = KID_Y - (o.at - this.distance);
+      o.o.setPosition(LANE_X[o.lane], y).setVisible(y > -120 && y < H + 120);
+      const kind = o.o.getData("kind") as string | undefined;
+      if (
+        kind &&
+        o.lane === this.lane &&
+        Math.abs(o.at - this.distance) < 26 &&
+        !this.bumped.has(o.key!)
+      ) {
+        const cleared =
+          (kind === "rope" && time < this.slideUntil) ||
+          ((kind === "box" || kind === "puddle") && time < this.jumpUntil);
+        if (!cleared) {
+          this.bumped.add(o.key!);
+          this.slowUntil = time + 900;
+          this.bridge.effect("soft");
+          this.tweens.add({
+            targets: this.kid,
+            angle: { from: -8, to: 8 },
+            yoyo: true,
+            repeat: 1,
+            duration: 90,
+            onComplete: () => this.kid.setAngle(0),
+          });
+        }
+      }
+    }
+    if (this.guard)
+      this.guard.o.setPosition(
+        LANE_X[this.guard.lane],
+        KID_Y - (this.guard.at - this.distance) - 10,
+      );
+
+    if (this.distance >= this.stage.length && !pending.size && !this.guard)
+      this.finish();
+    else if (Math.floor(time / 500) !== Math.floor((time - delta) / 500))
+      this.pushHud();
+  }
+
+  private finish() {
+    this.finished = true;
+    this.score += RUNNER_SCORE.stage;
+    this.pushHud();
+    this.bridge.effect("sparkle");
+    this.bridge.say(
+      `run-finish-${this.act.id}`,
+      "وصلنا! أحسنت، ساعدت كل من قابلته",
+      PRIORITY.instruction,
+    );
+    this.tweens.add({
+      targets: this.kid,
+      y: KID_Y - 40,
+      yoyo: true,
+      repeat: 2,
+      duration: 260,
+    });
+    this.time.delayedCall(2200, () => this.bridge.stageComplete(this.score));
+  }
+
+  private saved(): Saved {
+    return {
+      distance: Math.round(this.distance),
+      lane: this.lane,
+      speed: this.stage.speed,
+      helped: this.helped,
+      carrying: this.carrying,
+      objective: this.act.objective,
+    };
+  }
+
+  saveNow() {
+    if (!this.finished)
+      this.bridge.checkpoint(
+        this.saved(),
+        this.score,
+        this.act.objective,
+        this.helped,
+      );
+  }
+
+  protected giveHint(level: 1 | 2 | 3) {
+    if (this.finished || !this.waitingAt) return;
+    const target =
+      this.waitingAt === "guard"
+        ? this.guard?.o
+        : this.objs.find((o) => o.key === this.waitingAt)?.o;
+    if (!target) return;
+    if (level === 1) {
+      const ring = this.add
+        .circle(target.x, target.y, 80)
+        .setStrokeStyle(6, 0xffd166)
+        .setDepth(7);
+      this.tweens.add({
+        targets: ring,
+        scale: 1.2,
+        yoyo: true,
+        repeat: -1,
+        duration: 500,
+      });
+      this.hintObjs.push(ring);
+    }
+    if (level === 2)
+      this.bridge.say(
+        `run-hint-${this.waitingAt}`,
+        "اضغط على الشيء المضيء لتساعد",
+        PRIORITY.task,
+        "goal",
+      );
+    if (level === 3) {
+      this.assisted = true;
+      const hand = this.add
+        .text(target.x + 40, target.y + 60, "👆", { fontSize: "56px" })
+        .setDepth(9);
+      this.tweens.add({
+        targets: hand,
+        y: target.y + 20,
+        yoyo: true,
+        repeat: -1,
+        duration: 500,
+      });
+      this.hintObjs.push(hand);
+    }
+  }
+
+  protected clearHint() {
+    for (const o of this.hintObjs) o.destroy();
+    this.hintObjs = [];
+  }
+
+  protected debugState() {
+    return {
+      distance: this.distance,
+      lane: this.lane,
+      helped: this.helped,
+      carrying: this.carrying,
+      score: this.score,
+      finished: this.finished,
+      waitingAt: this.waitingAt,
+      stage: this.stage,
+      guard: this.guard ? { at: this.guard.at } : null,
+      view: VIEW,
+    };
+  }
+}

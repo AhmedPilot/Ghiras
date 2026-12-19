@@ -11,6 +11,7 @@ import { challengeTemplates } from "@/content";
 import { useT } from "@/i18n";
 import { dailyChallenges, hashString } from "@/lib/challenges";
 import { todayKey } from "@/lib/dates";
+import { ContinueAdventure } from "@/features/adventures/ui/AdventureCards";
 import { useActiveProfile, useApp } from "@/store/app";
 
 const DESTINATIONS: { key: CategoryKey; href: string; color: string }[] = [
@@ -78,6 +79,7 @@ export function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Panel>
           <h2 className="text-xl text-leaf-deep">{t.home.continue}</h2>
+          <ContinueAdventure />
           {continueItem ? (
             <Link href={continueItem.href} className="mt-3 flex min-h-16 items-center gap-3 rounded-3xl bg-mint p-4 font-bold hover:bg-[#cdf0dc]">
               <PlayCircle className="h-10 w-10 shrink-0 text-leaf" aria-hidden />

@@ -51,6 +51,32 @@ export type FavoriteItem = { key: string; title: string; href: string };
 
 export type RecentItem = { key: string; title: string; href: string; at: number };
 
+/** Progress in one movement game (مدينة الألعاب الحركية). Game score is separate from learning points. */
+export type AdventureProgress = {
+  /** Index of the next stage to play (the furthest unlocked stage). */
+  stage: number;
+  /** Stage ids completed at least once. */
+  completed: string[];
+  bestScore: number;
+  stageBest: Record<string, number>;
+  tutorialDone: boolean;
+  lastPlayedAt: number;
+};
+
+export type MasteryState = "introduced" | "practicing" | "independent" | "needs_revision" | "mastered";
+/** Evidence for one educational objective, e.g. "prayer.fajr.count". */
+export type MasteryRecord = {
+  ok: number;
+  wrong: number;
+  assisted: number;
+  independent: number;
+  /** Distinct yyyy-mm-dd days with an independent success (last 5). */
+  days: string[];
+  wrongStreak: number;
+  last: number;
+  state: MasteryState;
+};
+
 export type Profile = {
   id: string;
   nickname: string;
@@ -76,6 +102,10 @@ export type Profile = {
   /** topic -> {correct, wrong} for strengths / revision hints */
   topicStats: Record<string, { correct: number; wrong: number }>;
   preferences: { difficulty: "easy" | "medium" | "hard"; dailyGoalMinutes: number | null };
+  /** Movement games. Optional so profiles saved before the games existed load unchanged. */
+  adventures?: Record<string, AdventureProgress>;
+  mastery?: Record<string, MasteryRecord>;
+  lastAdventure?: { gameId: string; at: number };
   version: 1;
 };
 
@@ -85,6 +115,9 @@ export type Settings = {
   textSize: "normal" | "large";
   numerals: "latn" | "arab";
   narration: boolean;
+  /** Movement games: spoken Arabic instructions and short sound effects (on by default: the games are audio-first). */
+  gameVoice?: boolean;
+  gameEffects?: boolean;
   parentPinHash: string | null;
   activeProfileId: string | null;
   onboarded: boolean;
@@ -96,6 +129,8 @@ export const DEFAULT_SETTINGS: Settings = {
   textSize: "normal",
   numerals: "latn",
   narration: false,
+  gameVoice: true,
+  gameEffects: true,
   parentPinHash: null,
   activeProfileId: null,
   onboarded: false,

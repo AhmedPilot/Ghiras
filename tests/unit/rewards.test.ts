@@ -10,7 +10,7 @@ const day2 = new Date(2026, 0, 11, 9);
 
 describe("reward rules", () => {
   it("uses the configured point values from the spec", () => {
-    expect(REWARDS).toEqual({ lesson: 10, story: 20, quiz: 15, game: 10, challenge: 25, milestone: 30 });
+    expect(REWARDS).toEqual({ lesson: 10, story: 20, quiz: 15, game: 10, challenge: 25, milestone: 30, adventureObjective: 10, adventureStage: 20, adventureGame: 50 });
   });
 
   it("awards points, water and daily count on first completion", () => {

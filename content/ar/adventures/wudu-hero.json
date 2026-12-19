@@ -1,0 +1,97 @@
+{
+ "id": "wudu-hero",
+ "religious": true,
+ "sourceType": "hadith",
+ "sourceName": "القرآن الكريم وصحيح البخاري وصحيح مسلم",
+ "sourceReference": "سورة المائدة: 6؛ صحيح البخاري (159)؛ صحيح مسلم (226)",
+ "reviewStatus": "pending_review",
+ "reviewedBy": null,
+ "reviewedAt": null,
+ "version": 1,
+ "steps": [
+  {
+   "id": "hands",
+   "area": "hands",
+   "action": "wash",
+   "nameAr": "غسل الكفين",
+   "sayAr": "نبدأ بغسل الكفين",
+   "ruling": "sunnah"
+  },
+  {
+   "id": "mouth",
+   "area": "mouth",
+   "action": "rinse",
+   "nameAr": "المضمضة",
+   "sayAr": "الآن نتمضمض: نضع الماء في الفم ثم نخرجه",
+   "ruling": "varies"
+  },
+  {
+   "id": "nose",
+   "area": "nose",
+   "action": "rinse",
+   "nameAr": "الاستنشاق والاستنثار",
+   "sayAr": "الآن ننظف الأنف بالماء",
+   "ruling": "varies"
+  },
+  {
+   "id": "face",
+   "area": "face",
+   "action": "wash",
+   "nameAr": "غسل الوجه",
+   "sayAr": "الآن نغسل الوجه",
+   "ruling": "fard"
+  },
+  {
+   "id": "arm-right",
+   "area": "armRight",
+   "action": "wash",
+   "nameAr": "غسل اليد اليمنى مع المرفق",
+   "sayAr": "نغسل اليد اليمنى مع المرفق",
+   "ruling": "fard"
+  },
+  {
+   "id": "arm-left",
+   "area": "armLeft",
+   "action": "wash",
+   "nameAr": "غسل اليد اليسرى مع المرفق",
+   "sayAr": "نغسل اليد اليسرى مع المرفق",
+   "ruling": "fard"
+  },
+  {
+   "id": "head",
+   "area": "head",
+   "action": "wipe",
+   "nameAr": "مسح الرأس",
+   "sayAr": "الآن نمسح الرأس",
+   "ruling": "fard"
+  },
+  {
+   "id": "ears",
+   "area": "ears",
+   "action": "wipe",
+   "nameAr": "مسح الأذنين",
+   "sayAr": "ونمسح الأذنين",
+   "ruling": "sunnah"
+  },
+  {
+   "id": "foot-right",
+   "area": "footRight",
+   "action": "wash",
+   "nameAr": "غسل القدم اليمنى مع الكعبين",
+   "sayAr": "نغسل القدم اليمنى مع الكعبين",
+   "ruling": "fard"
+  },
+  {
+   "id": "foot-left",
+   "area": "footLeft",
+   "action": "wash",
+   "nameAr": "غسل القدم اليسرى مع الكعبين",
+   "sayAr": "نغسل القدم اليسرى مع الكعبين",
+   "ruling": "fard"
+  }
+ ],
+ "intentionAr": "النية مكانها القلب: ننوي الوضوء في قلوبنا قبل أن نبدأ.",
+ "closingAr": "أحسنت، تذكّر أن تغلق الصنبور",
+ "reminderAr": "هذه لعبة للتعلّم، والوضوء الحقيقي نفعله بالماء قبل الصلاة.",
+ "note": "الترتيب كما في صفة وضوء النبي ﷺ في حديث عثمان رضي الله عنه. عدد مرات الغسل والسنن الأخرى تُشرح في الدرس، واللعبة لا تحدد كمية معينة من الماء."
+}

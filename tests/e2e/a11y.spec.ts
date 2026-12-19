@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { startAsGuest } from "./helpers";
 
-const PAGES = ["/", "/home/", "/garden/", "/quran/112/", "/akhlaq/found-money/", "/games/", "/family/", "/parents/", "/settings/", "/privacy/"];
+const PAGES = ["/", "/home/", "/garden/", "/quran/112/", "/akhlaq/found-money/", "/games/", "/games/play/quran-journey/", "/family/", "/parents/", "/settings/", "/privacy/"];
 
 test("no serious or critical axe violations (WCAG 2.2 AA rules)", async ({ page }) => {
   test.setTimeout(120_000);

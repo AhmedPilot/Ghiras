@@ -29,6 +29,11 @@ type Actions = {
   addProfile: (input: { nickname: string; ageGroup: AgeGroup; avatar: string; theme?: ThemeKey; isGuest?: boolean }) => Promise<Profile>;
   setActive: (id: string | null) => Promise<void>;
   updateProfile: (id: string, fn: (p: Profile) => Profile) => Promise<Profile | null>;
+  /**
+   * Reads the profile fresh from IndexedDB inside a transaction, applies fn and writes it back, so two
+   * tabs cannot overwrite each other's rewards. Resolves to null if the write failed (nothing is shown as earned).
+   */
+  updateProfileAtomic: <R>(id: string, fn: (p: Profile) => { profile: Profile; result: R }) => Promise<{ profile: Profile; result: R } | null>;
   deleteProfile: (id: string) => Promise<void>;
   resetProfile: (id: string) => Promise<void>;
   replaceAll: (profiles: Profile[]) => Promise<void>;
@@ -50,6 +55,7 @@ export const useApp = create<State & Actions>((set, get) => {
   async function persistProfile(p: Profile) {
     try {
       await getDb().profiles.put(p);
+      announce(p.id);
     } catch {
       set({ storageError: true });
     }
@@ -81,6 +87,10 @@ export const useApp = create<State & Actions>((set, get) => {
         const settings = { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
         if (settings.activeProfileId && !profiles.some((p) => p.id === settings.activeProfileId)) settings.activeProfileId = null;
         set({ profiles, settings, ready: true });
+        listenForOtherTabs(async (id) => {
+          const fresh = await getDb().profiles.get(id);
+          if (fresh) set({ profiles: get().profiles.some((p) => p.id === id) ? get().profiles.map((p) => (p.id === id ? fresh : p)) : [...get().profiles, fresh] });
+        });
       } catch {
         set({ ready: true, storageError: true });
       }
@@ -113,10 +123,32 @@ export const useApp = create<State & Actions>((set, get) => {
       return next;
     },
 
+    updateProfileAtomic: async (id, fn) => {
+      const db = getDb();
+      try {
+        const out = await db.transaction("rw", db.profiles, async () => {
+          const fresh = (await db.profiles.get(id)) ?? get().profiles.find((p) => p.id === id);
+          if (!fresh) return null;
+          const r = fn(fresh);
+          await db.profiles.put(r.profile);
+          return r;
+        });
+        if (!out) return null;
+        set({ profiles: get().profiles.map((p) => (p.id === id ? out.profile : p)) });
+        announce(id);
+        return out;
+      } catch {
+        set({ storageError: true });
+        return null;
+      }
+    },
+
     deleteProfile: async (id) => {
       set({ profiles: get().profiles.filter((p) => p.id !== id) });
       try {
-        await getDb().profiles.delete(id);
+        const db = getDb();
+        await db.profiles.delete(id);
+        await db.checkpoints.where("profileId").equals(id).delete();
       } catch {
         set({ storageError: true });
       }
@@ -125,6 +157,11 @@ export const useApp = create<State & Actions>((set, get) => {
 
     resetProfile: async (id) => {
       await get().updateProfile(id, resetProgress);
+      try {
+        await getDb().checkpoints.where("profileId").equals(id).delete();
+      } catch {
+        /* nothing to clear */
+      }
     },
 
     replaceAll: async (profiles) => {
@@ -140,9 +177,10 @@ export const useApp = create<State & Actions>((set, get) => {
 
     wipeAll: async () => {
       const db = getDb();
-      await db.transaction("rw", db.profiles, db.settings, async () => {
+      await db.transaction("rw", db.profiles, db.settings, db.checkpoints, async () => {
         await db.profiles.clear();
         await db.settings.clear();
+        await db.checkpoints.clear();
       });
       set({ profiles: [], settings: DEFAULT_SETTINGS });
     },
@@ -207,6 +245,21 @@ export const useApp = create<State & Actions>((set, get) => {
     dismissCelebration: () => set({ celebration: null }),
   };
 });
+
+/* Other open tabs reload a profile when this tab saves it (so rewards and games never go stale). */
+let channel: BroadcastChannel | null = null;
+function getChannel() {
+  if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return null;
+  channel ??= new BroadcastChannel("ghiras-profiles");
+  return channel;
+}
+function announce(id: string) {
+  getChannel()?.postMessage({ type: "profile", id });
+}
+function listenForOtherTabs(onProfile: (id: string) => void) {
+  const ch = getChannel();
+  if (ch) ch.onmessage = (e: MessageEvent<{ type: string; id: string }>) => e.data?.type === "profile" && onProfile(e.data.id);
+}
 
 function withRecent(p: Profile, item: Omit<RecentItem, "at">): Profile {
   const recent = [{ ...item, at: Date.now() }, ...p.recent.filter((r) => r.key !== item.key)].slice(0, 12);

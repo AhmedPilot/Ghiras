@@ -15,6 +15,19 @@ Read this first, then [PROJECT_STATUS.md](PROJECT_STATUS.md) for what is done an
 7. Do not publish, push, buy domains or create paid services without the owner's explicit approval.
 8. Do not report tests as passed unless they were run. Do not fabricate performance scores.
 
+## Movement games (مدينة الألعاب) — product principles
+
+These hold for the five Phaser games in `src/features/adventures/` and any future game:
+- Audio-first for children who cannot read: every instruction is spoken and captioned; one voice at a time, priority adhan > instruction > task > resume > praise > environment; no background music.
+- Never synthesise the Adhan or Quran. The Adhan plays only from a verified licensed recording (none exists yet). Device TTS is only a fallback for instruction/task/resume lines.
+- Kindness over speed: no lives, no game over, no punishing timers, no harmful obstacles; wrong answers get a gentle correction.
+- Idle hints at 5 s (visual), 10 s (spoken), 15 s (demonstration). Success after a demonstration counts as assisted, never independent.
+- Game score is separate from learning points. XP only through `applyAward` ledger keys (`adv:...:v1`), so rewards are idempotent per profile.
+- Religious facts in games come only from `content/ar/adventures/*.json` (reviewed content); scenes never hardcode them.
+- Progress is IndexedDB-only on this device; say so honestly. No cross-device sync exists.
+- Test hooks (`window.__adventure`) only in `pnpm e2e:build` (`NEXT_PUBLIC_TEST_HOOKS=1`); verify-export fails if they reach `out/`.
+- Controls are 56–72 px; every game playable by touch, keyboard and on-screen buttons. Docs: `docs/games/`.
+
 ## How things fit together
 
 - Content: `content/ar/**` → `pnpm content:build` (Zod + `isPublishable` gate) → `src/generated/*.json`.

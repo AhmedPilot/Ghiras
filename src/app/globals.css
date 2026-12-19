@@ -150,3 +150,27 @@ html[data-text="large"] body { font-size: 1.2rem; }
   .no-print { display: none !important; }
   body { background: white; }
 }
+
+/* Movement games: gentle thumbnail motion (disabled with reduced motion). */
+@keyframes adv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes adv-crawl { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+@keyframes adv-walk { 0% { transform: translate(0, 0); } 50% { transform: translate(60px, -4px); } 100% { transform: translate(0, 0); } }
+@keyframes adv-bounce { 0%, 100% { transform: translate(140px, 110px); } 50% { transform: translate(140px, 98px); } }
+@keyframes adv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes adv-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes adv-drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes adv-dash { to { stroke-dashoffset: -32; } }
+@keyframes adv-hand { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-70px); } }
+.adv-float { animation: adv-float 3s ease-in-out infinite; }
+.adv-crawl { animation: adv-crawl 2.4s ease-in-out infinite; }
+.adv-walk { animation: adv-walk 4s ease-in-out infinite; }
+.adv-bounce { animation: adv-bounce 0.8s ease-in-out infinite; }
+.adv-pulse { animation: adv-pulse 1.6s ease-in-out infinite; }
+.adv-twinkle { animation: adv-twinkle 1.2s ease-in-out infinite; }
+.adv-drip { animation: adv-drip 1s linear infinite; }
+.adv-dash { animation: adv-dash 1s linear infinite; }
+.adv-hand { animation: adv-hand 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .adv-float, .adv-crawl, .adv-walk, .adv-bounce, .adv-pulse, .adv-twinkle, .adv-drip, .adv-dash, .adv-hand { animation: none; }
+}
+[data-motion="reduced"] .adv-float, [data-motion="reduced"] .adv-crawl, [data-motion="reduced"] .adv-walk, [data-motion="reduced"] .adv-bounce, [data-motion="reduced"] .adv-pulse, [data-motion="reduced"] .adv-twinkle, [data-motion="reduced"] .adv-drip, [data-motion="reduced"] .adv-dash, [data-motion="reduced"] .adv-hand { animation: none; }

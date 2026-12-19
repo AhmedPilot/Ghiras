@@ -1,0 +1,49 @@
+{
+ "id": "mosque-maze",
+ "religious": true,
+ "sourceType": "scholarly",
+ "sourceName": "مواقيت الصلاة كما تعلّمها كتب الفقه للأطفال",
+ "sourceReference": "سورة الإسراء: 78؛ سورة النساء: 103؛ إجماع المسلمين على الصلوات الخمس",
+ "reviewStatus": "pending_review",
+ "reviewedBy": null,
+ "reviewedAt": null,
+ "version": 1,
+ "prayers": [
+  {
+   "id": "fajr",
+   "nameAr": "الفجر",
+   "sky": "dawn",
+   "timeAr": "صلاة الفجر وقتها من طلوع الفجر إلى شروق الشمس",
+   "wudu": true
+  },
+  {
+   "id": "dhuhr",
+   "nameAr": "الظهر",
+   "sky": "noon",
+   "timeAr": "صلاة الظهر وقتها بعد أن تميل الشمس عن وسط السماء",
+   "wudu": false
+  },
+  {
+   "id": "asr",
+   "nameAr": "العصر",
+   "sky": "afternoon",
+   "timeAr": "صلاة العصر وقتها حين يطول ظل الأشياء",
+   "wudu": false
+  },
+  {
+   "id": "maghrib",
+   "nameAr": "المغرب",
+   "sky": "sunset",
+   "timeAr": "صلاة المغرب وقتها بعد غروب الشمس",
+   "wudu": false
+  },
+  {
+   "id": "isha",
+   "nameAr": "العشاء",
+   "sky": "night",
+   "timeAr": "صلاة العشاء وقتها حين يذهب ضوء الغروب ويظلم الليل",
+   "wudu": false
+  }
+ ],
+ "wuduNote": "في الفجر نستيقظ من النوم فنتوضأ. وفي غيرها: إن كان وضوؤنا باقيًا صلّينا به."
+}
