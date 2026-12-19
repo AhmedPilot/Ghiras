@@ -142,6 +142,14 @@ for s in load("akhlaq/scenarios.json"):
         refs.append(row(f"akhlaq/scenarios.json#{s['id']}#reference", s["title"], f"الموقف: {s['content']}\n\nالمرجع الإسلامي: {r.get('text','')}", r))
 sheets.append(("مراجع الأخلاق", refs, "المرجع (آية أو حديث) المرفق بموقف أخلاقي: هل هو صحيح ومناسب للموقف؟"))
 
+cards = []
+if os.path.exists(os.path.join(C, "cards/cards.json")):
+    for it in load("cards/cards.json"):
+        body = "\n".join((b["label"] + " — " if b.get("label") else "") + b["text"] for b in it["blocks"])
+        extra = (f"\n\nالسؤال: {it['question']['prompt']}\nالإجابة: {it['question']['answer']}" if it.get("question") else "") + (f"\nالمرجع القرآني: {it['quranRefs']}" if it.get("quranRefs") else "")
+        cards.append(row(f"cards/cards.json#{it['id']}", it["title"], body, it, extra))
+sheets.append(("حكايات ودروس", cards, "المحتوى الذي أضفته في «محتوى جديد»: راجعه واكتب اسمك وتاريخ المراجعة ليُنشر."))
+
 COLS = [("المعرّف (لا تعدّله)", 26), ("العنوان", 26), ("النص للمراجعة", 80), ("المصدر", 24), ("المرجع", 26),
         ("درجة الحديث", 18), ("العمر", 12), ("الحالة الحالية", 14), ("القرار", 18), ("التصحيح المقترح", 50),
         ("ملاحظات", 30), ("اسم المراجع", 20), ("تاريخ المراجعة", 16)]

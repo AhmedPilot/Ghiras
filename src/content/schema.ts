@@ -110,6 +110,26 @@ export const StorySchema = withReviewRules(
 );
 export type Story = z.infer<typeof StorySchema>;
 
+/* ---------------- Learning cards (owner-contributed stories, seerah, lessons, hadith, adhkar) ---------------- */
+export const CARD_KINDS = ["story", "companions", "seerah", "lesson", "hadith", "dhikr"] as const;
+export const LearningCardSchema = withReviewRules(
+  ReviewMetaSchema.extend({
+    id,
+    slug: id,
+    kind: z.enum(CARD_KINDS),
+    order: z.number().int(),
+    title: z.string().min(2),
+    ageGroup: ageGroups,
+    /** Body: plain paragraphs, or a labelled block such as «لنفكّر معًا» or «المعنى». No Quran text is typed here. */
+    blocks: z.array(z.object({ label: z.string().optional(), text: z.string().min(1) })).min(1),
+    /** Surah:ayah references only; Quran text comes from the verified dataset. */
+    quranRefs: z.string().optional(),
+    question: z.object({ prompt: z.string().min(3), answer: z.string().min(1) }).optional(),
+    contributor: z.string().optional(),
+  }),
+);
+export type LearningCard = z.infer<typeof LearningCardSchema>;
+
 /* ---------------- Akhlaq scenarios ---------------- */
 export const ScenarioSchema = withReviewRules(
   ReviewMetaSchema.extend({

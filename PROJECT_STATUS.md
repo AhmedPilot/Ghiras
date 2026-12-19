@@ -5,6 +5,7 @@ Last updated: 2026-12-19 (end of build session 1). Version 0.1.0, **not deployed
 ## Implemented and tested (automated tests executed and passing)
 - Onboarding (5 steps + guest), local profiles, persistence in IndexedDB across reloads.
 - Reward engine with duplicate prevention (once / daily scopes), configured point values, no حسنات wording.
+- Learning cards: 37 owner-written items imported from the review workbook (pending review; preview only). The workbook came back with no decisions, reviewer names or dates on the existing sheets, so nothing else changed status.
 - Mushaf viewer: 569 page images from the owner-approved PDF, surah index, page turning, resume; published in production (owner review recorded); redistribution rights still to confirm.
 - Garden of good: rain over the whole garden from learning water, real-time growth timers, Quranic fruit trees, harvest basket, giving points and projects of good (cooler, well, orchard, school); plots open by level; persists after reload.
 - Daily challenges (deterministic, 3 scored of distinct types + 1 offline); achievements; family challenge (2–6 players, age-adjusted pools and timers, no repeats); akhlaq scenarios with gentle feedback; quiz component; a full game (knowledge race) to the result screen.

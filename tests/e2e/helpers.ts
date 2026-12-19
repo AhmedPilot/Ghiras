@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 export const ROUTES = [
   "/", "/onboarding/", "/profiles/", "/home/", "/learn/", "/prayer/", "/prayer/why-we-pray/", "/wudu/", "/wudu/wudu-steps/",
-  "/quran/", "/quran/112/", "/quran/mushaf/", "/stories/", "/stories/yunus/", "/akhlaq/", "/akhlaq/found-money/", "/adhkar/", "/games/",
+  "/quran/", "/quran/112/", "/quran/mushaf/", "/stories/", "/stories/yunus/", "/cards/", "/cards/hadith-01/", "/akhlaq/", "/akhlaq/found-money/", "/adhkar/", "/games/",
   "/games/who-am-i/", "/games/memory-cards/", "/garden/", "/challenges/", "/achievements/", "/family/", "/parents/",
   "/favorites/", "/settings/", "/about/", "/sources/", "/privacy/", "/offline/",
 ];

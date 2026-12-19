@@ -80,6 +80,7 @@ for (const file of walkJson(SRC)) {
     if (ok) continue;
     if (rel.startsWith("stories/")) withheldRoutes.push(`stories/${it.slug}`);
     if (rel === "akhlaq/scenarios.json") withheldRoutes.push(`akhlaq/${it.slug}`);
+    if (rel === "cards/cards.json") withheldRoutes.push(`cards/${it.slug}`);
     if (rel === "prayer/lessons.json") withheldRoutes.push(`prayer/${it.id}`);
     if (rel === "wudu/lessons.json") withheldRoutes.push(`wudu/${it.id}`);
   }

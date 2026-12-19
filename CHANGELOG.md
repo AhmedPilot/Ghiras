@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Added
+- «حكايات ودروس» (/cards/): 37 items the owner wrote in the review workbook's «محتوى جديد» sheet: 10 Quran stories, 5 seerah, 4 companions, 10 prayer lessons, 6 hadith, 2 adhkar. Each card shows its source, grade and Quran references (no Quran text typed), a think-then-reveal question, and gives learning points once (none for adhkar). Imported by `scripts/review/import_new_content.py`, all `pending_review` because the sheet names no reviewer or date; visible in preview, withheld in production. The review workbook export now includes them.
 - Mushaf viewer (/quran/mushaf/): all 569 pages of the owner-provided Madinah Mushaf PDF as WebP images, in a decorated child-friendly frame, with next/previous buttons, swipe and arrow keys, jump to any of the 114 surahs or a page number, and resume from the last page. The Quran page has an "open the Mushaf" card and a 114-surah index. Pages are cached when read (separate offline cache, not precached). No points are attached to reading.
 - Pages pass through the content gate (content/ar/quran/mushaf/manifest.json); verify-export fails if they ship while unverified. The owner reviewed and approved the PDF on 2026-12-19.
 

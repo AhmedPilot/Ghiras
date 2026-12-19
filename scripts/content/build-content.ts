@@ -19,6 +19,7 @@ import {
   DhikrSchema,
   DivineNameSchema,
   JourneyStopSchema,
+  LearningCardSchema,
   LessonSchema,
   MemoryPairSchema,
   MissingWordSchema,
@@ -105,6 +106,7 @@ export function buildContent(mode: ContentMode) {
   const adhkarRaw = load("adhkar", DhikrSchema, readJson("adhkar/adhkar.json"));
   const questions = load("questions", QuestionSchema, readJson("quizzes/questions.json"));
   const notes = load("quranNotes", SurahNotesSchema, readJson("quran/notes.json"));
+  const cards = load("cards", LearningCardSchema, readJson("cards/cards.json")).sort((a, b) => a.order - b.order);
   const games = {
     whoami: load("whoami", WhoAmISchema, readJson("games/who-am-i.json")),
     spotMistake: load("spotMistake", SpotMistakeSchema, readJson("games/spot-the-mistake.json")),
@@ -154,6 +156,7 @@ export function buildContent(mode: ContentMode) {
   write("akhlaq.json", scenarios);
   write("adhkar.json", adhkar);
   write("questions.json", questions);
+  write("cards.json", cards);
   write("games.json", games);
   write("quran-index.json", index.map((s) => ({ ...s, available: s.available && quranPublishable })));
   write("quran-surahs.json", surahs);
