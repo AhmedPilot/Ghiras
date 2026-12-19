@@ -82,7 +82,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle id="journey-title" title={t.landing.journeyTitle} sub={t.landing.journeySub} />
           <ol className="relative grid gap-6 md:grid-cols-4">
-            <svg className="absolute inset-x-8 top-10 hidden h-6 md:block" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden>
+            <svg className="absolute inset-x-8 top-10 hidden h-6 w-[calc(100%-4rem)] md:block" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden>
               <path d="M0 12 C 100 0, 200 24, 300 12 S 500 0, 600 12 S 760 24, 800 12" stroke="#26966B" strokeWidth="3" strokeDasharray="8 10" fill="none" />
             </svg>
             {t.landing.journey.map((s, i) => (

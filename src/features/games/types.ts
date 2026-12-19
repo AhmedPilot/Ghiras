@@ -1,4 +1,4 @@
-import type { AgeGroup, DivineName, JourneyStop, MemoryPair, MissingWord, Question, SeerahFact, Sequence, SpotMistake, WhoAmI } from "@/content/schema";
+import type { AgeGroup, DivineName, JourneyStop, MemoryPair, MissingWord, SeerahFact, Sequence, SpotMistake, WhoAmI } from "@/content/schema";
 
 export type Difficulty = "easy" | "medium" | "hard";
 

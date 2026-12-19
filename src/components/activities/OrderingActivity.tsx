@@ -93,7 +93,7 @@ export function OrderingActivity({ prompt, items, onSolved, explanation }: { pro
                 }`}
                 aria-label={`${i + 1}. ${item}${solved ? "" : " — اضغط لإرجاعها"}`}
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf text-white">{i + 1}</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-leaf-strong text-white">{i + 1}</span>
                 <span className="flex-1">{item}</span>
                 {state === true ? <Check className="h-5 w-5 text-leaf" aria-hidden /> : null}
                 {!solved ? <GripVertical className="h-5 w-5 text-ink-soft" aria-hidden /> : null}

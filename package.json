@@ -19,7 +19,8 @@
     "test": "pnpm content:build && vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm quran:verify"
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm quran:verify",
+    "e2e:build": "pnpm build:preview && rm -rf out-preview && mv out out-preview"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.1",

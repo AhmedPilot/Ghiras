@@ -34,6 +34,7 @@ export function GardenView() {
   const [message, setMessage] = useState<string>("");
   const [splash, setSplash] = useState(0);
   const [now, setNow] = useState<Date | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read the clock only on the client to keep hydration stable
   useEffect(() => setNow(new Date()), []);
 
   const points = profile?.points ?? 0;
@@ -44,7 +45,7 @@ export function GardenView() {
   const season = g.season === "auto" ? seasonFor(now ?? new Date(2026, 3, 1)) : g.season;
   const [groundA, groundB] = SEASON_GROUND[season];
   const bySlot = new Map(g.placed.map((p) => [p.slot, p]));
-  const recentlyWatered = (slot: number) => (g.wateredAt[slot] ?? 0) > Date.now() - 4000;
+  const recentlyWatered = (slot: number) => (g.wateredAt[slot] ?? 0) > (now?.getTime() ?? 0) - 4000;
 
   async function onSlot(slot: number) {
     if (!profile) return;
@@ -69,7 +70,9 @@ export function GardenView() {
       setMessage(t.garden.noWater);
       return;
     }
-    await update(profile.id, (p) => waterGarden(p));
+    const at = new Date();
+    await update(profile.id, (p) => waterGarden(p, at.getTime()));
+    setNow(at);
     setSplash((s) => s + 1);
     playTone("success", sound);
     setMessage(t.garden.watered);
@@ -129,7 +132,7 @@ export function GardenView() {
           </div>
           {/* Plot grid */}
           <div className="p-3 sm:p-4" style={{ background: `linear-gradient(${groundA}, ${groundB})` }}>
-            <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${GARDEN_COLS}, minmax(0, 1fr))` }} role="grid" aria-label={t.garden.items}>
+            <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${GARDEN_COLS}, minmax(0, 1fr))` }} role="group" aria-label={t.garden.items}>
               {Array.from({ length: GARDEN_SLOTS }).map((_, slot) => {
                 const placed = bySlot.get(slot);
                 const def = placed ? GARDEN_ITEMS.find((i) => i.id === placed.item) : undefined;
@@ -139,7 +142,6 @@ export function GardenView() {
                   <button
                     key={slot}
                     type="button"
-                    role="gridcell"
                     onClick={() => onSlot(slot)}
                     data-testid={`slot-${slot}`}
                     aria-label={def ? `${def.name} — ${t.garden.slot(slot + 1)}` : `${t.garden.emptySlot} — ${t.garden.slot(slot + 1)}`}
@@ -275,9 +277,9 @@ export function GardenView() {
         <h2 id="journey" className="mb-3 text-2xl text-leaf-deep">
           {t.garden.journey}
         </h2>
-        <ol className="flex gap-3 overflow-x-auto pb-2">
+        <ol className="flex gap-3 overflow-x-auto pb-2" tabIndex={0} aria-label={t.garden.journey}>
           {GARDEN_LEVELS.map((l) => (
-            <li key={l.key} className={`flex min-w-28 flex-col items-center rounded-3xl p-3 text-center ${l.level <= level.level ? "bg-white shadow-[var(--shadow-soft)]" : "bg-white/40 opacity-60"}`}>
+            <li key={l.key} className={`flex min-w-28 flex-col items-center rounded-3xl p-3 text-center ${l.level <= level.level ? "bg-white shadow-[var(--shadow-soft)]" : "bg-white/50 grayscale-[60%]"}`}>
               <GrowthStage level={l.level} className="h-16 w-16" />
               <span className="text-sm font-extrabold">{l.name}</span>
               <span className="text-xs text-ink-soft">{l.minPoints}</span>

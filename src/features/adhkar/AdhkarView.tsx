@@ -37,7 +37,7 @@ function Counter({ target }: { target: number }) {
           setN(n + 1);
           playTone(n + 1 >= target ? "success" : "tap", sound);
         }}
-        className={`relative flex h-20 w-20 items-center justify-center rounded-full text-xl font-extrabold shadow-[var(--shadow-soft)] transition active:scale-95 ${done ? "bg-leaf text-white" : "bg-white text-leaf-deep"}`}
+        className={`relative flex h-20 w-20 items-center justify-center rounded-full text-xl font-extrabold shadow-[var(--shadow-soft)] transition active:scale-95 ${done ? "bg-leaf-strong text-white" : "bg-white text-leaf-deep"}`}
         aria-label={`العدّاد ${n} من ${target}`}
       >
         <svg viewBox="0 0 80 80" className="absolute inset-0 -rotate-90" aria-hidden>
@@ -76,7 +76,7 @@ export function AdhkarView({ adhkar }: { adhkar: ResolvedDhikr[] }) {
     <div className="space-y-5">
       <div role="tablist" aria-label="فئات الأذكار" className="flex flex-wrap gap-2">
         {cats.map((c) => (
-          <button key={c.key} role="tab" type="button" aria-selected={cat === c.key} onClick={() => setCat(c.key)} className={`min-h-12 rounded-full px-4 font-bold ${cat === c.key ? "bg-leaf text-white" : "bg-white text-ink-soft shadow-sm hover:bg-mint"}`}>
+          <button key={c.key} role="tab" type="button" aria-selected={cat === c.key} onClick={() => setCat(c.key)} className={`min-h-12 rounded-full px-4 font-bold ${cat === c.key ? "bg-leaf-strong text-white" : "bg-white text-ink-soft shadow-sm hover:bg-mint"}`}>
             {c.label}
           </button>
         ))}

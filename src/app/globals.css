@@ -7,6 +7,7 @@
 @theme {
   --color-leaf: #26966b;        /* Primary Green */
   --color-leaf-deep: #145c46;   /* Deep Green */
+  --color-leaf-strong: #1f7f59;  /* leaf darkened so white text meets AA 4.5:1 */
   --color-mint: #ddf6e8;        /* Mint Green */
   --color-sky: #74c9f4;         /* Sky Blue */
   --color-sky-soft: #e5f5ff;    /* Soft Blue */

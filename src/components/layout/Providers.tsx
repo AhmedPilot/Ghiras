@@ -1,8 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Celebration } from "@/components/ui/Celebration";
 import { useT } from "@/i18n";
 import { useApp } from "@/store/app";
+
+function subscribeOnline(cb: () => void) {
+  window.addEventListener("online", cb);
+  window.addEventListener("offline", cb);
+  return () => {
+    window.removeEventListener("online", cb);
+    window.removeEventListener("offline", cb);
+  };
+}
 
 /** Boots local storage, applies accessibility settings and registers the service worker. */
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -10,7 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const settings = useApp((s) => s.settings);
   const storageError = useApp((s) => s.storageError);
   const t = useT();
-  const [online, setOnline] = useState(true);
+  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
 
   useEffect(() => {
@@ -24,22 +33,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, [settings.motion, settings.textSize]);
 
   useEffect(() => {
-    setOnline(navigator.onLine);
-    const on = () => setOnline(true);
-    const off = () => setOnline(false);
-    window.addEventListener("online", on);
-    window.addEventListener("offline", off);
-    return () => {
-      window.removeEventListener("online", on);
-      window.removeEventListener("offline", off);
-    };
-  }, []);
-
-  useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     let reloading = false;
+    // The first install also fires controllerchange (clients.claim); only reload for real updates.
+    const hadController = !!navigator.serviceWorker.controller;
     const onControllerChange = () => {
-      if (reloading) return;
+      if (reloading || !hadController) return;
       reloading = true;
       window.location.reload();
     };

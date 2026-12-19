@@ -8,6 +8,7 @@ import type { QuranSurah, SurahNotes } from "@/content/schema";
 import { emptySurahProgress, review } from "@/lib/spaced";
 import { playTone } from "@/lib/sound";
 import { useActiveProfile, useApp } from "@/store/app";
+import { seededRandom } from "@/lib/challenges";
 import { buildMissingWord, type SimilarPair } from "./quranUtils";
 
 type Mode = "read" | "memorize" | "exercise" | "meanings" | "review";
@@ -47,6 +48,7 @@ export function SurahView({ surah, notes, basmala, similar, verified }: { surah:
 
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("mode");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- static export: query string is only readable on the client
     if (m && MODES.some((x) => x.key === m)) setMode(m as Mode);
   }, []);
   useEffect(() => {
@@ -54,8 +56,7 @@ export function SurahView({ surah, notes, basmala, similar, verified }: { surah:
   }, [addRecent, surah, href]);
 
   const exercise = useMemo(() => {
-    let s = exSeed * 9301 + surah.number * 49297;
-    const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    const rand = seededRandom(exSeed * 9301 + surah.number * 49297);
     const ayahN = 1 + Math.floor(rand() * surah.ayahCount);
     return { ayahN, ...buildMissingWord(surah, ayahN, rand) };
   }, [exSeed, surah]);
@@ -101,7 +102,7 @@ export function SurahView({ surah, notes, basmala, similar, verified }: { surah:
             type="button"
             aria-selected={mode === m.key}
             onClick={() => setMode(m.key)}
-            className={`min-h-12 flex-1 whitespace-nowrap rounded-full px-4 font-bold ${mode === m.key ? "bg-leaf text-white" : "text-ink-soft hover:bg-mint"}`}
+            className={`min-h-12 flex-1 whitespace-nowrap rounded-full px-4 font-bold ${mode === m.key ? "bg-leaf-strong text-white" : "text-ink-soft hover:bg-mint"}`}
           >
             {m.label}
           </button>
@@ -157,7 +158,7 @@ export function SurahView({ surah, notes, basmala, similar, verified }: { surah:
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold">التكرار:</span>
             {[3, 5, 7, 10].map((n) => (
-              <button key={n} type="button" aria-pressed={repeatTarget === n} onClick={() => { setRepeatTarget(n); setRepeatCount(0); }} className={`min-h-12 min-w-12 rounded-full font-bold ${repeatTarget === n ? "bg-leaf text-white" : "bg-mint"}`}>
+              <button key={n} type="button" aria-pressed={repeatTarget === n} onClick={() => { setRepeatTarget(n); setRepeatCount(0); }} className={`min-h-12 min-w-12 rounded-full font-bold ${repeatTarget === n ? "bg-leaf-strong text-white" : "bg-mint"}`}>
                 {n}
               </button>
             ))}

@@ -4,6 +4,9 @@
  */
 import type { ReactNode } from "react";
 
+/** Round SVG coordinates so server and browser trig results match during hydration. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 export type CategoryKey =
   | "prayer"
   | "wudu"
@@ -92,7 +95,7 @@ const art: Record<CategoryKey, ReactNode> = {
       <circle cx="48" cy="48" r="26" fill="none" stroke="#A78BFA" strokeWidth="2" strokeDasharray="0.1 12" strokeLinecap="round" />
       {Array.from({ length: 11 }).map((_, i) => {
         const a = (i / 11) * Math.PI * 2 - Math.PI / 2;
-        return <circle key={i} cx={48 + Math.cos(a) * 26} cy={48 + Math.sin(a) * 26} r="5.5" fill={i === 0 ? "#FFD166" : "#74C9F4"} stroke={S} strokeWidth="2" />;
+        return <circle key={i} cx={r2(48 + Math.cos(a) * 26)} cy={r2(48 + Math.sin(a) * 26)} r="5.5" fill={i === 0 ? "#FFD166" : "#74C9F4"} stroke={S} strokeWidth="2" />;
       })}
       <path d="M48 74 L48 86" stroke={S} strokeWidth="3" strokeLinecap="round" />
       <path d="M44 86 L52 86 L50 92 L46 92 Z" fill="#A78BFA" />

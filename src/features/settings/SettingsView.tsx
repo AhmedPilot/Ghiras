@@ -25,7 +25,7 @@ export function SettingsView() {
             <span className="font-bold">{t.settings.numerals}</span>
             <div className="flex gap-2" role="group" aria-label={t.settings.numerals}>
               {(["latn", "arab"] as const).map((n) => (
-                <button key={n} type="button" aria-pressed={s.numerals === n} onClick={() => set({ numerals: n })} className={`min-h-12 min-w-16 rounded-full font-bold ${s.numerals === n ? "bg-leaf text-white" : "bg-mint"}`}>
+                <button key={n} type="button" aria-pressed={s.numerals === n} onClick={() => set({ numerals: n })} className={`min-h-12 min-w-16 rounded-full font-bold ${s.numerals === n ? "bg-leaf-strong text-white" : "bg-mint"}`}>
                   {n === "latn" ? t.settings.numeralsLatn : t.settings.numeralsArab}
                 </button>
               ))}

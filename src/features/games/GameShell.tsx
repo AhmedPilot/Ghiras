@@ -23,6 +23,7 @@ export function GameShell({ meta, children }: { meta: GameMeta; children: (args:
   const href = `/games/${meta.slug}/`;
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- profile loads asynchronously from IndexedDB
     if (profile) setDifficulty(profile.preferences.difficulty);
   }, [profile?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -67,7 +68,7 @@ export function GameShell({ meta, children }: { meta: GameMeta; children: (args:
               <legend className="mb-2 font-bold">المستوى</legend>
               <div className="flex gap-2">
                 {(["easy", "medium", "hard"] as Difficulty[]).map((d) => (
-                  <button key={d} type="button" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)} className={`min-h-12 flex-1 rounded-full font-bold ${difficulty === d ? "bg-leaf text-white" : "bg-mint"}`}>
+                  <button key={d} type="button" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)} className={`min-h-12 flex-1 rounded-full font-bold ${difficulty === d ? "bg-leaf-strong text-white" : "bg-mint"}`}>
                     {DIFF_LABEL[d]}
                   </button>
                 ))}

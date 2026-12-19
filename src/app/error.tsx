@@ -7,7 +7,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
       <Nabta mood="encouraging" className="h-36 w-36" />
       <h1 className="text-3xl text-leaf-deep">حدث خطأ غير متوقع</h1>
       <p>لا تقلق، تقدّمك محفوظ. جرّب مرة أخرى.</p>
-      <button type="button" onClick={reset} className="inline-flex min-h-12 items-center rounded-full bg-leaf px-6 font-bold text-white">
+      <button type="button" onClick={reset} className="inline-flex min-h-12 items-center rounded-full bg-leaf-strong px-6 font-bold text-white">
         حاول مرة أخرى
       </button>
     </main>

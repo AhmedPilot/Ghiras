@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { ChoiceQuiz } from "@/components/ui/ChoiceQuiz";
 import type { ChoiceQuestion } from "@/content/schema";
 
+/** Round SVG coordinates so server and browser trig results match during hydration. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 type Stop = { id: string; title: string; place?: string; content: string; question: ChoiceQuestion };
 
 /** Shared map-journey engine for «رحلة إلى مكة» and «كنز السيرة». */
@@ -16,7 +19,7 @@ export function MapQuestGame({ stops, variant, onComplete }: { stops: Stop[]; va
   const H = 220;
   const pts = stops.map((_, i) => {
     const t = stops.length > 1 ? i / (stops.length - 1) : 0;
-    return { x: W - 30 - t * (W - 60), y: 40 + Math.sin(t * Math.PI * 2.2) * 60 + t * 80 };
+    return { x: W - 30 - t * (W - 60), y: r2(40 + Math.sin(t * Math.PI * 2.2) * 60 + t * 80) };
   });
   const s = active !== null ? stops[active] : null;
   return (
@@ -38,7 +41,7 @@ export function MapQuestGame({ stops, variant, onComplete }: { stops: Stop[]; va
                   disabled={i > unlocked}
                   onClick={() => setActive(i)}
                   aria-label={`${i + 1}. ${st.title}${i > unlocked ? " (مقفلة)" : isDone ? " (مكتملة)" : ""}`}
-                  className={`flex h-12 w-12 items-center justify-center rounded-full shadow-[var(--shadow-soft)] transition ${isDone ? "bg-leaf text-white" : isOpen ? "animate-bob bg-sun text-ink ring-4 ring-white" : "bg-white/70 text-ink-soft"}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full shadow-[var(--shadow-soft)] transition ${isDone ? "bg-leaf-strong text-white" : isOpen ? "animate-bob bg-sun text-ink ring-4 ring-white" : "bg-white/70 text-ink-soft"}`}
                 >
                   {isDone ? <Check className="h-6 w-6" aria-hidden /> : i > unlocked ? <Lock className="h-5 w-5" aria-hidden /> : variant === "journey" ? <MapPin className="h-6 w-6" aria-hidden /> : <Gem className="h-6 w-6" aria-hidden />}
                 </button>

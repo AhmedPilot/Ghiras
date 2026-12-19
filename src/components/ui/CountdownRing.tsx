@@ -6,6 +6,7 @@ export function CountdownRing({ seconds, running, onEnd, resetKey, size = 88 }: 
   const [left, setLeft] = useState(seconds);
   const ended = useRef(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the timer when a new round begins
     setLeft(seconds);
     ended.current = false;
   }, [seconds, resetKey]);

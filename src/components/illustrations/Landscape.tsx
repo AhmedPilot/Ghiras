@@ -5,6 +5,9 @@
  */
 import { Cloud, Bird, Flower, RoundTree, PalmTree, Sprout } from "./Nature";
 
+/** Round SVG coordinates so server and browser trig results match during hydration. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 export function Landscape({ night = false, className }: { night?: boolean; className?: string }) {
   return (
     <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
@@ -58,7 +61,7 @@ export function Landscape({ night = false, className }: { night?: boolean; class
           <g stroke="#FFD166" strokeWidth="6" strokeLinecap="round" opacity="0.7">
             {Array.from({ length: 12 }).map((_, i) => {
               const a = (i * Math.PI) / 6;
-              return <line key={i} x1={1170 + Math.cos(a) * 82} y1={150 + Math.sin(a) * 82} x2={1170 + Math.cos(a) * 104} y2={150 + Math.sin(a) * 104} />;
+              return <line key={i} x1={r2(1170 + Math.cos(a) * 82)} y1={r2(150 + Math.sin(a) * 82)} x2={r2(1170 + Math.cos(a) * 104)} y2={r2(150 + Math.sin(a) * 104)} />;
             })}
           </g>
         </g>

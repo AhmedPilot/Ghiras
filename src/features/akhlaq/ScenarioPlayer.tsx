@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Nabta } from "@/components/illustrations/Nabta";
 import { Scene } from "@/components/illustrations/Scene";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -17,12 +17,15 @@ export function ScenarioPlayer({ scenario, nextSlug }: { scenario: Scenario; nex
   const recordAnswer = useApp((s) => s.recordAnswer);
   const sound = useApp((s) => s.settings.sound);
   const [chosen, setChosen] = useState<number[]>([]);
-  const options = useMemo(() => shuffle(scenario.options.map((o, i) => ({ ...o, i }))), [scenario]);
+  // Shuffle after mount so the server-rendered HTML matches the first client render.
+  const [options, setOptions] = useState(() => scenario.options.map((o, i) => ({ ...o, i })));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only shuffle after hydration
+    setOptions(shuffle(scenario.options.map((o, i) => ({ ...o, i }))));
+  }, [scenario]);
   const href = `/akhlaq/${scenario.slug}/`;
   const solved = chosen.some((i) => scenario.options[i].best);
   const last = chosen.length ? scenario.options[chosen[chosen.length - 1]] : null;
-
-  useEffect(() => setChosen([]), [scenario.slug]);
 
   async function choose(i: number) {
     if (solved || chosen.includes(i)) return;

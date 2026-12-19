@@ -2,6 +2,9 @@
 export const AVATARS = ["tulip", "butterfly", "bird", "fish", "sun", "moon", "turtle", "cactus"] as const;
 export type AvatarKey = (typeof AVATARS)[number];
 
+/** Round SVG coordinates so server and browser trig results match during hydration. */
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 const BG: Record<AvatarKey, string> = {
   tulip: "#FFE6D8",
   butterfly: "#EDE7FF",
@@ -80,7 +83,7 @@ export function Avatar({ name, className }: { name: AvatarKey | string; classNam
         <g>
           {Array.from({ length: 10 }).map((_, i) => {
             const a = (i * Math.PI) / 5;
-            return <line key={i} x1={48 + Math.cos(a) * 26} y1={48 + Math.sin(a) * 26} x2={48 + Math.cos(a) * 36} y2={48 + Math.sin(a) * 36} stroke="#FF9F68" strokeWidth="4" strokeLinecap="round" />;
+            return <line key={i} x1={r2(48 + Math.cos(a) * 26)} y1={r2(48 + Math.sin(a) * 26)} x2={r2(48 + Math.cos(a) * 36)} y2={r2(48 + Math.sin(a) * 36)} stroke="#FF9F68" strokeWidth="4" strokeLinecap="round" />;
           })}
           <circle cx="48" cy="48" r="20" fill="#FFD166" stroke={S} strokeWidth="2.5" />
           <Eyes y={45} />

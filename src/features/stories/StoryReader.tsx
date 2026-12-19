@@ -22,7 +22,6 @@ export function StoryReader({ story }: { story: Story }) {
   useEffect(() => {
     void addRecent({ key: `story:${story.slug}`, title: story.title, href });
   }, [addRecent, story, href]);
-  useEffect(() => setQAnswer(null), [page]);
 
   return (
     <article className="mx-auto max-w-3xl space-y-5">
@@ -74,11 +73,11 @@ export function StoryReader({ story }: { story: Story }) {
               </div>
             ) : null}
             <div className="flex justify-between gap-3">
-              <Button variant="secondary" onClick={() => setPage((p) => p - 1)} disabled={page === 0}>
+              <Button variant="secondary" onClick={() => { setQAnswer(null); setPage((p) => p - 1); }} disabled={page === 0}>
                 <ChevronRight className="h-5 w-5" aria-hidden /> السابق
               </Button>
               {page < story.chapters.length - 1 ? (
-                <Button onClick={() => setPage((p) => p + 1)}>
+                <Button onClick={() => { setQAnswer(null); setPage((p) => p + 1); }}>
                   التالي <ChevronLeft className="h-5 w-5" aria-hidden />
                 </Button>
               ) : (
@@ -129,7 +128,7 @@ export function StoryReader({ story }: { story: Story }) {
           <Nabta mood="celebrating" className="h-36 w-36" />
           <h2 className="text-2xl text-leaf-deep">أحسنت! أنهيت القصة</h2>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="secondary" onClick={() => { setPage(0); setStage("read"); }}>
+            <Button variant="secondary" onClick={() => { setQAnswer(null); setPage(0); setStage("read"); }}>
               اقرأ مرة أخرى
             </Button>
             <LinkButton href="/stories/">قصص أخرى</LinkButton>

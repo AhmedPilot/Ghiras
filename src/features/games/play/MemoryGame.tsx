@@ -32,6 +32,7 @@ export function MemoryGame({ data, difficulty, onComplete }: GameProps<MemoryPai
   useEffect(() => {
     if (open.length !== 2) return;
     const [a, b] = open.map((id) => cards.find((c) => c.id === id)!);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resolves a pair once two cards are face up
     setMoves((m) => m + 1);
     if (a.pair === b.pair) {
       playTone("success", sound);

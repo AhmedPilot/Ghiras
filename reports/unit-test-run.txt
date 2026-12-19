@@ -1,0 +1,22 @@
+
+> ghiras@0.1.0 test /home/user/ghiras
+> pnpm content:build && vitest run
+
+
+> ghiras@0.1.0 content:build /home/user/ghiras
+> tsx scripts/content/build-content.ts
+
+Content built in preview mode: quran 38/38, prayer 9/9, wudu 3/3, stories 10/10, akhlaq 31/31, adhkar 24/24, questions 109/109, quranNotes 12/12, whoami 14/14, spotMistake 12/12, sequences 10/10, memory 19/19, missingWord 14/14, journey 7/7, names 16/16, seerah 8/8
+
+ RUN  v5.1.2 /home/user/ghiras
+
+
+ Test Files  12 passed (12)
+      Tests  81 passed (81)
+   Start at  12:08:34
+   Duration  4.45s (environment 62%, setup 18%, tests 10%, import 8%, transform 2%)
+
+Environment  jsdom was created 12 times · 7.16s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

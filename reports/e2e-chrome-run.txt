@@ -1,0 +1,85 @@
+
+Running 45 tests using 3 workers
+
+  ✓   2 [chromium-390x844] › tests/e2e/a11y.spec.ts:20:1 › keyboard users can skip to content (1.6s)
+  ✓   4 [chromium-390x844] › tests/e2e/a11y.spec.ts:26:1 › reduced-motion setting is applied to the document (3.7s)
+  ✓   5 [chromium-390x844] › tests/e2e/family.spec.ts:3:1 › family challenge with 2 players reaches the final scoreboard (4.0s)
+  ✓   6 [chromium-390x844] › tests/e2e/family.spec.ts:16:1 › player count is limited to 2–6 (2.6s)
+  ✓   7 [chromium-390x844] › tests/e2e/garden.spec.ts:4:1 › placing a garden item persists after reload (4.9s)
+  ✓   8 [chromium-390x844] › tests/e2e/learning.spec.ts:4:1 › completing a scenario awards points once, even after reload and replay (5.5s)
+  ✓   9 [chromium-390x844] › tests/e2e/learning.spec.ts:18:1 › a wrong choice gets gentle feedback, not punishment (2.9s)
+  ✓   1 [chromium-360x800] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (26.7s)
+  ✓   3 [chromium-390x844] › tests/e2e/a11y.spec.ts:7:1 › no serious or critical axe violations (WCAG 2.2 AA rules) (27.3s)
+  ✓  12 [chromium-390x844] › tests/e2e/learning.spec.ts:41:1 › Quran page never offers synthetic recitation (3.4s)
+  ✓  13 [chromium-390x844] › tests/e2e/onboarding.spec.ts:3:1 › child onboarding creates a local profile that survives reload (4.3s)
+  ✓  14 [chromium-390x844] › tests/e2e/onboarding.spec.ts:18:1 › nickname must be at least 2 characters (707ms)
+  ✓  15 [chromium-390x844] › tests/e2e/onboarding.spec.ts:25:1 › guest mode starts immediately (1.0s)
+  ✓  16 [chromium-390x844] › tests/e2e/onboarding.spec.ts:32:1 › profiles page lists and switches profiles (1.0s)
+  ✓  11 [chromium-390x844] › tests/e2e/offline.spec.ts:5:1 › app works offline after the first visit and shows the offline page for unknown routes (11.6s)
+  ✓  17 [chromium-390x844] › tests/e2e/parents.spec.ts:5:1 › export, corrupted import, valid import and delete with confirmation (4.1s)
+  ✓  19 [chromium-390x844] › tests/e2e/routes.spec.ts:21:1 › direct refresh of a deep route works on static hosting (2.2s)
+  ✓  20 [chromium-390x844] › tests/e2e/routes.spec.ts:28:1 › unknown routes show the friendly 404 page (770ms)
+  ✓  21 [chromium-390x844] › tests/e2e/routes.spec.ts:34:1 › landing page has no fake stats, testimonials or Lorem ipsum (1.0s)
+  ✓  18 [chromium-390x844] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (20.0s)
+  ✓  22 [chromium-430x932] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (19.7s)
+  ✓  23 [chromium-768x1024] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (22.1s)
+  ✓  24 [chromium-1024x768] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (24.0s)
+  ✘  10 [chromium-390x844] › tests/e2e/learning.spec.ts:27:1 › a game can be played to the result screen and rewards once per day (1.1m)
+  ✓  26 [chromium-1440x900] › tests/e2e/a11y.spec.ts:20:1 › keyboard users can skip to content (1.5s)
+  ✓  27 [chromium-1440x900] › tests/e2e/family.spec.ts:3:1 › family challenge with 2 players reaches the final scoreboard (3.0s)
+  ✓  28 [chromium-1440x900] › tests/e2e/a11y.spec.ts:26:1 › reduced-motion setting is applied to the document (3.2s)
+  ✓  29 [chromium-1440x900] › tests/e2e/family.spec.ts:16:1 › player count is limited to 2–6 (2.5s)
+  ✓  30 [chromium-1440x900] › tests/e2e/garden.spec.ts:4:1 › placing a garden item persists after reload (6.0s)
+  ✓  31 [chromium-1440x900] › tests/e2e/learning.spec.ts:4:1 › completing a scenario awards points once, even after reload and replay (5.7s)
+  ✓  25 [chromium-1440x900] › tests/e2e/a11y.spec.ts:7:1 › no serious or critical axe violations (WCAG 2.2 AA rules) (24.2s)
+  ✓  32 [chromium-1440x900] › tests/e2e/learning.spec.ts:18:1 › a wrong choice gets gentle feedback, not punishment (3.7s)
+  ✓  34 [chromium-1440x900] › tests/e2e/learning.spec.ts:41:1 › Quran page never offers synthetic recitation (3.2s)
+  ✓  36 [chromium-1440x900] › tests/e2e/onboarding.spec.ts:3:1 › child onboarding creates a local profile that survives reload (4.6s)
+  ✓  33 [chromium-1440x900] › tests/e2e/learning.spec.ts:27:1 › a game can be played to the result screen and rewards once per day (9.8s)
+  ✓  37 [chromium-1440x900] › tests/e2e/onboarding.spec.ts:18:1 › nickname must be at least 2 characters (1.6s)
+  ✓  38 [chromium-1440x900] › tests/e2e/onboarding.spec.ts:25:1 › guest mode starts immediately (2.0s)
+  ✓  39 [chromium-1440x900] › tests/e2e/onboarding.spec.ts:32:1 › profiles page lists and switches profiles (1.8s)
+  ✓  35 [chromium-1440x900] › tests/e2e/offline.spec.ts:5:1 › app works offline after the first visit and shows the offline page for unknown routes (12.8s)
+  ✓  40 [chromium-1440x900] › tests/e2e/parents.spec.ts:5:1 › export, corrupted import, valid import and delete with confirmation (6.5s)
+  ✓  42 [chromium-1440x900] › tests/e2e/routes.spec.ts:21:1 › direct refresh of a deep route works on static hosting (3.8s)
+  ✓  43 [chromium-1440x900] › tests/e2e/routes.spec.ts:28:1 › unknown routes show the friendly 404 page (1.0s)
+  ✓  44 [chromium-1440x900] › tests/e2e/routes.spec.ts:34:1 › landing page has no fake stats, testimonials or Lorem ipsum (1.5s)
+  ✓  41 [chromium-1440x900] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (22.6s)
+  ✓  45 [chromium-1920x1080] › tests/e2e/routes.spec.ts:5:3 › @layout every route › loads, is Arabic RTL, has one h1, no errors and no horizontal scroll (17.0s)
+
+
+  1) [chromium-390x844] › tests/e2e/learning.spec.ts:27:1 › a game can be played to the result screen and rewards once per day 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('main section .grid button').first()
+
+
+      31 |   await page.getByRole("button", { name: "انطلق!" }).click();
+      32 |   for (let i = 0; i < 30 && !(await page.getByTestId("game-result").isVisible()); i++) {
+    > 33 |     await page.locator("main section .grid button").first().click();
+         |                                                             ^
+      34 |     await page.getByRole("button", { name: "التالي" }).click();
+      35 |   }
+      36 |   await expect(page.getByTestId("game-result")).toBeVisible();
+        at /home/user/ghiras/tests/e2e/learning.spec.ts:33:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/learning-a-game-can-be-pla-40648-en-and-rewards-once-per-day-chromium-390x844/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/learning-a-game-can-be-pla-40648-en-and-rewards-once-per-day-chromium-390x844/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/learning-a-game-can-be-pla-40648-en-and-rewards-once-per-day-chromium-390x844/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/learning-a-game-can-be-pla-40648-en-and-rewards-once-per-day-chromium-390x844/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-390x844] › tests/e2e/learning.spec.ts:27:1 › a game can be played to the result screen and rewards once per day 
+  44 passed (2.4m)

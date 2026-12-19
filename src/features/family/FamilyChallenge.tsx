@@ -32,12 +32,12 @@ const AGES: { key: PlayerAge; label: string }[] = [
   { key: "adult", label: "كبير" },
 ];
 
-const newPlayer = (n: number): Player => ({ id: `p${n}-${Date.now()}`, name: `لاعب ${n}`, avatar: AVATARS[(n - 1) % AVATARS.length], age: n === 1 ? "adult" : "buds", team: ((n - 1) % 2) as 0 | 1 });
+const newPlayer = (n: number, unique = true): Player => ({ id: unique ? `p${n}-${Date.now()}` : `p${n}`, name: `لاعب ${n}`, avatar: AVATARS[(n - 1) % AVATARS.length], age: n === 1 ? "adult" : "buds", team: ((n - 1) % 2) as 0 | 1 });
 
 export function FamilyChallenge({ questions, onFinished }: { questions: Question[]; onFinished?: () => void }) {
   const sound = useApp((s) => s.settings.sound);
   const availableCats = CATS.filter((c) => questions.some((q) => q.category === c.key));
-  const [cfg, setCfg] = useState<FamilyConfig>({ players: [newPlayer(1), newPlayer(2)], mode: "individual", categories: availableCats.slice(0, 4).map((c) => c.key), rounds: 3, timer: null });
+  const [cfg, setCfg] = useState<FamilyConfig>({ players: [newPlayer(1, false), newPlayer(2, false)], mode: "individual", categories: availableCats.slice(0, 4).map((c) => c.key), rounds: 3, timer: null });
   const [phase, setPhase] = useState<"setup" | "handoff" | "question" | "final">("setup");
   const [turns, setTurns] = useState<ReturnType<typeof buildTurns>>([]);
   const [ti, setTi] = useState(0);
@@ -108,7 +108,7 @@ export function FamilyChallenge({ questions, onFinished }: { questions: Question
                   </label>
                   <input id={`name-${p.id}`} value={p.name} maxLength={16} onChange={(e) => setPlayer(p.id, { name: sanitizeNickname(e.target.value) })} className="min-h-12 flex-1 rounded-2xl border-2 border-leaf/20 bg-white px-3 font-bold" />
                   {cfg.mode === "team" ? (
-                    <button type="button" onClick={() => setPlayer(p.id, { team: p.team === 0 ? 1 : 0 })} className={`min-h-12 rounded-2xl px-3 font-bold text-white ${p.team === 0 ? "bg-leaf" : "bg-[#3b8fd0]"}`}>
+                    <button type="button" onClick={() => setPlayer(p.id, { team: p.team === 0 ? 1 : 0 })} className={`min-h-12 rounded-2xl px-3 font-bold text-white ${p.team === 0 ? "bg-leaf-strong" : "bg-[#3b8fd0]"}`}>
                       {p.team === 0 ? "أخضر" : "أزرق"}
                     </button>
                   ) : null}
@@ -116,7 +116,7 @@ export function FamilyChallenge({ questions, onFinished }: { questions: Question
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="text-sm font-bold">العمر:</span>
                   {AGES.map((a) => (
-                    <button key={a.key} type="button" aria-pressed={p.age === a.key} onClick={() => setPlayer(p.id, { age: a.key })} className={`min-h-10 rounded-full px-3 text-sm font-bold ${p.age === a.key ? "bg-leaf text-white" : "bg-white"}`}>
+                    <button key={a.key} type="button" aria-pressed={p.age === a.key} onClick={() => setPlayer(p.id, { age: a.key })} className={`min-h-10 rounded-full px-3 text-sm font-bold ${p.age === a.key ? "bg-leaf-deep text-white" : "bg-white"}`}>
                       {a.label}
                     </button>
                   ))}
@@ -136,7 +136,7 @@ export function FamilyChallenge({ questions, onFinished }: { questions: Question
           <legend className="mb-2 font-bold">طريقة اللعب</legend>
           <div className="flex gap-2">
             {(["individual", "team"] as const).map((m) => (
-              <button key={m} type="button" aria-pressed={cfg.mode === m} onClick={() => setCfg((c) => ({ ...c, mode: m }))} className={`min-h-12 flex-1 rounded-full font-bold ${cfg.mode === m ? "bg-leaf text-white" : "bg-mint"}`}>
+              <button key={m} type="button" aria-pressed={cfg.mode === m} onClick={() => setCfg((c) => ({ ...c, mode: m }))} className={`min-h-12 flex-1 rounded-full font-bold ${cfg.mode === m ? "bg-leaf-strong text-white" : "bg-mint"}`}>
                 {m === "individual" ? "فردي" : "فريقان"}
               </button>
             ))}
@@ -158,7 +158,7 @@ export function FamilyChallenge({ questions, onFinished }: { questions: Question
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-bold">عدد الجولات:</span>
           {[1, 2, 3, 5].map((r) => (
-            <button key={r} type="button" aria-pressed={cfg.rounds === r} onClick={() => setCfg((c) => ({ ...c, rounds: r }))} className={`min-h-12 min-w-12 rounded-full font-bold ${cfg.rounds === r ? "bg-leaf text-white" : "bg-mint"}`}>
+            <button key={r} type="button" aria-pressed={cfg.rounds === r} onClick={() => setCfg((c) => ({ ...c, rounds: r }))} className={`min-h-12 min-w-12 rounded-full font-bold ${cfg.rounds === r ? "bg-leaf-strong text-white" : "bg-mint"}`}>
               {r}
             </button>
           ))}
