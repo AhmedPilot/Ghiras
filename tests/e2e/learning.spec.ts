@@ -32,6 +32,8 @@ test("a game can be played to the result screen and rewards once per day", async
   for (let i = 0; i < 30 && !(await page.getByTestId("game-result").isVisible()); i++) {
     await page.locator("main section .grid button").first().click();
     await page.getByRole("button", { name: "التالي" }).click();
+    // The result screen appears after the award is saved; wait for either outcome.
+    await expect(page.getByTestId("game-result").or(page.locator("main section .grid button").first())).toBeVisible();
   }
   await expect(page.getByTestId("game-result")).toBeVisible();
   await page.goto("/home/");

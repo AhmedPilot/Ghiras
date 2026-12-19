@@ -9,6 +9,7 @@ test("family challenge with 2 players reaches the final scoreboard", async ({ pa
     await page.getByRole("button", { name: "جاهز!" }).click();
     await page.locator("main .grid button").first().click();
     await page.getByRole("button", { name: /الدور التالي|النتائج/ }).click();
+    await expect(page.getByTestId("family-final").or(page.getByRole("button", { name: "جاهز!" }))).toBeVisible();
   }
   await expect(page.getByTestId("family-final")).toBeVisible();
 });
