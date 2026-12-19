@@ -46,8 +46,12 @@ test("rain from learning waters the whole garden, and plants grow after their ti
   await expect(page.getByTestId("slot-0")).toHaveAttribute("data-state", "growing");
   await expect(page.getByTestId("slot-1")).toHaveAttribute("data-state", "growing");
   await expect(page.getByTestId("water-count")).toContainText("0");
-  await page.clock.fastForward("03:05");
+  // The rain keeps falling while the plants grow, and stops when their timer ends.
+  await page.clock.fastForward("00:30");
+  await expect(page.getByTestId("rain")).toBeAttached();
+  await page.clock.fastForward("02:35");
   await expect(page.getByTestId("slot-0")).toHaveAttribute("data-state", "thirsty");
+  await expect(page.getByTestId("rain")).toHaveCount(0);
   await expect(page.getByTestId("slot-0")).toHaveAccessibleName(/نبتة صغيرة/);
   await expect(page.getByTestId("garden-message")).toContainText("كبرت");
 });

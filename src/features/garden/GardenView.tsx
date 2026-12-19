@@ -32,6 +32,7 @@ const SEASON_GROUND: Record<string, [string, string]> = {
 const DROPS: [number, number][] = [
   [4, 0], [10, 0.35], [16, 0.15], [22, 0.5], [28, 0.05], [34, 0.4], [40, 0.2], [46, 0.55], [52, 0.1], [58, 0.45],
   [64, 0.25], [70, 0.6], [76, 0.05], [82, 0.35], [88, 0.15], [94, 0.5], [13, 0.7], [37, 0.75], [61, 0.8], [85, 0.65],
+  [7, 0.9], [19, 1.05], [31, 0.95], [43, 1.15], [55, 1.0], [67, 1.2], [79, 0.92], [91, 1.1], [25, 1.3], [49, 1.25],
 ];
 
 /** The first level at which a plot opens. */
@@ -155,6 +156,7 @@ export function GardenView() {
   const usedOpen = g.placed.filter((p) => p.slot < open).length;
   const full = usedOpen >= open;
   const thirsty = nowMs === null ? 0 : g.placed.filter((p) => stateOf(p).state === "thirsty").length;
+  const growing = nowMs === null ? 0 : g.placed.filter((p) => stateOf(p).state === "growing").length;
   const basketCount = giving ? Object.values(giving.basket).reduce((a, b) => a + b, 0) : 0;
   const currentProject = giving?.current ? GOOD_PROJECTS.find((p) => p.id === giving.current) : undefined;
 
@@ -323,7 +325,18 @@ export function GardenView() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
-        <section aria-labelledby="garden-stage" className="overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-soft)]">
+        <section aria-labelledby="garden-stage" className="relative self-start overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-soft)]">
+          {/* Rain falls from the top of the sky over the whole garden, and keeps falling while any plant is growing from it. */}
+          {raining || growing > 0 ? (
+            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden data-testid="rain" data-growing={growing}>
+              <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="absolute inset-x-0 -top-2 h-10 w-full">
+                <path d="M0 30 C 20 10, 50 10, 60 22 C 80 4, 120 6, 130 22 C 150 6, 190 6, 200 22 C 220 4, 260 6, 270 22 C 290 6, 330 8, 340 22 C 360 8, 395 10, 400 30 L400 0 L0 0 Z" fill={night ? "#C9D3F0" : "#fff"} stroke="#74C9F4" strokeWidth="2" />
+              </svg>
+              {DROPS.map(([left, delay], i) => (
+                <span key={i} className={`absolute block w-1.5 animate-rain-fall rounded-full ${night ? "bg-[#A9D8F7]" : "bg-[#3AA0E0]"} ${i % 3 ? "h-4" : "h-5"}`} style={{ left: `${left}%`, animationDelay: `${delay}s` }} />
+              ))}
+            </div>
+          ) : null}
           <h2 id="garden-stage" className="sr-only">
             {t.garden.title}
           </h2>
@@ -435,16 +448,6 @@ export function GardenView() {
                   );
                 })}
               </div>
-              {raining ? (
-                <div key={raining} className="pointer-events-none absolute -inset-x-1 -top-3 bottom-0 overflow-hidden" aria-hidden data-testid="rain">
-                  <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-8 w-full">
-                    <path d="M0 30 C 20 10, 50 10, 60 22 C 80 4, 120 6, 130 22 C 150 6, 190 6, 200 22 C 220 4, 260 6, 270 22 C 290 6, 330 8, 340 22 C 360 8, 395 10, 400 30 Z" fill="#fff" stroke="#74C9F4" strokeWidth="2" />
-                  </svg>
-                  {DROPS.map(([left, delay], i) => (
-                    <span key={i} className="absolute top-0 block h-3 w-1.5 animate-rain-drop rounded-full bg-[#3AA0E0]" style={{ left: `${left}%`, animationDelay: `${delay}s` }} />
-                  ))}
-                </div>
-              ) : null}
             </div>
 
             {selected && selectedDef ? (

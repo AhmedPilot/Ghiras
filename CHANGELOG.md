@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Changed
+- Garden rain (owner request): after «أسأل الله إنزال المطر» the rain falls from a cloud at the top of the sky over the whole garden and keeps falling until every watered plant's growth timer ends (drops hidden with reduced motion).
 - All five movement games are published: the owner reviewed and signed off `content/ar/adventures/*.json` on 2026-12-19.
 - The Quran page no longer shows the «مصدر النص القرآني» box (owner request); the attribution stays on /sources/.
 
