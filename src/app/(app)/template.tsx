@@ -1,12 +1,7 @@
-"use client";
-import { motion, useReducedMotion } from "motion/react";
-
-/** Smooth, gentle page transition (disabled for reduced motion). */
+/**
+ * Gentle page-enter transition. Pure CSS so content is visible even before
+ * JavaScript loads; disabled automatically for reduced motion (see globals.css).
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: "easeOut" }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="animate-page-in">{children}</div>;
 }

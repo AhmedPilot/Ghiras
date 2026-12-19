@@ -12,7 +12,7 @@ const notes = notesJson as SurahNotes[];
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return surahs.length ? surahs.map((s) => ({ surah: String(s.number) })) : [{ surah: "1" }];
+  return surahs.length ? surahs.map((s) => ({ surah: String(s.number) })) : [{ surah: "_" }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ surah: string }> }): Promise<Metadata> {

@@ -11,6 +11,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const storageError = useApp((s) => s.storageError);
   const t = useT();
   const [online, setOnline] = useState(true);
+  const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
 
   useEffect(() => {
     void init();
@@ -36,7 +37,27 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    let reloading = false;
+    const onControllerChange = () => {
+      if (reloading) return;
+      reloading = true;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((reg) => {
+        // A new version waits until the family chooses to update, so nobody loses an activity mid-way.
+        if (reg.waiting && navigator.serviceWorker.controller) setWaiting(reg.waiting);
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          nw?.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) setWaiting(nw);
+          });
+        });
+      })
+      .catch(() => undefined);
+    return () => navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
   }, []);
 
   return (
@@ -49,6 +70,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {storageError ? (
         <div role="alert" className="no-print bg-peach/20 px-4 py-2 text-center text-sm font-bold">
           {t.app.storageError}
+        </div>
+      ) : null}
+      {waiting ? (
+        <div role="status" className="no-print fixed inset-x-3 bottom-24 z-[60] mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl bg-leaf-deep px-4 py-3 text-sm font-bold text-white shadow-lg lg:bottom-6" data-testid="update-banner">
+          <span>{t.app.updateReady}</span>
+          <button type="button" className="min-h-12 rounded-xl bg-white px-4 font-extrabold text-leaf-deep" onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}>
+            {t.app.updateNow}
+          </button>
         </div>
       ) : null}
       {children}
