@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ReviewBadge } from "@/components/ui/misc";
 import { Unavailable } from "@/components/ui/Unavailable";
 import { mushaf, quranIndex, quranSource } from "@/content";
+import { surahsInRange } from "@/features/quran/mushafPages";
 import { isDue } from "@/lib/spaced";
 import { useActiveProfile } from "@/store/app";
 
@@ -12,6 +13,7 @@ export function QuranIndex() {
   const available = quranIndex.filter((s) => s.available);
   const due = available.filter((s) => isDue(profile?.quran[String(s.number)]));
   const later = quranIndex.filter((s) => !s.available);
+  const mushafSurahs = surahsInRange(mushaf.surahStartPage, mushaf.firstPageSurah, mushaf.firstPage);
 
   return (
     <div className="space-y-8">
@@ -23,18 +25,20 @@ export function QuranIndex() {
                 <h2 id="mushaf" className="flex items-center gap-2 text-2xl text-leaf-deep">
                   <BookOpen className="h-7 w-7" aria-hidden /> المصحف الشريف
                 </h2>
-                <p className="text-sm font-bold text-ink-soft">{mushaf.pages} صفحة · رواية حفص عن عاصم</p>
+                <p className="text-sm font-bold text-ink-soft">
+                  {mushaf.title} الملوّن · جزء تبارك وجزء عمّ (الصفحات {mushaf.firstPage}–{mushaf.lastPage}) · رواية حفص عن عاصم
+                </p>
               </div>
               <Link href="/quran/mushaf/" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-leaf-strong px-6 text-lg font-extrabold text-white shadow-[var(--shadow-pop)]" data-testid="open-mushaf">
                 افتح المصحف
               </Link>
             </div>
             <details className="mt-4">
-              <summary className="min-h-12 cursor-pointer py-3 font-extrabold text-leaf-deep">فهرس السور (114 سورة)</summary>
+              <summary className="min-h-12 cursor-pointer py-3 font-extrabold text-leaf-deep">فهرس السور ({mushafSurahs.length} سورة)</summary>
               <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                {Array.from({ length: 114 }, (_, i) => i + 1).map((n) => (
+                {mushafSurahs.map(({ surah: n, page }) => (
                   <li key={n}>
-                    <Link href={`/quran/mushaf/#p=${mushaf.surahStartPage[String(n)]}`} className="flex min-h-12 items-center gap-2 rounded-2xl bg-cream px-3 font-bold hover:bg-mint" data-testid={`mushaf-surah-${n}`}>
+                    <Link href={`/quran/mushaf/#p=${page}`} className="flex min-h-12 items-center gap-2 rounded-2xl bg-cream px-3 font-bold hover:bg-mint" data-testid={`mushaf-surah-${n}`}>
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-extrabold text-leaf-deep">{n}</span>
                       {quranIndex.find((s) => s.number === n)?.nameAr ?? n}
                     </Link>

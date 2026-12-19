@@ -35,8 +35,8 @@ Akhlaq scenarios, challenge templates and achievements were written by the Ghira
 See [ASSET_LICENSES.md](ASSET_LICENSES.md).
 
 
-## Mushaf page images (added 2026-12-19)
-- Source: PDF "القرآن الكريم — المصحف الشريف للمدينة المنورة", 569 pages, provided by the project owner. PDF metadata: "صدقة جارية من www.therealholyquran.com"; created 2002, modified 2008. SHA-256 in `content/ar/quran/mushaf/manifest.json`.
-- Rendering: `scripts/quran/import-mushaf.py` (200 dpi, margins cropped, 960 px WebP). Page images are unchanged apart from cropping and scaling. Surah start pages come from the PDF's own bookmarks.
-- Review: the owner (Ahmed) reviewed and approved the PDF on 2026-12-19. A scholarly page-by-page review is still recommended.
-- Rights: the publisher's permission to redistribute is not documented, and the PDF is marked copy-protected. The King Fahd Complex site states all rights reserved. Confirm permission before a public launch.
+## Mushaf page images (replaced 2026-12-19)
+- Source: «مصحف الحفظ الميسر» (colour-coded, riwayat Hafs 'an 'Asim, Madinah 604-page numbering), https://hefzmoyaser.net/hafs. The site carries pages 561–604 (end of سورة التحريم, then جزء تبارك and جزء عمّ), chosen by the project owner on 2026-12-19. It replaces the earlier 569-page PDF.
+- Import: `python3 -I scripts/quran/import-mushaf-pages.py 561 604`. The page images are kept byte for byte (original colours). Surah start pages are read from the title banners on the pages themselves (48 banners for surahs 67–114). SHA-256 of the pages in `content/ar/quran/mushaf/manifest.json`.
+- Review: the owner chose this Mushaf as the reference on 2026-12-19. A scholarly page-by-page review is still recommended.
+- Rights: the images belong to the publisher of مصحف الحفظ الميسر. Permission to redistribute them is not documented. Confirm it before a public launch.

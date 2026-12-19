@@ -3,7 +3,7 @@ import { BookOpen, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Unavailable } from "@/components/ui/Unavailable";
 import { mushaf, quranIndex } from "@/content";
-import { clampPage, mushafSrc, pageFromHash, surahForPage, surahsStartingOn } from "./mushafPages";
+import { clampPage, mushafSrc, pageFromHash, surahForPage, surahsInRange, surahsStartingOn } from "./mushafPages";
 
 const LAST_PAGE_KEY = "ghiras-mushaf-page";
 
@@ -13,6 +13,8 @@ const LAST_PAGE_KEY = "ghiras-mushaf-page";
  */
 export function MushafView() {
   const pages = mushaf.pages;
+  const first = mushaf.firstPage;
+  const last = mushaf.lastPage;
   const [page, setPage] = useState<number | null>(null);
   const [jump, setJump] = useState("");
   const [loaded, setLoaded] = useState(false);
@@ -21,25 +23,26 @@ export function MushafView() {
 
   // Start from the link (#p=), else the last page read on this device, else page 1. Client only.
   useEffect(() => {
-    const fromHash = pageFromHash(window.location.hash, pages);
+    const range = { first, last };
+    const fromHash = pageFromHash(window.location.hash, range);
     const saved = Number(window.localStorage.getItem(LAST_PAGE_KEY));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the page comes from the URL hash and local storage, which exist only on the client
-    setPage(fromHash ?? (saved ? clampPage(saved, pages) : 1));
+    setPage(fromHash ?? (saved ? clampPage(saved, range) : first));
     const onHash = () => {
-      const p = pageFromHash(window.location.hash, pages);
+      const p = pageFromHash(window.location.hash, range);
       if (p) setPage(p);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [pages]);
+  }, [first, last]);
 
   useEffect(() => {
     if (page === null) return;
     window.localStorage.setItem(LAST_PAGE_KEY, String(page));
     if (window.location.hash !== `#p=${page}`) window.history.replaceState(null, "", `#p=${page}`);
     // Warm the neighbours so turning a page feels instant.
-    for (const n of [page + 1, page - 1]) if (n >= 1 && n <= pages) new Image().src = mushafSrc(n);
-  }, [page, pages]);
+    for (const n of [page + 1, page - 1]) if (n >= first && n <= last) new Image().src = mushafSrc(n);
+  }, [page, first, last]);
 
   if (!mushaf.published || pages === 0) {
     return (
@@ -50,15 +53,16 @@ export function MushafView() {
   }
 
   const go = (n: number) => {
-    const next = clampPage(n, pages);
+    const next = clampPage(n, { first, last });
     if (next === page) return;
     setLoaded(false);
     setPage(next);
     top.current?.scrollIntoView({ block: "start" });
   };
 
-  const current = page ?? 1;
-  const surah = surahForPage(current, mushaf.surahStartPage);
+  const current = page ?? first;
+  const surah = surahForPage(current, mushaf.surahStartPage, mushaf.firstPageSurah);
+  const jumpList = surahsInRange(mushaf.surahStartPage, mushaf.firstPageSurah, first);
   const surahName = quranIndex.find((s) => s.number === surah)?.nameAr ?? "";
   const starting = surahsStartingOn(current, mushaf.surahStartPage);
   const nameOf = (n: number) => quranIndex.find((s) => s.number === n)?.nameAr ?? String(n);
@@ -69,7 +73,7 @@ export function MushafView() {
         <p className="flex items-center gap-2 text-lg font-extrabold text-leaf-deep" data-testid="mushaf-where">
           <BookOpen className="h-6 w-6" aria-hidden />
           سورة {surahName}
-          <span className="text-base font-bold text-ink-soft">· صفحة {current} من {pages}</span>
+          <span className="text-base font-bold text-ink-soft">· صفحة {current}</span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="mushaf-surah">
@@ -80,9 +84,9 @@ export function MushafView() {
             data-testid="mushaf-surah"
             className="min-h-12 rounded-2xl border-2 border-leaf/20 bg-cream px-3 font-bold"
             value={surah}
-            onChange={(e) => go(mushaf.surahStartPage[e.target.value])}
+            onChange={(e) => go(jumpList.find((x) => x.surah === Number(e.target.value))?.page ?? first)}
           >
-            {Array.from({ length: 114 }, (_, i) => i + 1).map((n) => (
+            {jumpList.map(({ surah: n }) => (
               <option key={n} value={n}>
                 {n}. سورة {nameOf(n)}
               </option>
@@ -104,6 +108,7 @@ export function MushafView() {
               inputMode="numeric"
               pattern="[0-9]*"
               placeholder="صفحة"
+              aria-describedby="mushaf-range"
               value={jump}
               onChange={(e) => setJump(e.target.value.replace(/\D/g, "").slice(0, 3))}
               className="min-h-12 w-20 rounded-2xl border-2 border-leaf/20 bg-cream px-3 text-center font-bold"
@@ -140,20 +145,20 @@ export function MushafView() {
               key={current}
               src={mushafSrc(current)}
               alt={`صفحة ${current} من المصحف الشريف، سورة ${surahName}`}
-              width={960}
-              height={1560}
+              width={mushaf.pageSize[0]}
+              height={mushaf.pageSize[1]}
               decoding="async"
               onLoad={() => setLoaded(true)}
               className={`mx-auto h-auto w-full rounded-2xl transition-opacity duration-200 ${loaded ? "opacity-100" : "opacity-60"}`}
               data-testid="mushaf-page"
             />
           ) : (
-            <div className="aspect-[960/1560] w-full rounded-2xl bg-cream" />
+            <div className="w-full rounded-2xl bg-cream" style={{ aspectRatio: `${mushaf.pageSize[0]} / ${mushaf.pageSize[1]}` }} />
           )}
         </div>
         <figcaption className="mt-2 text-center text-sm font-bold text-ink">
           {mushaf.title}
-          {mushaf.riwaya ? ` · رواية حفص عن عاصم` : ""}
+          {mushaf.riwaya ? ` · رواية حفص عن عاصم` : ""} · <span id="mushaf-range">الصفحات {first}–{last}</span>
         </figcaption>
       </figure>
 
@@ -161,7 +166,7 @@ export function MushafView() {
         <button
           type="button"
           onClick={() => go(current - 1)}
-          disabled={current <= 1}
+          disabled={current <= first}
           className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-lg font-extrabold text-leaf-deep shadow-[var(--shadow-soft)] disabled:opacity-40"
           data-testid="mushaf-prev"
         >
@@ -171,7 +176,7 @@ export function MushafView() {
         <button
           type="button"
           onClick={() => go(current + 1)}
-          disabled={current >= pages}
+          disabled={current >= last}
           className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-leaf-strong px-4 text-lg font-extrabold text-white shadow-[var(--shadow-pop)] disabled:opacity-40"
           data-testid="mushaf-next"
         >

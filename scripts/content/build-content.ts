@@ -183,29 +183,40 @@ function buildMushaf(mode: ContentMode, report: Report) {
   const dir = path.join(ROOT, "content", LOCALE, "quran", "mushaf");
   const target = path.join(ROOT, "public", "mushaf");
   rmSync(target, { recursive: true, force: true });
-  if (!existsSync(path.join(dir, "manifest.json"))) return { published: false, pages: 0, surahStartPage: {} };
+  const empty = { published: false, pages: 0, firstPage: 1, lastPage: 0, firstPageSurah: 1, pageSize: [1, 1], surahStartPage: {} };
+  if (!existsSync(path.join(dir, "manifest.json"))) return empty;
   const manifest = JSON.parse(readFileSync(path.join(dir, "manifest.json"), "utf8")) as {
-    source: { title: string; pages: number; riwaya: string };
+    source: { title: string; pages: number; riwaya: string; firstPage: number; lastPage: number; firstPageSurah: number; pageSize: [number, number] };
     humanVerification: { status: string; reviewedBy?: string; reviewedAt?: string };
     surahStartPage: Record<string, number>;
   };
+  const { firstPage, lastPage, firstPageSurah } = manifest.source;
   const files = existsSync(path.join(dir, "pages")) ? readdirSync(path.join(dir, "pages")).filter((f) => /^\d{3}\.webp$/.test(f)).sort() : [];
-  if (files.length !== manifest.source.pages) throw new Error(`mushaf: expected ${manifest.source.pages} pages, found ${files.length}`);
-  const starts = Object.values(manifest.surahStartPage);
-  if (starts.length !== 114 || starts.some((p, i) => p < 1 || p > files.length || (i > 0 && p < starts[i - 1]))) throw new Error("mushaf: surahStartPage must list 114 ascending pages");
+  const expected = Array.from({ length: lastPage - firstPage + 1 }, (_, i) => `${String(firstPage + i).padStart(3, "0")}.webp`);
+  if (files.length !== manifest.source.pages || expected.some((f, i) => files[i] !== f)) throw new Error(`mushaf: expected pages ${firstPage}-${lastPage} (${manifest.source.pages} files), found ${files.length}`);
+  // Every surah after the one the first page continues must start in the range, in order.
+  const surahs = Object.keys(manifest.surahStartPage).map(Number).sort((a, b) => a - b);
+  const starts = surahs.map((n) => manifest.surahStartPage[String(n)]);
+  const contiguous = surahs.every((n, i) => n === firstPageSurah + 1 + i) && (lastPage < 604 || surahs.at(-1) === 114);
+  if (!contiguous || starts.some((p, i) => p < firstPage || p > lastPage || (i > 0 && p < starts[i - 1]))) throw new Error("mushaf: surahStartPage must list the surahs after firstPageSurah on ascending pages in range");
   const published = mode === "preview" || manifest.humanVerification.status === "verified";
   report.modules.mushaf = { total: files.length, published: published ? files.length : 0, withheld: published ? [] : ["all (mushaf humanVerification pending)"] };
   if (published) {
     mkdirSync(target, { recursive: true });
     for (const f of files) copyFileSync(path.join(dir, "pages", f), path.join(target, f));
   }
+  if (!published) return empty;
   return {
     published,
-    pages: published ? files.length : 0,
+    pages: files.length,
+    firstPage,
+    lastPage,
+    firstPageSurah,
+    pageSize: manifest.source.pageSize,
     title: manifest.source.title,
     riwaya: manifest.source.riwaya,
     humanVerification: manifest.humanVerification,
-    surahStartPage: published ? manifest.surahStartPage : {},
+    surahStartPage: manifest.surahStartPage,
   };
 }
 

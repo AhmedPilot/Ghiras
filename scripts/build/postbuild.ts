@@ -17,7 +17,7 @@ function walk(dir: string): string[] {
   });
 }
 
-// Mushaf pages (~70 MB) are cached when read, not precached.
+// Mushaf pages (~7 MB) are cached when read, not precached.
 const files = walk(OUT).filter((p) => !SKIP.has(path.relative(OUT, p)) && !p.endsWith(".map") && !p.endsWith(".woff") && !path.relative(OUT, p).startsWith("mushaf" + path.sep));
 const hash = createHash("sha256");
 let bytes = 0;

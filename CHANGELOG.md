@@ -5,6 +5,7 @@
 - End-to-end tests that play all ten games to the result screen (memory and ordering with small solvers) on phone and desktop, plus a check that replaying the same day gives no extra points. The older knowledge-race test now uses the same robust player.
 
 ### Changed
+- The Mushaf is now «مصحف الحفظ الميسر» in colour (owner request): pages 561–604, from the end of سورة التحريم through جزء تبارك and جزء عمّ, with the publisher's colours unchanged. Page numbers are the real Madinah page numbers, the surah list and index show the 49 surahs on these pages, and surah start pages are read from the banners on the pages. The 569-page PDF and its import script were removed. The service worker drops the old Mushaf page cache (page names were reused).
 - The 37 learning cards are published: the owner signed off on them on 2026-12-19 (decision recorded in the project thread), so each carries `reviewedBy: "Ahmed (project owner)"`. `import_new_content.py` gained `--reviewed-by/--reviewed-at` for rows the sheet leaves without a reviewer. A scholar's review is still recommended.
 - Garden wording (owner request): the rain button says «أسأل الله إنزال المطر», and the related hints say «اسأل الله المطر»; after rain the message begins «الحمد لله».
 - Tailwind 4.3.3 → 4.3.5. `pnpm audit --prod`: no known vulnerabilities.

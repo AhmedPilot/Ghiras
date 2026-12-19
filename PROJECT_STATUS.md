@@ -7,7 +7,7 @@ Last updated: 2026-12-19. Version 0.1.0, deployed by the owner from https://gith
 - Reward engine with duplicate prevention (once / daily scopes), configured point values, no حسنات wording.
 - Learning cards: 37 owner-written items imported from the review workbook, signed off by the owner on 2026-12-19 and published in production. The other workbook sheets came back with no decisions, reviewer names or dates, so nothing else changed status.
 - All 10 games played to the result screen by e2e tests (phone and desktop).
-- Mushaf viewer: 569 page images from the owner-approved PDF, surah index, page turning, resume; published in production (owner review recorded); redistribution rights still to confirm.
+- Mushaf viewer: «مصحف الحفظ الميسر» colour pages 561–604 (end of التحريم, جزء تبارك, جزء عمّ), chosen by the owner; surah index, page turning, resume; published in production (owner review recorded); redistribution rights still to confirm with the publisher.
 - Garden of good: rain over the whole garden from learning water, real-time growth timers, Quranic fruit trees, harvest basket, giving points and projects of good (cooler, well, orchard, school); plots open by level; persists after reload.
 - Daily challenges (deterministic, 3 scored of distinct types + 1 offline); achievements; family challenge (2–6 players, age-adjusted pools and timers, no repeats); akhlaq scenarios with gentle feedback; quiz component; a full game (knowledge race) to the result screen.
 - Parents: export, corrupted/oversized/invalid import rejection, wipe and restore, profile deletion with confirmation.

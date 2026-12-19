@@ -36,4 +36,4 @@ Interface sounds are synthesized at runtime with the Web Audio API; no audio fil
 
 
 ## Mushaf page images
-`content/ar/quran/mushaf/pages/*.webp` are rendered from the owner-provided Madinah Mushaf PDF (see CONTENT_SOURCES.md). The owner chose to use it on 2026-12-19; redistribution permission from the publisher has not been confirmed.
+`content/ar/quran/mushaf/pages/561.webp`–`604.webp` are the publisher's own colour pages of «مصحف الحفظ الميسر», unchanged (see CONTENT_SOURCES.md). The owner chose to use them on 2026-12-19; redistribution permission from the publisher has not been confirmed.

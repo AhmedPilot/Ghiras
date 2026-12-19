@@ -17,10 +17,17 @@ export const isPreview = CONTENT_MODE === "preview";
 export const achievements = achievementsJson as Achievement[];
 export const challengeTemplates = challengesJson as ChallengeTemplate[];
 export const quranIndex = quranIndexJson as QuranIndexEntry[];
-/** Mushaf page images (public/mushaf/NNN.webp), present only when published. */
+/**
+ * Mushaf page images (public/mushaf/NNN.webp, named by the Madinah page number), present only when
+ * published. The site carries pages firstPage..lastPage; firstPageSurah continues onto the first page.
+ */
 export const mushaf = mushafJson as {
   published: boolean;
   pages: number;
+  firstPage: number;
+  lastPage: number;
+  firstPageSurah: number;
+  pageSize: number[];
   title?: string;
   riwaya?: string;
   humanVerification?: { status: string; reviewedBy?: string; reviewedAt?: string };

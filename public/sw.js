@@ -3,7 +3,7 @@ const VERSION = "__GHIRAS_VERSION__";
 const PRECACHE = self.__GHIRAS_PRECACHE || [];
 const CACHE = `ghiras-${VERSION}`;
 const OFFLINE_URL = "/offline/";
-const MUSHAF_CACHE = "mushaf-pages-v1";
+const MUSHAF_CACHE = "mushaf-pages-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,7 +26,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k.startsWith("ghiras-") && k !== CACHE).map((k) => caches.delete(k)));
+      // Old app caches, and Mushaf page caches from an earlier Mushaf (page names were reused).
+      await Promise.all(keys.filter((k) => (k.startsWith("ghiras-") && k !== CACHE) || (k.startsWith("mushaf-pages-") && k !== MUSHAF_CACHE)).map((k) => caches.delete(k)));
       await self.clients.claim();
     })(),
   );
