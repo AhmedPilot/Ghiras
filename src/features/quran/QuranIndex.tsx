@@ -122,16 +122,6 @@ export function QuranIndex() {
         </ul>
       </section>
 
-      <section className="rounded-[2rem] bg-sky-soft p-5 text-sm leading-7" aria-labelledby="src">
-        <h2 id="src" className="text-lg text-leaf-deep">
-          مصدر النص القرآني
-        </h2>
-        <p>
-          {quranSource.name} — رواية {quranSource.riwaya === "Hafs 'an 'Asim" ? "حفص عن عاصم" : quranSource.riwaya}. حُزمة {quranSource.package}@{quranSource.packageVersion} ({quranSource.license}).
-        </p>
-        <p>يُعرض النص كما ورد في المصدر دون أي تعديل، مع تحقق آلي من عدد الآيات وترتيبها وبصمة التحقق (SHA-256).</p>
-        <p className="font-bold">التلاوة الصوتية: غير متاحة حالياً حتى نحصل على تلاوات بشرية موثّقة بإذن استخدام واضح. لا نستخدم أبداً القراءة الآلية للقرآن.</p>
-      </section>
     </div>
   );
 }

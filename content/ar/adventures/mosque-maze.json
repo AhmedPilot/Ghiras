@@ -4,9 +4,9 @@
  "sourceType": "scholarly",
  "sourceName": "مواقيت الصلاة كما تعلّمها كتب الفقه للأطفال",
  "sourceReference": "سورة الإسراء: 78؛ سورة النساء: 103؛ إجماع المسلمين على الصلوات الخمس",
- "reviewStatus": "pending_review",
- "reviewedBy": null,
- "reviewedAt": null,
+ "reviewStatus": "verified",
+ "reviewedBy": "Ahmed (project owner)",
+ "reviewedAt": "2026-12-19",
  "version": 1,
  "prayers": [
   {

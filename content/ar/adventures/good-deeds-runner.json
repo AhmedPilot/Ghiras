@@ -4,9 +4,9 @@
  "sourceType": "educational",
  "sourceName": "أخلاق إسلامية عامة للأطفال",
  "sourceReference": "موقف تعليمي بلا نص ديني",
- "reviewStatus": "pending_review",
- "reviewedBy": null,
- "reviewedAt": null,
+ "reviewStatus": "verified",
+ "reviewedBy": "Ahmed (project owner)",
+ "reviewedAt": "2026-12-19",
  "version": 1,
  "activities": [
   {

@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+### Changed
+- All five movement games are published: the owner reviewed and signed off `content/ar/adventures/*.json` on 2026-12-19.
+- The Quran page no longer shows the «مصدر النص القرآني» box (owner request); the attribution stays on /sources/.
+
 ### Added
 - Five movement games in مدينة الألعاب (Phaser 3.90, loaded only when a game opens): رحلة الثلاثين جزءًا (caterpillar collects juz' numbers in order, butterfly finish), متاهة المسجد (15 mazes across the five prayer times, wudu stop at Fajr), سباق الأخلاق (calm three-lane run that stops for five kinds of kindness), رحلة الصلوات الخمس (balloon collects rak'ah stars: guided, independent, mixed), بطل الوضوء (touch practice of the ten wudu steps with a tap and a water reminder). Shared player with tutorial, pause, countdown, checkpoints in IndexedDB, idle hints, captions and a priority voice queue; rewards through the existing ledger; Games City cards and a dashboard «واصل اللعب» card. Content in `content/ar/adventures/` (pending review). QA documents in `docs/games/`.
 - End-to-end tests that play all ten games to the result screen (memory and ordering with small solvers) on phone and desktop, plus a check that replaying the same day gives no extra points. The older knowledge-race test now uses the same robust player.

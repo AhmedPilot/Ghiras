@@ -21,7 +21,7 @@ Last updated: 2026-12-19. Version 0.1.0, deployed by the owner from https://gith
 ### Movement games in مدينة الألعاب (2026-12-19)
 - Five Phaser games: رحلة الثلاثين جزءًا, متاهة المسجد, سباق الأخلاق, رحلة الصلوات الخمس, بطل الوضوء (53 stages in total), with tutorial, pause/resume and countdown, checkpoints every 4 s and on events, idle hints, mute, game score separate from learning points, idempotent rewards, mastery, garden water and a dashboard «واصل اللعب» card.
 - Tests: unit/property tests (1000 mazes, 1000 flower spawns, 1000 runner stages and star fields, rewards, mastery, checkpoints, audio queue); Playwright plays one stage of every game with real keyboard, mouse and on-screen buttons, including refresh-restore and duplicate-reward checks (phone and desktop, Chrome).
-- Production publishes only سباق الأخلاق; the four religious games wait for review of `content/ar/adventures/*.json`.
+- All five games are published in production: the owner signed off the game content on 2026-12-19 (decision recorded in the project thread). A scholar review is still recommended.
 - Not done: recorded narration (210 lines listed in docs/games/ARABIC_VOICE_RECORDING_SCRIPT.csv), a licensed Adhan recording, tests with real children, real-device performance. See docs/games/GAME_RELEASE_READINESS.md.
 
 ## Implemented, not yet covered by automated tests (manually checked or unchecked)

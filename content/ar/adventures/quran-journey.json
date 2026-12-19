@@ -4,9 +4,9 @@
  "sourceType": "educational",
  "sourceName": "المصحف الشريف (تقسيم الأجزاء الثلاثين)",
  "sourceReference": "تقسيم المصحف المتداول إلى ثلاثين جزءًا",
- "reviewStatus": "pending_review",
- "reviewedBy": null,
- "reviewedAt": null,
+ "reviewStatus": "verified",
+ "reviewedBy": "Ahmed (project owner)",
+ "reviewedAt": "2026-12-19",
  "version": 1,
  "juzCount": 30,
  "parts": [

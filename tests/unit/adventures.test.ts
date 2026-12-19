@@ -103,12 +103,13 @@ const day1 = new Date(2026, 5, 1, 10);
 const day2 = new Date(2026, 5, 2, 10);
 
 describe("game content", () => {
-  it("is AI-prepared and waiting for review (never self-verified)", () => {
+  it("is published only with a named human reviewer and date (never self-verified)", () => {
     for (const id of ADVENTURE_IDS) {
       const c = content[id]!;
-      expect(c.reviewStatus).toBe("pending_review");
-      expect(c.reviewedBy).toBeNull();
-      expect(c.reviewedAt).toBeNull();
+      if (c.reviewStatus === "verified") {
+        expect(c.reviewedBy).toBeTruthy();
+        expect(c.reviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      } else expect(c.reviewedBy).toBeNull();
     }
   });
 

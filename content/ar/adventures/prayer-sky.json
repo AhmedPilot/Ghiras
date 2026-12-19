@@ -4,9 +4,9 @@
  "sourceType": "scholarly",
  "sourceName": "صحيح البخاري وصحيح مسلم",
  "sourceReference": "إجماع المسلمين على عدد الصلوات وركعاتها؛ صحيح البخاري (350) وصحيح مسلم (685) في فرض الصلاة",
- "reviewStatus": "pending_review",
- "reviewedBy": null,
- "reviewedAt": null,
+ "reviewStatus": "verified",
+ "reviewedBy": "Ahmed (project owner)",
+ "reviewedAt": "2026-12-19",
  "version": 1,
  "prayers": [
   {

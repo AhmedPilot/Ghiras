@@ -4,9 +4,9 @@
  "sourceType": "hadith",
  "sourceName": "القرآن الكريم وصحيح البخاري وصحيح مسلم",
  "sourceReference": "سورة المائدة: 6؛ صحيح البخاري (159)؛ صحيح مسلم (226)",
- "reviewStatus": "pending_review",
- "reviewedBy": null,
- "reviewedAt": null,
+ "reviewStatus": "verified",
+ "reviewedBy": "Ahmed (project owner)",
+ "reviewedAt": "2026-12-19",
  "version": 1,
  "steps": [
   {

@@ -56,11 +56,13 @@ describe("content honesty", () => {
     }
   });
 
-  it("AI-prepared items stay unverified; only human-written items carry a sign-off", () => {
-    // Verified items must come from a named human contributor (the owner's review workbook).
+  it("verified items always carry a named human sign-off", () => {
+    // Verified items come from a named human contributor (the review workbook) or a named reviewer with a date.
     const verified = items.filter((i) => i.reviewStatus === "verified");
-    for (const it of verified) expect(it.contributor, String(it.id)).toBeTruthy();
-    expect(items.filter((i) => i.reviewStatus === "verified" && !i.contributor)).toHaveLength(0);
+    for (const it of verified) {
+      expect(it.contributor || it.reviewedBy, String(it.id)).toBeTruthy();
+      expect(String(it.reviewedAt ?? ""), String(it.id)).toMatch(/^\d{4}-\d{2}-\d{2}/);
+    }
     expect(read("content/ar/quran/manifest.json").humanVerification.status).not.toBe("verified");
   });
 

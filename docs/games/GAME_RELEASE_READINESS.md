@@ -1,6 +1,8 @@
 # Movement games — release readiness (2026-12-19)
 
-## Decision: NO-GO for public release of all five games. GO for سباق الأخلاق in production.
+## Decision: GO for publishing all five games (owner sign-off 2026-12-19), with the open items below still recommended before a wide launch.
+
+Update 2026-12-19, 21:06 Cairo: the owner reviewed the game content and signed it off; all five files carry `reviewedBy: "Ahmed (project owner)"`. A scholar review is still recommended.
 
 | Gate | Status |
 |---|---|
@@ -8,7 +10,7 @@
 | Rewards idempotent, profile isolation, refresh-restore | ✅ (tested) |
 | Production leak scan and no test hooks in production | ✅ |
 | Accessibility (axe, 56–72 px controls, keyboard, touch alternatives) | ✅ automated; ⚠ no screen-reader or real-device check |
-| Religious content of 4 games reviewed by a named human | ❌ pending (`content/ar/adventures/*.json`) |
+| Religious content of 4 games reviewed by a named human | ✅ owner sign-off 2026-12-19 (scholar review recommended) |
 | Recorded Arabic narration | ❌ 0 / 210 lines; device voice fallback only |
 | Licensed Adhan recording | ❌ none; the mosque maze plays no Adhan (never synthesised) |
 | Child usability session | ❌ not run (protocol ready) |
