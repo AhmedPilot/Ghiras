@@ -75,6 +75,7 @@ export class MosqueMazeScene extends AdventureScene<MosqueMazeContent, Saved> {
   private mosqueGlow!: Phaser.GameObjects.Image;
   private assisted = false;
   private finished = false;
+  private lastBump = 0;
 
   constructor() {
     super("mosque-maze");
@@ -241,14 +242,23 @@ export class MosqueMazeScene extends AdventureScene<MosqueMazeContent, Saved> {
     if (c !== "up" && c !== "down" && c !== "left" && c !== "right") return;
     const next = tryMove(this.maze, this.pos, c as Dir);
     if (same(next, this.pos)) {
+      // A wall stops the child exactly on the current cell. The small bump always starts from the cell
+      // centre and ends there, so held or repeated key presses can never drift the sprite into a hedge.
+      if (this.time.now - this.lastBump < 180) return;
+      this.lastBump = this.time.now;
       this.bridge.effect("soft");
-      this.tweens.add({
-        targets: this.kid,
-        x: this.kid.x + (c === "left" ? -6 : c === "right" ? 6 : 0),
-        y: this.kid.y + (c === "up" ? -6 : c === "down" ? 6 : 0),
-        yoyo: true,
-        duration: 80,
-      });
+      const home = this.px(this.pos);
+      this.tweens.killTweensOf(this.kid);
+      this.kid.setPosition(home.x, home.y);
+      if (!this.bridge.reducedMotion)
+        this.tweens.add({
+          targets: this.kid,
+          x: home.x + (c === "left" ? -6 : c === "right" ? 6 : 0),
+          y: home.y + (c === "up" ? -6 : c === "down" ? 6 : 0),
+          yoyo: true,
+          duration: 80,
+          onComplete: () => this.kid.setPosition(home.x, home.y),
+        });
       return;
     }
     this.pos = next;
@@ -424,6 +434,8 @@ export class MosqueMazeScene extends AdventureScene<MosqueMazeContent, Saved> {
 
   protected debugState() {
     return {
+      sprite: { x: Math.round(this.kid.x), y: Math.round(this.kid.y) },
+      cellCentre: this.px(this.pos),
       pos: this.pos,
       wuduDone: this.wuduDone,
       moves: this.moves,

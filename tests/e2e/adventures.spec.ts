@@ -236,6 +236,21 @@ test.describe("متاهة المسجد", () => {
     const errors = collectErrors(page);
     await startAsGuest(page);
     await startFirstTime(page, "mosque-maze");
+    // Hammering an arrow into a hedge never moves the child into it (owner bug report).
+    const atStart = (await state<MM & { sprite: Cell; cellCentre: Cell }>(
+      page,
+    ))!;
+    for (let i = 0; i < 20; i++)
+      await page.keyboard.press("ArrowLeft", { delay: 10 });
+    await page.waitForTimeout(400);
+    const afterWall = (await state<MM & { sprite: Cell; cellCentre: Cell }>(
+      page,
+    ))!;
+    expect(afterWall.pos).toEqual(atStart.pos);
+    expect(afterWall.sprite).toEqual({
+      x: Math.round(afterWall.cellCentre.x),
+      y: Math.round(afterWall.cellCentre.y),
+    });
     // A few steps, then pause/resume keeps the place.
     for (let i = 0; i < 3; i++) {
       const s = (await state<MM>(page))!;
