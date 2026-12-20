@@ -186,7 +186,7 @@ export class MosqueMazeScene extends AdventureScene<MosqueMazeContent, Saved> {
 
     const k = this.px(this.pos);
     this.kid = this.add
-      .image(k.x, k.y, "kid")
+      .image(k.x, k.y, this.playerTexture())
       .setDisplaySize(this.cell * 0.85, this.cell * 1.05)
       .setDepth(5);
     this.enableKeys((c) => this.control(c));

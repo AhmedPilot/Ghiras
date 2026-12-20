@@ -14,6 +14,8 @@ export type Bridge<C = unknown, S = Record<string, unknown>> = {
   /** Lower assistance once the child has already shown they can do it. */
   assisted: boolean;
   reducedMotion: boolean;
+  /** The child's portrait avatar (boy/girl), drawn as the player's face in walking games. */
+  avatarUrl?: string;
   say: (id: string, text: string, priority?: Priority, topic?: string) => void;
   cancelTopic: (topic: string) => void;
   effect: (

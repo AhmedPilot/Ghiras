@@ -130,7 +130,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       .ellipse(LANE_X[this.lane], KID_Y + 36, 54, 14, 0x000000, 0.18)
       .setDepth(4);
     this.kid = this.add
-      .image(LANE_X[this.lane], KID_Y, "kid")
+      .image(LANE_X[this.lane], KID_Y, this.playerTexture())
       .setScale(1.1)
       .setDepth(6);
     this.enableKeys((c) => this.control(c));

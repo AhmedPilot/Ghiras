@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Avatar, avatarPortrait } from "@/components/illustrations/Avatar";
 import { Nabta } from "@/components/illustrations/Nabta";
 import { ProgressBar } from "@/components/ui/misc";
 import type { AdventuresContent } from "@/content/schema";
@@ -236,6 +237,7 @@ export function AdventurePlayer({
       restoreScore: cp?.score ?? 0,
       assisted: true,
       reducedMotion,
+      avatarUrl: avatarPortrait(profile?.avatar),
       say: (id, text, priority = PRIORITY.task, topic) =>
         audio.say(id, text, priority, topic),
       cancelTopic: (t) => audio.cancelTopic(t),
@@ -451,6 +453,12 @@ export function AdventurePlayer({
               </h1>
               <p className="text-lg font-bold text-ink">{meta.tagline}</p>
               <div className="flex flex-wrap items-center gap-3 text-sm font-bold text-ink-soft">
+                {profile ? (
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white py-1 pe-3 ps-1 text-leaf-deep">
+                    <Avatar name={profile.avatar} className="h-9 w-9" />
+                    {profile.nickname}
+                  </span>
+                ) : null}
                 <span
                   className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1"
                   data-testid="adv-level"
@@ -677,7 +685,20 @@ export function AdventurePlayer({
                   className="flex max-w-md flex-col items-center gap-3 rounded-[2rem] bg-white p-5 text-center"
                   data-testid="adv-done"
                 >
-                  <Nabta mood="celebrating" className="h-24 w-24" />
+                  <div className="flex items-end gap-2">
+                    {profile ? (
+                      <Avatar
+                        name={profile.avatar}
+                        className="h-20 w-20 drop-shadow"
+                      />
+                    ) : null}
+                    <Nabta mood="celebrating" className="h-24 w-24" />
+                  </div>
+                  {profile ? (
+                    <p className="text-xl font-extrabold text-leaf-deep">
+                      أحسنت يا {profile.nickname}!
+                    </p>
+                  ) : null}
                   <p className="flex items-center gap-2 text-2xl font-extrabold text-leaf-deep">
                     <Star
                       className="h-8 w-8 fill-[#FFD166] text-[#E0A800]"

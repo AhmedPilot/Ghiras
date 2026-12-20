@@ -35,6 +35,9 @@ Dev-only tools (Tailwind CSS, TypeScript, ESLint, Prettier, Vitest, Playwright, 
 ## Sounds
 Interface sounds are synthesized at runtime with the Web Audio API; no audio files are included. Game narration currently uses the device's speech voice as a fallback; no recorded voice files and no Adhan recording are included.
 
+## Avatar portraits
+`public/avatars/boy.webp` and `girl.webp`: two illustrated child portraits supplied by the project owner on 2026-12-20 for profile avatars and the player's face in the walking games. Not photos of real children. Rights: provided by the owner; confirm the source licence before a public launch.
+
 ## Game artwork
 All movement-game art (caterpillar, flowers, maze, mosque, balloon, runner scenes, faceless wudu figure) is original vector drawing in code (`src/features/adventures/scenes/art.ts`, `ui/AdventureArt.tsx`).
 

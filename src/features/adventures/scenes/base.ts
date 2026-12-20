@@ -24,6 +24,42 @@ export abstract class AdventureScene<
     this.hintLevel = 0;
   }
 
+  preload() {
+    if (this.bridge.avatarUrl && !this.textures.exists("avatar-face"))
+      this.load.image("avatar-face", this.bridge.avatarUrl);
+  }
+
+  /**
+   * The walking child: the drawn body with the child's chosen portrait as the face, when the profile
+   * uses a portrait avatar. Never used for worship poses (the wudu figure stays faceless).
+   */
+  protected playerTexture(): string {
+    if (!this.textures.exists("avatar-face") || !this.textures.exists("kid"))
+      return "kid";
+    if (this.textures.exists("kid-portrait")) return "kid-portrait";
+    const canvas = this.textures.createCanvas("kid-portrait", 64, 80);
+    const face = this.textures
+      .get("avatar-face")
+      .getSourceImage() as CanvasImageSource;
+    const body = this.textures.get("kid").getSourceImage() as CanvasImageSource;
+    if (!canvas) return "kid";
+    const ctx = canvas.getContext();
+    ctx.drawImage(body, 0, 0);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(32, 21, 19, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(face, 13, 2, 38, 38);
+    ctx.restore();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(32, 21, 19, 0, Math.PI * 2);
+    ctx.stroke();
+    canvas.refresh();
+    return "kid-portrait";
+  }
+
   create() {
     this.idleSince = this.time.now;
     const onControl = (c: Control) => {
