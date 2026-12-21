@@ -46,7 +46,14 @@ export function stagesFor(
       return skyStages(c).map((s) => ({
         id: s.id,
         index: s.index,
-        label: names[s.prayerId] ?? s.prayerId,
+        label:
+          s.mode === "order"
+            ? `ترتيب الصلوات ${s.id.slice(2)}`
+            : s.mode === "day"
+              ? "رحلة اليوم كله"
+              : s.mode === "quiz"
+                ? `جزر ${names[s.prayerId] ?? s.prayerId}`
+                : (names[s.prayerId] ?? s.prayerId),
       }));
     }
     case "wudu-hero":

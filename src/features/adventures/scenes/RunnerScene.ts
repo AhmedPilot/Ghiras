@@ -9,6 +9,8 @@ import {
   type Interaction,
   type RunnerStage,
 } from "../logic/runner";
+import { companions, hasChoice, kindPieces } from "../logic/kindWorld";
+import { makeRng } from "../logic/rng";
 import { makeRunnerArt } from "./art";
 import { AdventureScene, H, W } from "./base";
 import type { Control } from "./bridge";
@@ -20,7 +22,21 @@ type Saved = {
   helped: string[];
   carrying: string | null;
   objective: string;
+  chosen?: boolean;
 };
+
+const ICONS: Record<string, string> = {
+  hands: "👐",
+  walk: "🚶",
+  water: "💧",
+  ball: "⚽",
+  books: "📚",
+  recycle: "♻️",
+  grass: "🌱",
+  guard: "🤝",
+  keep: "🎒",
+};
+type ChoiceOption = GoodDeedsContent["activities"][number]["choice"]["options"][number];
 
 const LANE_X = [W / 2 - 170, W / 2, W / 2 + 170];
 const KID_Y = H - 120;
@@ -58,6 +74,15 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   private hintObjs: Phaser.GameObjects.GameObject[] = [];
   private assisted = false;
   private finished = false;
+  private level = 0;
+  private chosen = false;
+  private choice?: {
+    it: Interaction;
+    panel: Phaser.GameObjects.Container;
+    buttons: { box: Phaser.GameObjects.Rectangle; opt: ChoiceOption; x: number }[];
+    focus: number;
+  };
+  private friends: Phaser.GameObjects.Image[] = [];
 
   constructor() {
     super("good-deeds-runner");
@@ -67,6 +92,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     makeRunnerArt(this);
     const acts = this.bridge.content.activities;
     const level = Math.floor(this.bridge.stageIndex / acts.length);
+    this.level = level;
     this.act = acts[this.bridge.stageIndex % acts.length];
     this.stage = buildRunnerStage(this.act.id, level);
     const r = this.bridge.restore;
@@ -75,6 +101,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       this.lane = r.lane;
       this.helped = r.helped;
       this.carrying = r.carrying;
+      this.chosen = !!r.chosen;
       this.score = this.bridge.restoreScore;
     }
 
@@ -133,15 +160,149 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       .image(LANE_X[this.lane], KID_Y, this.playerTexture())
       .setScale(1.1)
       .setDepth(6);
+    this.spawnFriends();
     this.enableKeys((c) => this.control(c));
     this.enableSwipe((x, y) => this.tap(x, y));
     this.bridge.say(
       `run-start-${this.act.id}`,
-      `هيا نركض في الحديقة، ونساعد من نقابله في الطريق`,
+      this.friends.length
+        ? "هيا نركض مع أصدقائنا، ونساعد من نقابله في الطريق"
+        : `هيا نركض في الحديقة، ونساعد من نقابله في الطريق`,
       PRIORITY.task,
       "goal",
     );
     this.pushHud();
+  }
+
+  /** Friends helped in earlier runs (the cat, a school friend, a bird) run along on the grass and cheer. */
+  private spawnFriends() {
+    const pieces = kindPieces(
+      this.bridge.content.activities,
+      this.bridge.world?.completed ?? [],
+    );
+    const spots = [
+      { x: 150, y: KID_Y + 10 },
+      { x: W - 150, y: KID_Y + 10 },
+      { x: 150, y: KID_Y - 150 },
+    ];
+    companions(pieces).forEach((f, i) => {
+      const spot = spots[i];
+      const img = this.add
+        .image(
+          spot.x,
+          spot.y,
+          f === "cat" ? "cat" : f === "bird" ? "bird" : "kid",
+        )
+        .setScale(f === "friend" ? 0.85 : 0.9)
+        .setDepth(5);
+      if (f === "friend") img.setTint(0xbfe3ff);
+      img.setData("friend", f);
+      if (!this.bridge.reducedMotion)
+        this.tweens.add({
+          targets: img,
+          y: spot.y - (f === "bird" ? 14 : 8),
+          yoyo: true,
+          repeat: -1,
+          duration: f === "bird" ? 380 : 260,
+          ease: "Sine.inOut",
+        });
+      this.friends.push(img);
+    });
+  }
+
+  private cheer() {
+    for (const f of this.friends) {
+      const h = this.add
+        .text(f.x, f.y - 50, "💚", { fontSize: "34px" })
+        .setOrigin(0.5)
+        .setDepth(9);
+      this.tweens.add({
+        targets: h,
+        y: f.y - 120,
+        alpha: 0,
+        duration: 1000,
+        onComplete: () => h.destroy(),
+      });
+    }
+  }
+
+  /** Levels 2 and 3: pick the kind way to help first. Big buttons, spoken options, keyboard or touch. */
+  private openChoice(it: Interaction) {
+    const c = this.act.choice;
+    const opts = makeRng(`choice:${this.bridge.stageId}`).shuffle(c.options);
+    const panel = this.add.container(W / 2, 230).setDepth(20);
+    panel.add(
+      this.add
+        .rectangle(0, 0, 600, 300, 0xffffff, 0.96)
+        .setStrokeStyle(6, 0xffd166),
+    );
+    panel.add(this.label(0, -112, c.askAr, 28));
+    // Arabic reads right to left: the first option sits on the right.
+    const buttons = opts.map((opt, i) => {
+      const x = i === 0 ? 140 : -140;
+      const box = this.add
+        .rectangle(x, 30, 250, 190, 0xf1fbf4)
+        .setStrokeStyle(5, 0x9fdcae);
+      panel.add([
+        box,
+        this.add
+          .text(x, 0, ICONS[opt.icon] ?? "⭐", { fontSize: "72px" })
+          .setOrigin(0.5),
+        this.label(x, 92, opt.labelAr, 24),
+      ]);
+      return { box, opt, x };
+    });
+    this.choice = { it, panel, buttons, focus: 0 };
+    this.focusChoice(0);
+    this.bridge.say(
+      `run-choice-${this.act.id}`,
+      // Spoken in content order so the line is stable (and can be recorded once).
+      `${c.askAr} ${c.options[0].labelAr}، أم ${c.options[1].labelAr}؟`,
+      PRIORITY.task,
+      "goal",
+    );
+  }
+
+  private focusChoice(i: number) {
+    if (!this.choice) return;
+    this.choice.focus = i;
+    this.choice.buttons.forEach((b, k) =>
+      b.box.setStrokeStyle(k === i ? 9 : 5, k === i ? 0xe0a800 : 0x9fdcae),
+    );
+  }
+
+  private pickChoice(i: number) {
+    const ch = this.choice;
+    if (!ch) return;
+    const b = ch.buttons[i];
+    this.clearHint();
+    if (b.opt.right) {
+      ch.panel.destroy();
+      this.choice = undefined;
+      this.chosen = true;
+      this.help(ch.it);
+      return;
+    }
+    // A gentle correction: no penalty, the kind way is shown and the child picks again.
+    this.assisted = true;
+    this.bridge.objective(this.act.objective, "wrong");
+    this.bridge.effect("soft");
+    this.bridge.say(
+      `run-fix-${this.act.id}`,
+      this.act.choice.fixAr,
+      PRIORITY.task,
+      "goal",
+    );
+    this.tweens.add({
+      targets: b.box,
+      angle: { from: -3, to: 3 },
+      yoyo: true,
+      repeat: 2,
+      duration: 70,
+      onComplete: () => b.box.setAngle(0),
+    });
+    const right = ch.buttons.findIndex((x) => x.opt.right);
+    this.focusChoice(right);
   }
 
   /** The visible kindness scene for one interaction. */
@@ -231,6 +392,13 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
 
   protected control(c: Control) {
     if (this.finished) return;
+    if (this.choice) {
+      // Screen positions: the first option is on the right.
+      if (c === "right") this.focusChoice(0);
+      else if (c === "left") this.focusChoice(1);
+      else if (c === "action") this.pickChoice(this.choice.focus);
+      return;
+    }
     const now = this.time.now;
     if (c === "left" && this.lane > 0) this.setLane(this.lane - 1);
     else if (c === "right" && this.lane < LANES - 1)
@@ -270,6 +438,13 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   }
 
   private tap(x: number, y: number) {
+    if (this.choice) {
+      const i = this.choice.buttons.findIndex(
+        (b) => Math.abs(W / 2 + b.x - x) < 135 && Math.abs(230 + 30 - y) < 105,
+      );
+      if (i >= 0) this.pickChoice(i);
+      return;
+    }
     // Tapping the glowing scene helps (and moves the runner to its lane), so lane gestures are never required.
     const near = this.objs.find(
       (o) =>
@@ -312,6 +487,10 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
         PRIORITY.task,
         "goal",
       );
+      return;
+    }
+    if (hasChoice(this.level, it.part) && !this.chosen) {
+      this.openChoice(it);
       return;
     }
     this.help(it);
@@ -362,6 +541,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   private praise(obj?: Phaser.GameObjects.Container) {
     this.score += RUNNER_SCORE.kindness;
     this.bridge.effect("chime");
+    this.cheer();
     this.bridge.objective(
       this.act.objective,
       this.assisted ? "assisted" : "success",
@@ -515,6 +695,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       helped: this.helped,
       carrying: this.carrying,
       objective: this.act.objective,
+      chosen: this.chosen,
     };
   }
 
@@ -529,7 +710,35 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   }
 
   protected giveHint(level: 1 | 2 | 3) {
-    if (this.finished || !this.waitingAt) return;
+    if (this.finished) return;
+    if (this.choice) {
+      const right = this.choice.buttons.find((b) => b.opt.right)!;
+      const x = W / 2 + right.x;
+      if (level === 2)
+        this.bridge.say(
+          `run-choice-${this.act.id}`,
+          this.act.choice.askAr,
+          PRIORITY.task,
+          "goal",
+        );
+      if (level === 3) {
+        this.assisted = true;
+        this.focusChoice(this.choice.buttons.indexOf(right));
+        const hand = this.add
+          .text(x + 40, 330, "👆", { fontSize: "56px" })
+          .setDepth(21);
+        this.tweens.add({
+          targets: hand,
+          y: 300,
+          yoyo: true,
+          repeat: -1,
+          duration: 500,
+        });
+        this.hintObjs.push(hand);
+      }
+      return;
+    }
+    if (!this.waitingAt) return;
     const target =
       this.waitingAt === "guard"
         ? this.guard?.o
@@ -588,6 +797,18 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       waitingAt: this.waitingAt,
       stage: this.stage,
       guard: this.guard ? { at: this.guard.at } : null,
+      choice: this.choice
+        ? {
+            options: this.choice.buttons.map((b) => ({
+              right: b.opt.right,
+              x: W / 2 + b.x,
+              y: 260,
+            })),
+            focus: this.choice.focus,
+          }
+        : null,
+      chosen: this.chosen,
+      friends: this.friends.map((f) => f.getData("friend") as string),
       view: VIEW,
     };
   }

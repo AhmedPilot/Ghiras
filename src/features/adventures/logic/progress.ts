@@ -165,6 +165,7 @@ export function applyStageComplete(
   const rewards: Reward[] = [];
   let next = touch(profile, input.gameId, now, (g) => ({
     ...g,
+    plays: (g.plays ?? 0) + 1,
     completed: g.completed.includes(input.stageId)
       ? g.completed
       : [...g.completed, input.stageId],

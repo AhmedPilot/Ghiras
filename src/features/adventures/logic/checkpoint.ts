@@ -39,6 +39,8 @@ export const RunnerStateSchema = z.object({
   helped: z.array(z.string()).max(10),
   carrying: z.string().nullable(),
   objective: z.string(),
+  /** Levels 2–3: the kind way to help was already chosen for the first scene. */
+  chosen: z.boolean().optional(),
 });
 
 export const PrayerSkyStateSchema = z.object({
@@ -46,6 +48,8 @@ export const PrayerSkyStateSchema = z.object({
   x: z.number(),
   y: z.number(),
   scroll: z.number().min(0),
+  /** Island stages: which question (or which prayer of the day) the child is on. */
+  step: z.number().int().min(0).max(10).optional(),
 });
 
 export const WuduStateSchema = z.object({

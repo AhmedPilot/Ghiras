@@ -276,6 +276,34 @@ add(
 );
 add(
   "good-deeds-runner",
+  "run-start-friends",
+  "task",
+  "هيا نركض مع أصدقائنا، ونساعد من نقابله في الطريق",
+  "ui",
+  false,
+);
+for (const a of rn.activities) {
+  add(
+    "good-deeds-runner",
+    `run-choice-${a.id}`,
+    "task",
+    `${a.choice.askAr} ${a.choice.options[0].labelAr}، أم ${a.choice.options[1].labelAr}؟`,
+    "content",
+    false,
+    "levels 2-3: the kind choice",
+  );
+  add(
+    "good-deeds-runner",
+    `run-fix-${a.id}`,
+    "task",
+    a.choice.fixAr,
+    "content",
+    false,
+    "gentle correction after the other option",
+  );
+}
+add(
+  "good-deeds-runner",
   "run-finish",
   "instruction",
   "وصلنا! أحسنت، ساعدت كل من قابلته",
@@ -320,6 +348,49 @@ for (const id of PRAYER_ORDER) {
 }
 sk.countingAr.forEach((c: string, i: number) =>
   add("prayer-sky", `sky-count-${i + 1}`, "praise", c, "content", false),
+);
+for (const [i, id] of PRAYER_ORDER.entries()) {
+  const p = sk.prayers.find((x: { id: string }) => x.id === id);
+  add(
+    "prayer-sky",
+    `sky-q-count-${id}`,
+    "task",
+    `كم ركعة في صلاة ${p.nameAr}؟ طِر إلى الجزيرة الصحيحة`,
+    "content",
+    true,
+    "islands quiz",
+  );
+  add("prayer-sky", `sky-fix-count-${id}`, "task", `صلاة ${p.nameAr} ${p.countAr}`, "content", true, "islands quiz correction");
+  const next = sk.prayers.find((x: { id: string }) => x.id === PRAYER_ORDER[i + 1]);
+  if (next) {
+    add(
+      "prayer-sky",
+      `sky-q-next-${id}`,
+      "task",
+      `بعد صلاة ${p.nameAr}، أي صلاة تأتي؟ طِر إلى جزيرتها`,
+      "content",
+      true,
+      "order of the day",
+    );
+    add(
+      "prayer-sky",
+      `sky-fix-next-${id}`,
+      "task",
+      `بعد صلاة ${p.nameAr} تأتي صلاة ${next.nameAr}`,
+      "content",
+      true,
+      "order of the day correction (also said after أحسنت!)",
+    );
+  }
+}
+add("prayer-sky", "sky-done-islands", "instruction", "أحسنت! أضأت كل الفوانيس", "ui", false);
+add(
+  "prayer-sky",
+  "sky-done-day",
+  "instruction",
+  "أحسنت! طرت يومًا كاملًا من الفجر إلى العشاء",
+  "ui",
+  false,
 );
 add(
   "prayer-sky",

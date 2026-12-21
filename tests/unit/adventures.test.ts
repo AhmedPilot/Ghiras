@@ -32,8 +32,20 @@ import {
   validateMaze,
 } from "@/features/adventures/logic/mosqueMaze";
 import {
+  builtByStage,
+  companions,
+  flowerCount,
+  hasChoice,
+  kindPieces,
+} from "@/features/adventures/logic/kindWorld";
+import {
+  albumSparkles,
   collectStar,
+  isRightIsland,
+  orderQuestions,
+  quizQuestions,
   rakahsOf,
+  skyAlbum,
   skyStages,
   starField,
 } from "@/features/adventures/logic/prayerSky";
@@ -118,7 +130,7 @@ describe("game content", () => {
       ["quran-journey", 5],
       ["mosque-maze", 15],
       ["good-deeds-runner", 15],
-      ["prayer-sky", 15],
+      ["prayer-sky", 23],
       ["wudu-hero", 3],
     ]);
     for (const a of ADVENTURES) {
@@ -686,5 +698,129 @@ describe("rng", () => {
   it("is deterministic per seed", () => {
     expect(makeRng("a").next()).toBe(makeRng("a").next());
     expect(makeRng("a").next()).not.toBe(makeRng("b").next());
+  });
+});
+
+describe("حيّ الخير (cumulative neighbourhood)", () => {
+  const acts = () => content["good-deeds-runner"]!.activities;
+
+  it("builds each corner one level per completed stage, in any order", () => {
+    const p = kindPieces(acts(), ["water-cat-1", "water-cat-3", "recycle-2"]);
+    expect(p.find((x) => x.activityId === "water-cat")!.level).toBe(2);
+    expect(p.find((x) => x.activityId === "recycle")!.level).toBe(1);
+    expect(p.find((x) => x.activityId === "lost-item")!.level).toBe(0);
+  });
+
+  it("brings helped friends along: cat, school friend, then a bird", () => {
+    expect(companions(kindPieces(acts(), []))).toEqual([]);
+    expect(
+      companions(
+        kindPieces(acts(), ["water-cat-1", "help-books-1", "remove-obstacle-1"]),
+      ),
+    ).toEqual(["cat", "friend"]);
+    expect(
+      companions(kindPieces(acts(), ["remove-obstacle-1", "remove-obstacle-2"])),
+    ).toEqual(["bird"]);
+  });
+
+  it("names what a first completion builds; a replay only plants a flower", () => {
+    const b = builtByStage(acts(), ["water-cat-1"], "water-cat-2");
+    expect(b).toEqual({ activityId: "water-cat", level: 2, nameAr: "بيت القطة" });
+    expect(builtByStage(acts(), ["water-cat-1"], "water-cat-1")).toBeNull();
+    expect(flowerCount(0)).toBe(0);
+    expect(flowerCount(7)).toBe(7);
+    expect(flowerCount(500)).toBe(30);
+  });
+
+  it("asks for the kind choice only from level 2, on the first scene", () => {
+    expect(hasChoice(0, 0)).toBe(false);
+    expect(hasChoice(1, 0)).toBe(true);
+    expect(hasChoice(2, 1)).toBe(false);
+    for (const a of acts()) {
+      expect(a.buildsAr).toHaveLength(3);
+      expect(a.choice.options.filter((o) => o.right)).toHaveLength(1);
+    }
+  });
+
+  it("counts finished plays (replays too) in the saved progress, never as XP", () => {
+    let p = kid();
+    for (let i = 0; i < 3; i++)
+      p = applyStageComplete(p, {
+        gameId: "good-deeds-runner",
+        stageId: "water-cat-1",
+        stageIndex: 1,
+        totalStages: 15,
+        score: 110,
+      }).profile;
+    const g = progressOf(p, "good-deeds-runner");
+    expect(g.plays).toBe(3);
+    expect(g.completed).toEqual(["water-cat-1"]);
+  });
+});
+
+describe("رحلة اليوم وسمائي", () => {
+  const sky = () => content["prayer-sky"]!;
+
+  it("appends 5 quiz, 2 order and 1 whole-day stage after the original 15", () => {
+    const st = skyStages(sky());
+    expect(st).toHaveLength(23);
+    expect(st.slice(0, 15).map((s) => s.id)).toEqual(
+      skyStages(sky()).slice(0, 15).map((s) => s.id),
+    );
+    expect(st[0].id).toBe("a-fajr");
+    expect(st.slice(15).map((s) => s.id)).toEqual([
+      "q-fajr",
+      "q-dhuhr",
+      "q-asr",
+      "q-maghrib",
+      "q-isha",
+      "o-1",
+      "o-2",
+      "d-day",
+    ]);
+    expect(st.every((s, i) => s.index === i)).toBe(true);
+  });
+
+  it("quiz islands offer the distinct counts from the content, with the right answer", () => {
+    for (const p of PRAYER_ORDER) {
+      const qs = quizQuestions(sky(), p);
+      expect(qs).toHaveLength(2);
+      expect(qs[0]).toMatchObject({ kind: "count", prayerId: p });
+      for (const q of qs) {
+        if (q.kind !== "count") throw new Error("count expected");
+        expect(new Set(q.options)).toEqual(new Set([2, 3, 4]));
+        expect(q.answer).toBe(rakahsOf(sky(), q.prayerId));
+        expect(isRightIsland(q, q.answer)).toBe(true);
+      }
+    }
+  });
+
+  it("order islands follow the reviewed order of the day", () => {
+    for (const n of [2, 3] as const) {
+      const qs = orderQuestions(sky(), n);
+      expect(qs).toHaveLength(4);
+      qs.forEach((q, i) => {
+        if (q.kind !== "next") throw new Error("next expected");
+        expect(q.afterId).toBe(PRAYER_ORDER[i]);
+        expect(q.answer).toBe(PRAYER_ORDER[i + 1]);
+        expect(q.options).toHaveLength(n);
+        expect(q.options).toContain(q.answer);
+        expect(q.options).not.toContain(q.afterId);
+        expect(new Set(q.options).size).toBe(n);
+      });
+    }
+  });
+
+  it("brightens each constellation as the child learns, and forms the crescent after the whole day", () => {
+    const prayers = sky().prayers;
+    expect(skyAlbum(prayers, []).stars.every((s) => s.level === 0)).toBe(true);
+    const a = skyAlbum(prayers, ["a-fajr", "q-dhuhr", "c-asr"]);
+    expect(a.stars.map((s) => s.level)).toEqual([1, 2, 3, 0, 0]);
+    expect(a.stars.map((s) => s.rakahs)).toEqual([2, 4, 4, 3, 4]);
+    const all = PRAYER_ORDER.map((p) => `b-${p}`);
+    expect(skyAlbum(prayers, all).crescent).toBe(false);
+    expect(skyAlbum(prayers, [...all, "d-day"]).crescent).toBe(true);
+    expect(albumSparkles(4)).toBe(8);
+    expect(albumSparkles(1000)).toBe(60);
   });
 });

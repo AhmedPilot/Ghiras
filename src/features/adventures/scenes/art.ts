@@ -241,6 +241,12 @@ export function makeTownArt(s: Phaser.Scene) {
 /** سباق الأخلاق: harmless obstacles and the kindness scenes (a branch, a thirsty cat, books, a can, a lost bag). */
 export function makeRunnerArt(s: Phaser.Scene) {
   makeTownArt(s);
+  tex(s, "bird", 70, 50, (g) => {
+    g.fillStyle(0x7b5cf0).fillEllipse(32, 30, 40, 26);
+    g.fillStyle(0x7b5cf0).fillCircle(52, 20, 12);
+    g.fillStyle(0x9d86f5).fillEllipse(26, 24, 24, 12);
+    g.fillStyle(0xffb347).fillTriangle(62, 18, 70, 22, 62, 25);
+  });
   tex(s, "box", 80, 70, (g) => {
     g.fillStyle(0x000000, 0.12).fillEllipse(40, 64, 70, 10);
     g.fillStyle(0xd9a066).fillRoundedRect(8, 10, 64, 52, 8);
@@ -348,5 +354,19 @@ export function makeSkyArt(s: Phaser.Scene) {
     g.fillStyle(0x8a5a3b).fillRoundedRect(40, 138, 40, 26, 6);
     g.fillStyle(0xb07a45).fillRect(40, 146, 40, 4);
     g.fillStyle(0xffffff, 0.35).fillEllipse(38, 36, 16, 30);
+  });
+  for (const on of [false, true])
+    tex(s, on ? "lantern-on" : "lantern", 48, 72, (g) => {
+      if (on) g.fillStyle(0xffe38a, 0.35).fillCircle(24, 40, 24);
+      g.lineStyle(3, 0x8a5a3b).lineBetween(24, 0, 24, 12);
+      g.fillStyle(0x8a5a3b).fillTriangle(10, 22, 38, 22, 24, 10);
+      g.fillStyle(on ? 0xffd166 : 0x5b6b8c).fillRoundedRect(12, 22, 24, 30, 6);
+      g.fillStyle(0x8a5a3b).fillRect(10, 52, 28, 6);
+      if (on) g.fillStyle(0xfff8ec).fillEllipse(24, 37, 8, 14);
+    });
+  tex(s, "crescent", 160, 160, (g) => {
+    g.fillStyle(0xffe38a, 0.25).fillCircle(80, 80, 78);
+    g.fillStyle(0xffd166).fillCircle(80, 80, 58);
+    g.fillStyle(0x1b2450).fillCircle(104, 64, 52);
   });
 }

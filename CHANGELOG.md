@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 ### Changed
+- سباق الأخلاق → «حيّ الخير»: a neighbourhood that grows with every kindness (three build steps per kindness, saved per child), friends who run along and cheer, a flower for every finished run, and a choose-the-kind-way moment in levels 2–3 with a gentle correction.
+- رحلة الصلوات الخمس → a day journey with the album «سمائي»: constellations per prayer that brighten with learning, lanterns that light up, and 8 new stages (islands quiz, order of the day, the whole day from Fajr to Isha ending with a crescent).
 - Profiles can choose two new portrait avatars, a boy and a girl (owner-provided art). The chosen portrait shows in the header, dashboard and game screens, and becomes the walking child's face in متاهة المسجد and سباق الأخلاق (never on the wudu figure).
 - Garden rain (owner request): after «أسأل الله إنزال المطر» the rain falls from a cloud at the top of the sky over the whole garden and keeps falling until every watered plant's growth timer ends (drops hidden with reduced motion).
 - All five movement games are published: the owner reviewed and signed off `content/ar/adventures/*.json` on 2026-12-19.

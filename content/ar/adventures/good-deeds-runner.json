@@ -4,10 +4,10 @@
  "sourceType": "educational",
  "sourceName": "أخلاق إسلامية عامة للأطفال",
  "sourceReference": "موقف تعليمي بلا نص ديني",
- "reviewStatus": "verified",
- "reviewedBy": "Ahmed (project owner)",
- "reviewedAt": "2026-12-19",
- "version": 1,
+ "reviewStatus": "pending_review",
+ "reviewedBy": null,
+ "reviewedAt": null,
+ "version": 2,
  "activities": [
   {
    "id": "remove-obstacle",
@@ -15,7 +15,28 @@
    "nameAr": "إزالة الأذى عن الطريق",
    "askAr": "انظر، هناك شيء في الطريق",
    "doneAr": "رائع! أصبح الطريق نظيفًا",
-   "item": "branch"
+   "item": "branch",
+   "buildsAr": [
+    "طريق نظيف",
+    "شجرة ظليلة",
+    "مقعد وزهور"
+   ],
+   "choice": {
+    "askAr": "في الطريق غصن، ماذا نفعل؟",
+    "fixAr": "نُبعد الغصن عن الطريق حتى لا يتعثّر أحد",
+    "options": [
+     {
+      "labelAr": "نُبعده عن الطريق",
+      "icon": "hands",
+      "right": true
+     },
+     {
+      "labelAr": "نتركه ونمشي",
+      "icon": "walk",
+      "right": false
+     }
+    ]
+   }
   },
   {
    "id": "water-cat",
@@ -23,7 +44,28 @@
    "nameAr": "سقي القطة",
    "askAr": "القطة عطشانة، أين الماء؟",
    "doneAr": "أحسنت! شربت القطة الماء",
-   "item": "water"
+   "item": "water",
+   "buildsAr": [
+    "وعاء ماء للقطة",
+    "بيت القطة",
+    "بيت للعصافير"
+   ],
+   "choice": {
+    "askAr": "القطة عطشانة، ماذا نعطيها؟",
+    "fixAr": "القطة عطشانة، تحتاج إلى الماء",
+    "options": [
+     {
+      "labelAr": "ماء",
+      "icon": "water",
+      "right": true
+     },
+     {
+      "labelAr": "كرة",
+      "icon": "ball",
+      "right": false
+     }
+    ]
+   }
   },
   {
    "id": "help-books",
@@ -31,7 +73,28 @@
    "nameAr": "مساعدة صديق في جمع كتبه",
    "askAr": "هيا نساعد صديقنا",
    "doneAr": "أحسنت، لقد ساعدت صديقك",
-   "item": "books"
+   "item": "books",
+   "buildsAr": [
+    "رفّ كتب",
+    "ركن القراءة",
+    "مكتبة الحيّ"
+   ],
+   "choice": {
+    "askAr": "وقعت كتب صديقنا، ماذا نفعل؟",
+    "fixAr": "نساعد صديقنا ونجمع الكتب معه",
+    "options": [
+     {
+      "labelAr": "نجمعها معه",
+      "icon": "books",
+      "right": true
+     },
+     {
+      "labelAr": "نمشي ونتركه",
+      "icon": "walk",
+      "right": false
+     }
+    ]
+   }
   },
   {
    "id": "recycle",
@@ -39,7 +102,28 @@
    "nameAr": "وضع المهملات في سلة إعادة التدوير",
    "askAr": "أين نضع هذه العلبة؟",
    "doneAr": "رائع! أصبح المكان أنظف",
-   "item": "can"
+   "item": "can",
+   "buildsAr": [
+    "سلة إعادة التدوير",
+    "محطة إعادة التدوير",
+    "حديقة نظيفة"
+   ],
+   "choice": {
+    "askAr": "أين نضع هذه العلبة؟",
+    "fixAr": "نضع العلبة في سلة إعادة التدوير",
+    "options": [
+     {
+      "labelAr": "في سلة إعادة التدوير",
+      "icon": "recycle",
+      "right": true
+     },
+     {
+      "labelAr": "على العشب",
+      "icon": "grass",
+      "right": false
+     }
+    ]
+   }
   },
   {
    "id": "lost-item",
@@ -47,7 +131,28 @@
    "nameAr": "إرجاع الشيء المفقود إلى حارس الحديقة",
    "askAr": "وجدنا شيئًا ضائعًا، نعطيه لحارس الحديقة",
    "doneAr": "أحسنت! عاد الشيء إلى صاحبه بأمان",
-   "item": "bag"
+   "item": "bag",
+   "buildsAr": [
+    "لوحة المفقودات",
+    "كشك المفقودات",
+    "مصباح الكشك"
+   ],
+   "choice": {
+    "askAr": "وجدنا حقيبة ضائعة، ماذا نفعل؟",
+    "fixAr": "الأمانة أن نعطيها للحارس ليعيدها إلى صاحبها",
+    "options": [
+     {
+      "labelAr": "نعطيها للحارس",
+      "icon": "guard",
+      "right": true
+     },
+     {
+      "labelAr": "نأخذها لنا",
+      "icon": "keep",
+      "right": false
+     }
+    ]
+   }
   }
  ]
 }

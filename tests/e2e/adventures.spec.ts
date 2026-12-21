@@ -103,6 +103,48 @@ async function canvasPoint(page: Page, x: number, y: number) {
   };
 }
 
+
+/** Gives the guest profile saved progress in a game (as if earlier stages were played), then reloads. */
+async function seedProgress(
+  page: Page,
+  gameId: string,
+  completed: string[],
+  plays: number,
+) {
+  await page.evaluate(
+    async ({ gameId, completed, plays }) => {
+      const req = indexedDB.open("ghiras");
+      const db: IDBDatabase = await new Promise(
+        (r, j) => (
+          (req.onsuccess = () => r(req.result)),
+          (req.onerror = () => j(req.error))
+        ),
+      );
+      const store = db.transaction("profiles", "readwrite").objectStore("profiles");
+      const all: Record<string, unknown>[] = await new Promise((r) => {
+        const q = store.getAll();
+        q.onsuccess = () => r(q.result);
+      });
+      const p = all[0] as { adventures?: Record<string, unknown> };
+      p.adventures = {
+        ...(p.adventures ?? {}),
+        [gameId]: {
+          stage: completed.length,
+          completed,
+          bestScore: 0,
+          stageBest: {},
+          tutorialDone: true,
+          lastPlayedAt: 0,
+          plays,
+        },
+      };
+      await new Promise((r) => (store.put(p).onsuccess = r));
+      db.close();
+    },
+    { gameId, completed, plays },
+  );
+}
+
 async function expectStageDone(page: Page) {
   await expect(page.getByTestId("adv-done")).toBeVisible({ timeout: 30_000 });
 }
@@ -288,7 +330,10 @@ type RN = {
   waitingAt: string | null;
   finished: boolean;
   helped: string[];
-  stage: { interactions: { lane: number }[] };
+  stage: { interactions: { lane: number; activityId: string; part: number }[] };
+  choice: { options: { right: boolean; x: number; y: number }[]; focus: number } | null;
+  chosen: boolean;
+  friends: string[];
 };
 
 test.describe("سباق الأخلاق", () => {
@@ -347,10 +392,89 @@ test.describe("سباق الأخلاق", () => {
     await expect(page.getByTestId("adv-reward")).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+  test("level 2: friends run along, the kind choice is asked first, the neighbourhood grows", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await startAsGuest(page);
+    await page.goto("/games/play/good-deeds-runner/");
+    await seedProgress(
+      page,
+      "good-deeds-runner",
+      ["remove-obstacle-1", "water-cat-1", "help-books-1", "recycle-1", "lost-item-1"],
+      5,
+    );
+    await open(page, "good-deeds-runner");
+    await expect(page.getByTestId("kind-hood")).toHaveAttribute("data-built", "5");
+    await expect(page.getByTestId("kind-hood")).toHaveAttribute("data-flowers", "5");
+    await page.getByRole("button", { name: /^المرحلة 6:/ }).click();
+    await waitPlaying(page);
+    expect((await state<RN>(page))!.friends).toEqual(["cat", "friend"]);
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .waitingAt !== null,
+      null,
+      { timeout: 30_000 },
+    );
+    // The glowing scene is tapped: the choice opens instead of helping straight away.
+    let s = (await state<RN>(page))!;
+    const first = s.stage.interactions[0];
+    const lx = [480 - 170, 480, 480 + 170][first.lane];
+    let pt = await canvasPoint(page, lx, 520);
+    await page.mouse.click(pt.x, pt.y);
+    await page.waitForFunction(
+      () =>
+        !!(window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .choice,
+    );
+    s = (await state<RN>(page))!;
+    expect(s.helped).toEqual([]);
+    // The gentle wrong option (keyboard), then the right one (touch).
+    const wrong = s.choice!.options.findIndex((o) => !o.right);
+    await page.keyboard.press(wrong === 0 ? "ArrowRight" : "ArrowLeft");
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(300);
+    s = (await state<RN>(page))!;
+    expect(s.choice).not.toBeNull();
+    expect(s.helped).toEqual([]);
+    const right = s.choice!.options.find((o) => o.right)!;
+    pt = await canvasPoint(page, right.x, right.y);
+    await page.mouse.click(pt.x, pt.y);
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .helped.length === 1,
+    );
+    expect((await state<RN>(page))!.chosen).toBe(true);
+    // The second scene of the stage has no choice: the help button helps at once.
+    for (let i = 0; i < 300; i++) {
+      s = (await state<RN>(page))!;
+      if (s.finished) break;
+      if (s.waitingAt && !s.choice) {
+        const it = s.stage.interactions.find(
+          (x) => `${x.activityId}:${x.part}` === s.waitingAt,
+        )!;
+        pt = await canvasPoint(page, [310, 480, 650][it.lane], 520);
+        await page.mouse.click(pt.x, pt.y);
+      }
+      await page.waitForTimeout(200);
+    }
+    await expectStageDone(page);
+    await expect(page.getByTestId("adv-world-done")).toContainText("شجرة ظليلة");
+    expect(errors).toEqual([]);
+  });
 });
 
 /* ---------- رحلة الصلوات الخمس ---------- */
 
+type SKI = {
+  step: number;
+  finished: boolean;
+  islandBusy: boolean;
+  islands: { x: number; y: number; right: boolean }[];
+};
 type SK = {
   collected: number;
   required: number;
@@ -389,7 +513,95 @@ test.describe("رحلة الصلوات الخمس", () => {
     await expect(page.getByTestId("adv-reward")).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+  test("islands quiz: a wrong island is corrected gently, the right ones light the lanterns", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await startAsGuest(page);
+    await page.goto("/games/play/prayer-sky/");
+    const ids = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+    await seedProgress(
+      page,
+      "prayer-sky",
+      ["a", "b", "c"].flatMap((m) => ids.map((p) => `${m}-${p}`)),
+      15,
+    );
+    await open(page, "prayer-sky");
+    await expect(page.getByTestId("sky-album")).toHaveAttribute("data-lit", "5");
+    await page.getByRole("button", { name: /^المرحلة 16:/ }).click();
+    await waitPlaying(page);
+    let wrongDone = false;
+    for (let i = 0; i < 400; i++) {
+      const s = (await state<SKI>(page))!;
+      if (s.finished) break;
+      const arrived = s.islands.length && Math.abs(s.islands[0].x - 560) < 4;
+      if (arrived && !s.islandBusy) {
+        const pick = wrongDone
+          ? s.islands.find((x) => x.right)!
+          : s.islands.find((x) => !x.right)!;
+        const before = s.step;
+        const pt = await canvasPoint(page, 560, pick.y);
+        await page.mouse.click(pt.x, pt.y);
+        if (!wrongDone) {
+          await page.waitForTimeout(900);
+          expect((await state<SKI>(page))!.step).toBe(before);
+          wrongDone = true;
+          // Float back out before choosing again.
+          const back = await canvasPoint(page, 860, pick.y);
+          await page.mouse.click(back.x, back.y);
+          await page.waitForTimeout(1600);
+        } else await page.waitForTimeout(600);
+      } else await page.waitForTimeout(150);
+    }
+    const end = (await state<SKI>(page))!;
+    expect(end.step).toBe(2);
+    await expectStageDone(page);
+    await expect(page.getByTestId("adv-world-done")).toContainText("الفجر");
+    expect(errors).toEqual([]);
+  });
+
+  test("the whole day: five islands from Fajr to Isha, then the crescent", async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    const errors = collectErrors(page);
+    await startAsGuest(page);
+    await page.goto("/games/play/prayer-sky/");
+    const ids = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+    const done = [
+      ...ids.map((p) => `a-${p}`),
+      ...ids.map((p) => `b-${p}`),
+      ...ids.map((p) => `c-${p}`),
+      ...ids.map((p) => `q-${p}`),
+      "o-1",
+      "o-2",
+    ];
+    await seedProgress(page, "prayer-sky", done, 22);
+    await open(page, "prayer-sky");
+    await page.getByRole("button", { name: /^المرحلة 23:/ }).click();
+    await waitPlaying(page);
+    const seen = new Set<string>();
+    for (let i = 0; i < 1200; i++) {
+      const s = (await state<SK & { prayer: string }>(page))!;
+      seen.add(s.prayer);
+      if (s.finished) break;
+      const next = s.stars
+        .filter((st) => st.x < s.balloon.x + 30 && st.x > -40)
+        .sort((a, b) => b.x - a.x)[0];
+      if (next) {
+        const p = await canvasPoint(page, 760, Math.min(570, next.y + 30));
+        await page.mouse.click(p.x, p.y);
+      }
+      await page.waitForTimeout(150);
+    }
+    expect([...seen]).toEqual(ids);
+    await expectStageDone(page);
+    await expect(page.getByTestId("adv-world-done")).toContainText("الهلال");
+    expect(errors).toEqual([]);
+  });
 });
+
 
 /* ---------- بطل الوضوء ---------- */
 

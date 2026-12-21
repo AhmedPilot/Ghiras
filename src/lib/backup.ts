@@ -65,7 +65,7 @@ const ProfileBackupSchema = z.object({
   adventures: z
     .record(
       str(40),
-      z.object({ stage: z.number().int().min(0).max(40), completed: z.array(str(40)).max(40), bestScore: num, stageBest: z.record(str(40), num), tutorialDone: z.boolean(), lastPlayedAt: num }),
+      z.object({ stage: z.number().int().min(0).max(40), completed: z.array(str(40)).max(40), bestScore: num, stageBest: z.record(str(40), num), tutorialDone: z.boolean(), lastPlayedAt: num, plays: num.optional() }),
     )
     .optional(),
   mastery: z

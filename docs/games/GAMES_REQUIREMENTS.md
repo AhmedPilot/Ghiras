@@ -6,8 +6,10 @@ Five original movement games join the ten quiz games in Games City. No existing 
 |---|---|---|---|---|
 | رحلة الثلاثين جزءًا | `quran-journey` | 5 (1–5, 6–10, 11–20, 21–30, 1–30) | arrows, swipe, on-screen pad | `quran.parts.sequence.01` … `.30` |
 | متاهة المسجد | `mosque-maze` | 15 (5 prayers × 3 mazes) | arrows, swipe, pad | `prayer.times.<prayer>`, `prayer.times.wudu-before` |
-| سباق الأخلاق | `good-deeds-runner` | 15 (5 activities × 3 levels) | lane buttons, swipe, tap the scene | `akhlaq.*` from content |
-| رحلة الصلوات الخمس | `prayer-sky` | 15 (A guided, B independent, C mixed) | drag/tap, pad, arrows | `prayer.rakahs.<prayer>` |
+| سباق الأخلاق («حيّ الخير») | `good-deeds-runner` | 15 (5 activities × 3 levels; levels 2–3 start with a kind choice) | lane buttons, swipe, tap the scene, left/right + help for the choice | `akhlaq.*` from content |
+| رحلة الصلوات الخمس (رحلة اليوم + «سمائي») | `prayer-sky` | 23 (A guided, B independent, C mixed, Q islands quiz ×5, O order of the day ×2, D whole day) | drag/tap, pad, arrows; fly into an island to answer | `prayer.rakahs.<prayer>`, `prayer.order` |
+
+**Cumulative worlds (2026-12-21).** Both games keep a world per child, derived from `completed` stage ids and `plays` (finished plays, replays included): حيّ الخير builds one piece per completed stage of each kindness (`logic/kindWorld.ts`), and «سمائي» lights each prayer's constellation (0 not yet, 1 guided, 2 independent or quiz, 3 revised; crescent after the whole day, `skyAlbum` in `logic/prayerSky.ts`). Flowers and album sparkles come from `plays`. None of this is XP.
 | بطل الوضوء | `wudu-hero` | 3 (watch, practise with help, alone) | drag over the area, hold «اغسل», Space | `wudu.step.<step>` |
 
 ## Product principles (also in CLAUDE.md)

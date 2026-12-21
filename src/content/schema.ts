@@ -364,7 +364,19 @@ export const GoodDeedsContentSchema = withReviewRules(
   AdventureMeta.extend({
     id: z.literal("good-deeds-runner"),
     activities: z
-      .array(z.object({ id: z.string(), objective: z.string().regex(/^akhlaq\.[a-z.]+$/), nameAr: z.string(), askAr: z.string(), doneAr: z.string(), item: z.enum(["branch", "water", "books", "can", "bag"]) }))
+      .array(z.object({ id: z.string(), objective: z.string().regex(/^akhlaq\.[a-z.]+$/), nameAr: z.string(), askAr: z.string(), doneAr: z.string(), item: z.enum(["branch", "water", "books", "can", "bag"]),
+          /** What this kindness builds in the child's neighbourhood at levels 1, 2 and 3. */
+          buildsAr: z.array(z.string().min(2)).length(3),
+          /** Levels 2 and 3: the child first picks the kind way to help (one right option, one gentle wrong one). */
+          choice: z.object({
+            askAr: z.string(),
+            fixAr: z.string(),
+            options: z
+              .array(z.object({ labelAr: z.string(), icon: z.enum(["hands", "walk", "water", "ball", "books", "recycle", "grass", "guard", "keep"]), right: z.boolean() }))
+              .length(2)
+              .refine((o) => o.filter((x) => x.right).length === 1, "exactly one right option"),
+          }),
+        }))
       .length(5),
   }),
 );

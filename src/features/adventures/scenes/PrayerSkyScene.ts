@@ -4,16 +4,43 @@ import { GAME_SCORE } from "@/config/rewards";
 import { PRIORITY } from "../services/audioQueue";
 import {
   collectStar,
+  isRightIsland,
+  orderQuestions,
+  quizQuestions,
   rakahsOf,
   skyStages,
   starField,
+  type IslandQuestion,
   type SkyStage,
 } from "../logic/prayerSky";
 import { makeSkyArt } from "./art";
 import { AdventureScene, H, W } from "./base";
 import type { Control } from "./bridge";
 
-type Saved = { collected: number; x: number; y: number; scroll: number };
+type Saved = {
+  collected: number;
+  x: number;
+  y: number;
+  scroll: number;
+  step?: number;
+};
+type Island = {
+  c: Phaser.GameObjects.Container;
+  option: string;
+  x: number;
+  y: number;
+  lantern: Phaser.GameObjects.Image;
+};
+/** The time of day of each prayer (as in the reviewed mosque-maze skies: dawn, noon, afternoon, sunset, night). */
+const TIME_ICON: Record<string, string> = {
+  fajr: "🌅",
+  dhuhr: "☀️",
+  asr: "🌤️",
+  maghrib: "🌇",
+  isha: "🌙",
+};
+/** Islands stop here (screen x) and wait calmly for the child to fly in. */
+const ISLAND_STOP = 560;
 type Star = {
   id: string;
   x: number;
@@ -55,6 +82,38 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
   private checkedRound = -1;
   private hintStar?: Star;
   private hintObjs: Phaser.GameObjects.GameObject[] = [];
+  private skyG!: Phaser.GameObjects.Graphics;
+  private lantern!: Phaser.GameObjects.Image;
+  /** Island stages (quiz, order) and the whole-day journey. */
+  private step = 0;
+  private questions: IslandQuestion[] = [];
+  private islands: Island[] = [];
+  private islandBusy = false;
+  private activeQ?: IslandQuestion;
+  private wrongCooldown = 0;
+  private station?: {
+    c: Phaser.GameObjects.Container;
+    lantern: Phaser.GameObjects.Image;
+    name: Phaser.GameObjects.Text;
+  };
+
+  private get islandMode() {
+    return (
+      this.stageInfo.mode === "quiz" || this.stageInfo.mode === "order"
+    );
+  }
+  private nameOf(id: string) {
+    return (
+      this.bridge.content.prayers.find((p) => p.id === id)?.nameAr ?? id
+    );
+  }
+  private paintSky(prayerId: string) {
+    const [top, bottom] = SKY_COLORS[prayerId] ?? [0x6cc4f2, 0xd9f1ff];
+    this.skyG
+      .clear()
+      .fillGradientStyle(top, top, bottom, bottom, 1)
+      .fillRect(0, 0, W, H);
+  }
 
   constructor() {
     super("prayer-sky");
@@ -66,9 +125,23 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
     this.prayer = this.bridge.content.prayers.find(
       (p) => p.id === this.stageInfo.prayerId,
     )!;
-    this.required = rakahsOf(this.bridge.content, this.prayer.id);
-    this.showSlots = this.stageInfo.mode === "guided";
+    const mode = this.stageInfo.mode;
+    if (mode === "quiz")
+      this.questions = quizQuestions(this.bridge.content, this.prayer.id);
+    if (mode === "order")
+      this.questions = orderQuestions(
+        this.bridge.content,
+        this.stageInfo.id === "o-1" ? 2 : 3,
+      );
     const r = this.bridge.restore;
+    const maxStep =
+      mode === "day"
+        ? this.bridge.content.prayers.length - 1
+        : Math.max(0, this.questions.length - 1);
+    this.step = Math.min(r?.step ?? 0, maxStep);
+    if (mode === "day") this.prayer = this.bridge.content.prayers[this.step];
+    this.required = rakahsOf(this.bridge.content, this.prayer.id);
+    this.showSlots = mode === "guided" || mode === "day";
     if (r) {
       this.collected = Math.min(r.collected, 4);
       this.scroll = r.scroll;
@@ -80,11 +153,12 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       this.score = this.bridge.restoreScore;
     }
 
-    const [top, bottom] = SKY_COLORS[this.prayer.id] ?? [0x6cc4f2, 0xd9f1ff];
-    this.add
-      .graphics()
-      .fillGradientStyle(top, top, bottom, bottom, 1)
-      .fillRect(0, 0, W, H);
+    this.skyG = this.add.graphics();
+    this.paintSky(
+      mode === "order"
+        ? (this.questions[this.step] as { afterId: string }).afterId
+        : this.prayer.id,
+    );
     for (let i = 0; i < 4; i++) {
       const c = this.add
         .image(-200 - i * 300, 80 + i * 130, "cloud")
@@ -102,6 +176,9 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       .image(W / 2, H - 40, "mosque")
       .setScale(0.9)
       .setAlpha(0.35);
+    // Its lantern lights up when the stage is done.
+    this.lantern = this.add.image(W / 2 + 96, H - 70, "lantern").setDepth(2);
+    if (mode === "day") this.makeStation();
     this.balloon = this.add
       .image(this.target.x, this.target.y, "balloon")
       .setDepth(6);
@@ -113,9 +190,12 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       duration: 1400,
       ease: "Sine.inOut",
     });
-    this.ensureStars();
-    // Stars already behind the balloon after a restore are not collectable again.
-    for (const s of this.stars) if (s.x < this.scroll + 60) this.take(s, false);
+    if (!this.islandMode) {
+      this.ensureStars();
+      // Stars already behind the balloon after a restore are not collectable again.
+      for (const s of this.stars)
+        if (s.x < this.scroll + 60) this.take(s, false);
+    }
 
     this.enableKeys((c) => this.control(c));
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => this.pointTo(p));
@@ -136,9 +216,25 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
     };
   }
 
+  /** Whole day: a cloud island with a mosque for the current prayer; its lantern lights when the stars are gathered. */
+  private makeStation() {
+    const c = this.add.container(170, 150).setDepth(3);
+    const lantern = this.add.image(72, -6, "lantern").setScale(0.9);
+    const name = this.label(0, 62, this.prayer.nameAr, 30, "#FFFFFF");
+    name.setStroke("#14462F", 6);
+    c.add([
+      this.add.image(0, 24, "cloud").setScale(1.3),
+      this.add.image(0, -14, "mosque").setScale(0.5),
+      lantern,
+      name,
+    ]);
+    this.station = { c, lantern, name };
+  }
+
   private intro() {
+    if (this.islandMode) return this.startQuestion();
     const id = this.prayer.id;
-    if (this.stageInfo.mode === "guided")
+    if (this.stageInfo.mode === "guided" || this.stageInfo.mode === "day")
       this.bridge.say(
         `sky-intro-${id}`,
         `صلاة ${this.prayer.nameAr} ${this.prayer.countAr}. هيا نجمع ${this.prayer.starsAr}`,
@@ -180,6 +276,26 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
   }
 
   private pushHud() {
+    if (this.islandMode) {
+      this.bridge.hud({
+        score: this.score,
+        progress: Math.min(1, this.step / this.questions.length),
+        goal:
+          this.stageInfo.mode === "order" ? "ترتيب الصلوات" : this.prayer.nameAr,
+        slots: { filled: this.step, total: this.questions.length },
+      });
+      return;
+    }
+    if (this.stageInfo.mode === "day") {
+      const n = this.bridge.content.prayers.length;
+      this.bridge.hud({
+        score: this.score,
+        progress: Math.min(1, (this.step + this.collected / this.required) / n),
+        goal: this.prayer.nameAr,
+        slots: { filled: this.collected, total: this.required },
+      });
+      return;
+    }
     this.bridge.hud({
       score: this.score,
       progress: Math.min(1, this.collected / this.required),
@@ -229,6 +345,7 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
     this.balloon.y +=
       (this.target.y - this.balloon.y) * Math.min(1, delta / 160);
 
+    if (this.islandMode) return this.islandTick(delta);
     this.scroll += (SPEED * delta) / 1000;
     this.ensureStars();
     for (const s of this.stars) {
@@ -275,7 +392,10 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       PRIORITY.praise,
     );
     this.pushHud();
-    if (this.showSlots && this.collected === this.required) this.complete();
+    if (this.showSlots && this.collected === this.required) {
+      if (this.stageInfo.mode === "day") this.stationDone();
+      else this.complete();
+    }
     else
       this.bridge.checkpoint(
         this.saved(),
@@ -304,19 +424,201 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
     this.time.delayedCall(1200, () => (this.checking = false));
   }
 
+  // ---------- Island stages: fly into the right island ----------
+
+  private startQuestion() {
+    const q = this.questions[this.step];
+    if (!q) return this.complete();
+    this.activeQ = q;
+    if (q.kind === "next") this.paintSky(q.afterId);
+    const ys = q.options.length === 2 ? [210, 430] : [150, 320, 490];
+    this.islands = q.options.map((opt, i) => {
+      const c = this.add.container(-200, ys[i]).setDepth(5).setScale(1.12);
+      c.add(this.add.image(0, 18, "cloud").setScale(1.2));
+      if (q.kind === "count") {
+        const n = Number(opt);
+        for (let k = 0; k < n; k++)
+          c.add(
+            this.add
+              .image((k - (n - 1) / 2) * 42, -8, "star")
+              .setScale(0.6),
+          );
+        c.add(
+          this.label(0, 50, this.bridge.content.countingAr[n - 1], 26),
+        );
+      } else {
+        const [top] = SKY_COLORS[String(opt)] ?? [0x6cc4f2];
+        c.add([
+          this.add.circle(-62, 6, 26, top).setStrokeStyle(4, 0xffffff),
+          this.add
+            .text(-62, 6, TIME_ICON[String(opt)] ?? "", { fontSize: "30px" })
+            .setOrigin(0.5),
+          this.add.image(4, -10, "mosque").setScale(0.4),
+          this.label(0, 50, this.nameOf(String(opt)), 28),
+        ]);
+      }
+      const lantern = this.add.image(76, -8, "lantern").setScale(0.8);
+      c.add(lantern);
+      return {
+        c,
+        option: String(opt),
+        x: this.scroll + BASE_X + 140,
+        y: ys[i],
+        lantern,
+      };
+    });
+    this.islandBusy = false;
+    this.bridge.say(
+      `sky-q-${this.stageInfo.id}-${this.step}`,
+      q.kind === "count"
+        ? `كم ركعة في صلاة ${this.nameOf(q.prayerId)}؟ طِر إلى الجزيرة الصحيحة`
+        : `بعد صلاة ${this.nameOf(q.afterId)}، أي صلاة تأتي؟ طِر إلى جزيرتها`,
+      PRIORITY.task,
+      "goal",
+    );
+    this.pushHud();
+  }
+
+  private islandTick(delta: number) {
+    const lead = this.islands[0];
+    // The sky travels until the islands reach the balloon's side, then waits for the child.
+    if (lead && lead.x - this.scroll > BASE_X - ISLAND_STOP)
+      this.scroll = Math.min(
+        this.scroll + (SPEED * 2.2 * delta) / 1000,
+        lead.x - (BASE_X - ISLAND_STOP),
+      );
+    for (const isl of this.islands)
+      isl.c.setPosition(BASE_X - (isl.x - this.scroll), isl.y);
+    if (this.islandBusy || this.time.now < this.wrongCooldown) return;
+    let hit = -1;
+    let best = 80;
+    this.islands.forEach((isl, i) => {
+      const dy = Math.abs(isl.y - this.balloon.y);
+      if (Math.abs(isl.c.x - this.balloon.x) < 90 && dy < best) {
+        best = dy;
+        hit = i;
+      }
+    });
+    if (hit >= 0) this.chooseIsland(hit);
+  }
+
+  private chooseIsland(i: number) {
+    const q = this.activeQ;
+    if (!q) return;
+    const isl = this.islands[i];
+    const objective =
+      q.kind === "count" ? `prayer.rakahs.${q.prayerId}` : "prayer.order";
+    const fix =
+      q.kind === "count"
+        ? `صلاة ${this.nameOf(q.prayerId)} ${
+            this.bridge.content.prayers.find((p) => p.id === q.prayerId)
+              ?.countAr ?? ""
+          }`
+        : `بعد صلاة ${this.nameOf(q.afterId)} تأتي صلاة ${this.nameOf(q.answer)}`;
+    this.clearHint();
+    if (!isRightIsland(q, isl.option)) {
+      // Gentle correction: the right island glows and the balloon floats back a little.
+      this.assisted = true;
+      this.wrongCooldown = this.time.now + 1500;
+      this.bridge.objective(objective, "wrong");
+      this.bridge.effect("soft");
+      this.bridge.say(`sky-fix-${this.stageInfo.id}-${this.step}`, fix, PRIORITY.task, "goal");
+      this.tweens.add({
+        targets: isl.c,
+        angle: { from: -4, to: 4 },
+        yoyo: true,
+        repeat: 2,
+        duration: 80,
+        onComplete: () => isl.c.setAngle(0),
+      });
+      this.target = { x: 820, y: this.target.y };
+      const right = this.islands.find((x) => isRightIsland(q, x.option));
+      if (right) {
+        const g = this.add.image(0, 0, "glow").setScale(1.6);
+        right.c.addAt(g, 0);
+        this.hintObjs.push(g);
+      }
+      return;
+    }
+    this.islandBusy = true;
+    isl.lantern.setTexture("lantern-on");
+    // Float back out so the next islands arrive in front of the balloon, not under it.
+    this.target = { x: 820, y: this.target.y };
+    this.score += GAME_SCORE.interaction;
+    this.bridge.objective(objective, this.assisted ? "assisted" : "success");
+    this.assisted = false;
+    this.bridge.effect("chime");
+    this.bridge.say(`sky-yes-${this.stageInfo.id}-${this.step}`, `أحسنت! ${fix}`, PRIORITY.praise);
+    if (q.kind === "next") this.paintSky(q.answer);
+    this.step += 1;
+    this.pushHud();
+    this.bridge.checkpoint(this.saved(), this.score, objective, [], true);
+    this.time.delayedCall(1900, () => {
+      for (const x of this.islands) x.c.destroy();
+      this.islands = [];
+      if (this.step >= this.questions.length) this.complete();
+      else this.startQuestion();
+    });
+  }
+
+  // ---------- The whole day: one prayer after another ----------
+
+  private stationDone() {
+    const p = this.prayer;
+    this.checking = true;
+    this.station?.lantern.setTexture("lantern-on");
+    this.bridge.objective(`prayer.rakahs.${p.id}`, this.assisted ? "assisted" : "success");
+    this.assisted = false;
+    const prayers = this.bridge.content.prayers;
+    if (this.step >= prayers.length - 1) return this.complete();
+    this.bridge.effect("chime");
+    this.bridge.say(`sky-day-${p.id}`, `أحسنت! صلاة ${p.nameAr} ${p.countAr}`, PRIORITY.praise);
+    this.time.delayedCall(1800, () => {
+      this.step += 1;
+      this.prayer = prayers[this.step];
+      this.required = this.prayer.rakahs;
+      this.collected = 0;
+      this.paintSky(this.prayer.id);
+      this.station?.lantern.setTexture("lantern");
+      this.station?.name.setText(this.prayer.nameAr);
+      // Fresh stars for the next prayer, further along the sky.
+      for (const s of this.stars) {
+        s.taken = true;
+        s.obj.setVisible(false);
+      }
+      this.rounds.clear();
+      const round = Math.floor(this.scroll / ROUND) + 1;
+      this.scroll = round * ROUND - 300;
+      this.checking = false;
+      this.intro();
+      this.pushHud();
+      this.bridge.checkpoint(this.saved(), this.score, `prayer.rakahs.${this.prayer.id}`, [], true);
+    });
+  }
+
   private complete() {
     this.finished = true;
     this.score += GAME_SCORE.stage;
-    this.bridge.objective(
-      `prayer.rakahs.${this.prayer.id}`,
-      this.assisted ? "assisted" : "success",
-    );
+    if (!this.islandMode && this.stageInfo.mode !== "day")
+      this.bridge.objective(
+        `prayer.rakahs.${this.prayer.id}`,
+        this.assisted ? "assisted" : "success",
+      );
     this.showSlots = true;
     this.pushHud();
+    this.lantern.setTexture("lantern-on");
     this.bridge.effect("sparkle");
+    if (this.stageInfo.mode === "day") {
+      const moon = this.add.image(W / 2, 140, "crescent").setDepth(7).setAlpha(0);
+      this.tweens.add({ targets: moon, alpha: 1, duration: 1200 });
+    }
     this.bridge.say(
-      `sky-done-${this.prayer.id}`,
-      `أحسنت! صلاة ${this.prayer.nameAr} ${this.prayer.countAr}`,
+      `sky-done-${this.stageInfo.id}`,
+      this.stageInfo.mode === "day"
+        ? "أحسنت! طرت يومًا كاملًا من الفجر إلى العشاء"
+        : this.islandMode
+          ? "أحسنت! أضأت كل الفوانيس"
+          : `أحسنت! صلاة ${this.prayer.nameAr} ${this.prayer.countAr}`,
       PRIORITY.instruction,
     );
     this.tweens.add({
@@ -335,6 +637,7 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       x: Math.round(this.target.x),
       y: Math.round(this.target.y),
       scroll: Math.round(this.scroll),
+      step: this.step,
     };
   }
 
@@ -359,6 +662,22 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
 
   protected giveHint(level: 1 | 2 | 3) {
     if (this.finished) return;
+    if (this.islandMode) {
+      const q = this.activeQ;
+      const right = this.islands.find((x) => q && isRightIsland(q, x.option));
+      if (!right || this.islandBusy) return;
+      if (level === 1) {
+        const g = this.add.image(0, 0, "glow").setScale(1.6);
+        right.c.addAt(g, 0);
+        this.hintObjs.push(g);
+      }
+      if (level === 2) this.startQuestionAgain();
+      if (level === 3) {
+        this.assisted = true;
+        this.target = { x: Phaser.Math.Clamp(right.c.x, 480, 880), y: right.y - 40 };
+      }
+      return;
+    }
     const s = this.nextStar();
     if (level === 1 && s) {
       this.hintStar = s;
@@ -375,6 +694,19 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       this.assisted = true;
       this.target.y = s.y + 30;
     }
+  }
+
+  private startQuestionAgain() {
+    const q = this.questions[this.step];
+    if (!q) return;
+    this.bridge.say(
+      "sky-hint-island",
+      q.kind === "count"
+        ? `كم ركعة في صلاة ${this.nameOf(q.prayerId)}؟`
+        : `بعد صلاة ${this.nameOf(q.afterId)}، أي صلاة تأتي؟`,
+      PRIORITY.task,
+      "goal",
+    );
   }
 
   protected clearHint() {
@@ -394,6 +726,13 @@ export class PrayerSkyScene extends AdventureScene<PrayerSkyContent, Saved> {
       score: this.score,
       finished: this.finished,
       showSlots: this.showSlots,
+      step: this.step,
+      islands: this.islands.map((x) => ({
+        x: x.c.x,
+        y: x.y,
+        right: !!this.activeQ && isRightIsland(this.activeQ, x.option),
+      })),
+      islandBusy: this.islandBusy,
       stars: this.stars
         .filter((s) => !s.taken)
         .map((s) => ({ x: BASE_X - (s.x - this.scroll), y: s.y })),

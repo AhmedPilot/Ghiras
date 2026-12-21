@@ -35,6 +35,8 @@ import {
   type ObjectiveResult,
   type Reward,
 } from "../logic/progress";
+import { builtByStage } from "../logic/kindWorld";
+import { skyAlbum } from "../logic/prayerSky";
 import { stagesFor } from "../logic/stages";
 import { PRIORITY } from "../services/audioQueue";
 import {
@@ -46,6 +48,7 @@ import { gameAudio } from "../services/gameAudio";
 import type { Bridge, Control } from "../scenes/bridge";
 import { AdventureArt } from "./AdventureArt";
 import { TutorialDemo } from "./TutorialDemo";
+import { KindNeighbourhood, SkyAlbum } from "./WorldViews";
 
 type Phase =
   | "intro"
@@ -100,6 +103,8 @@ export function AdventurePlayer({
     rewards: Reward[];
     saved: boolean;
     finished: boolean;
+    /** What this run added to the child's world (حيّ الخير / سمائي). */
+    world?: { line: string; highlight: string | null };
   } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [hasCheckpoint, setHasCheckpoint] = useState(false);
@@ -238,6 +243,7 @@ export function AdventurePlayer({
       assisted: true,
       reducedMotion,
       avatarUrl: avatarPortrait(profile?.avatar),
+      world: { completed: progress.completed, plays: progress.plays ?? 0 },
       say: (id, text, priority = PRIORITY.task, topic) =>
         audio.say(id, text, priority, topic),
       cancelTopic: (t) => audio.cancelTopic(t),
@@ -314,6 +320,7 @@ export function AdventurePlayer({
     if (!profileId) return;
     pending.current = null;
     const stage = stages[index];
+    const before = progress.completed;
     const res = await updateProfileAtomic(profileId, (p) => {
       const out = applyStageComplete(p, {
         gameId,
@@ -331,17 +338,83 @@ export function AdventurePlayer({
       rewards: res?.result.rewards ?? [],
       saved: !!res,
       finished: !!res?.result.gameFinished,
+      world: res ? worldLine(stage.id, before) : undefined,
     });
     setPhase("done");
   }
 
+  /** One line about what the finished run added to the child's own world. */
+  function worldLine(
+    stageId: string,
+    before: string[],
+  ): { line: string; highlight: string | null } | undefined {
+    if (gameId === "good-deeds-runner") {
+      const acts = content["good-deeds-runner"]?.activities ?? [];
+      const b = builtByStage(acts, before, stageId);
+      return b
+        ? { line: `بنيت في حيّك: ${b.nameAr}`, highlight: b.activityId }
+        : { line: "زرعت زهرة جديدة في حيّك", highlight: null };
+    }
+    if (gameId === "prayer-sky") {
+      const c = content["prayer-sky"];
+      if (!c) return undefined;
+      const was = skyAlbum(c.prayers, before);
+      const now = skyAlbum(c.prayers, [...before, stageId]);
+      if (now.crescent && !was.crescent)
+        return { line: "اكتمل الهلال في سمائك!", highlight: null };
+      const brighter = now.stars.find(
+        (s, i) => s.level > (was.stars[i]?.level ?? 0),
+      );
+      const name = c.prayers.find((p) => p.id === brighter?.prayerId)?.nameAr;
+      return brighter && name
+        ? {
+            line: `أضاءت نجوم صلاة ${name} في سمائك`,
+            highlight: brighter.prayerId,
+          }
+        : { line: "أضأت نجمتين جديدتين في سمائك", highlight: null };
+    }
+    return undefined;
+  }
+
+  const hasWorld =
+    (gameId === "good-deeds-runner" && !!content["good-deeds-runner"]) ||
+    (gameId === "prayer-sky" && !!content["prayer-sky"]);
+
+  function worldView(highlight: string | null, className: string) {
+    if (gameId === "good-deeds-runner" && content["good-deeds-runner"])
+      return (
+        <KindNeighbourhood
+          activities={content["good-deeds-runner"].activities}
+          completed={progress.completed}
+          plays={progress.plays ?? 0}
+          highlight={highlight}
+          className={className}
+        />
+      );
+    if (gameId === "prayer-sky" && content["prayer-sky"])
+      return (
+        <SkyAlbum
+          prayers={content["prayer-sky"].prayers}
+          completed={progress.completed}
+          plays={progress.plays ?? 0}
+          highlight={highlight}
+          className={className}
+        />
+      );
+    return null;
+  }
+
   function beginFromIntro(resume: boolean) {
     audio.unlock();
+    // The first stage not yet completed (new stages may have been added after the child finished the old ones).
+    const firstOpen = stages.findIndex(
+      (s) => !progress.completed.includes(s.id),
+    );
     const index = resume
       ? Math.min(progress.stage, stages.length - 1)
-      : progress.completed.length >= stages.length
+      : firstOpen === -1
         ? 0
-        : Math.min(progress.stage, stages.length - 1);
+        : Math.min(Math.max(progress.stage, firstOpen), stages.length - 1);
     if (!progress.tutorialDone) {
       setStageIndex(index);
       setPhase("tutorial");
@@ -442,11 +515,22 @@ export function AdventurePlayer({
           style={{ background: meta.sky }}
         >
           <div className="grid items-center gap-4 p-5 sm:grid-cols-[1.1fr_1fr] sm:p-8">
-            <AdventureArt
-              id={gameId}
-              animated
-              className="h-48 w-full sm:h-64"
-            />
+            {progress.plays && hasWorld ? (
+              <figure className="space-y-1" data-testid="adv-world">
+                {worldView(null, "h-48 w-full rounded-3xl sm:h-64")}
+                <figcaption className="text-center text-sm font-bold text-ink-soft">
+                  {gameId === "good-deeds-runner"
+                    ? "حيّك يكبر مع كل خير تفعله، وكل جولة تزرع زهرة"
+                    : "سمائي: كل صلاة تتعلّمها تضيء نجومها"}
+                </figcaption>
+              </figure>
+            ) : (
+              <AdventureArt
+                id={gameId}
+                animated
+                className="h-48 w-full sm:h-64"
+              />
+            )}
             <div className="space-y-4">
               <h1 className="text-3xl text-leaf-deep sm:text-4xl">
                 {meta.title}
@@ -692,7 +776,9 @@ export function AdventurePlayer({
                         className="h-20 w-20 drop-shadow"
                       />
                     ) : null}
-                    <Nabta mood="celebrating" className="h-24 w-24" />
+                    {result.world ? null : (
+                      <Nabta mood="celebrating" className="h-24 w-24" />
+                    )}
                   </div>
                   {profile ? (
                     <p className="text-xl font-extrabold text-leaf-deep">
@@ -706,6 +792,17 @@ export function AdventurePlayer({
                     />{" "}
                     {result.score}
                   </p>
+                  {result.world ? (
+                    <div className="w-full space-y-1" data-testid="adv-world-done">
+                      {worldView(
+                        result.world.highlight,
+                        "mx-auto h-20 w-full max-w-xs rounded-2xl sm:h-28",
+                      )}
+                      <p className="font-extrabold text-leaf-deep">
+                        {result.world.line}
+                      </p>
+                    </div>
+                  ) : null}
                   {result.saved ? (
                     result.rewards.length ? (
                       <p
@@ -776,8 +873,9 @@ const objectivePrefix = (id: AdventureId) =>
 
 function Overlay({ children }: { children: React.ReactNode }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-leaf-deep/45 p-4">
-      {children}
+    <div className="absolute inset-0 flex overflow-y-auto bg-leaf-deep/45 p-4">
+      {/* m-auto centres the card but lets a tall card scroll from its top on small screens. */}
+      <div className="m-auto">{children}</div>
     </div>
   );
 }

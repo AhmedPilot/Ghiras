@@ -61,6 +61,8 @@ export type AdventureProgress = {
   stageBest: Record<string, number>;
   tutorialDone: boolean;
   lastPlayedAt: number;
+  /** Finished stage plays, replays included: each one adds a flower (حيّ الخير) or stars (سمائي). Game score, never XP. */
+  plays?: number;
 };
 
 export type MasteryState = "introduced" | "practicing" | "independent" | "needs_revision" | "mastered";
