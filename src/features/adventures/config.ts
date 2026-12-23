@@ -21,6 +21,8 @@ export type AdventureMeta = {
   strong: string;
   sky: string;
   controls: "arrows" | "lanes" | "fly" | "touch";
+  /** A quiet daf rhythm while playing (percussion only; owner request for this game). */
+  music?: boolean;
 };
 
 export const ADVENTURES: AdventureMeta[] = [
@@ -53,12 +55,13 @@ export const ADVENTURES: AdventureMeta[] = [
     title: "سباق الأخلاق",
     tagline: "اركض وساعد من تقابله في الطريق",
     instructions:
-      "اسحب يمينًا ويسارًا لتغيّر الطريق، وإلى أعلى لتقفز، وإلى أسفل لتنزلق. اضغط على الشيء المضيء لتساعد.",
+      "اسحب يمينًا ويسارًا لتغيّر الطريق، وإلى أعلى لتقفز، وإلى أسفل لتنزلق. اسحب الأشياء إلى مكانها، أو اضغط على الشيء المضيء لتساعد، واجمع قلوب الخير.",
     stages: 15,
     color: "#F08A4B",
     strong: "#A8481A",
     sky: "#FFE6D8",
     controls: "lanes",
+    music: true,
   },
   {
     id: "prayer-sky",

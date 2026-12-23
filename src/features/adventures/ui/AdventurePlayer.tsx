@@ -8,6 +8,7 @@ import {
   Droplets,
   Hand,
   Home,
+  Music,
   Pause,
   Play,
   RotateCcw,
@@ -122,6 +123,12 @@ export function AdventurePlayer({
 
   const audio = gameAudio();
   useEffect(() => audio.configure({ voice, effects }), [audio, voice, effects]);
+  // سباق الأخلاق: the daf rhythm plays only while the game is running (never in menus or when paused).
+  const musicOn = !!meta.music && effects && settings.gameMusic !== false;
+  useEffect(() => {
+    if (phase === "playing" && musicOn) audio.startMusic();
+    else audio.stopMusic();
+  }, [audio, phase, musicOn]);
   useEffect(() => audio.onCaption((l) => setCaption(l?.text || null)), [audio]);
 
   // Is there a saved place in the furthest stage? (Shown as «واصل اللعب».)
@@ -651,6 +658,20 @@ export function AdventurePlayer({
                 <VolumeX className="h-7 w-7" aria-hidden />
               )}
             </button>
+            {meta.music ? (
+              <button
+                type="button"
+                onClick={() =>
+                  void updateSettings({ gameMusic: settings.gameMusic === false })
+                }
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full shadow-[var(--shadow-soft)] ${musicOn ? "bg-sun text-ink" : "bg-white text-ink-soft"}`}
+                aria-label={musicOn ? "إيقاف الإيقاع" : "تشغيل الإيقاع"}
+                aria-pressed={musicOn}
+                data-testid="adv-music"
+              >
+                <Music className="h-7 w-7" aria-hidden />
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={replayInstruction}

@@ -55,3 +55,26 @@ test("rain from learning waters the whole garden, and plants grow after their ti
   await expect(page.getByTestId("slot-0")).toHaveAccessibleName(/نبتة صغيرة/);
   await expect(page.getByTestId("garden-message")).toContainText("كبرت");
 });
+
+test("the farm: play with بندق, feed him once a day, feed the hens and collect the egg into the basket", async ({ page }) => {
+  await startAsGuest(page);
+  await page.goto("/garden/");
+  await expect(page.getByTestId("farm-yard")).toBeVisible();
+  await page.getByTestId("farm-dog").click();
+  await expect(page.getByTestId("farm-bubble")).toBeVisible();
+  await page.getByTestId("feed-dog").click();
+  await expect(page.getByTestId("garden-message")).toContainText("أطعمت بندق");
+  await page.getByTestId("feed-dog").click();
+  await expect(page.getByTestId("garden-message")).toContainText("شبعان");
+  await page.getByTestId("feed-chickens").click();
+  await expect(page.getByTestId("farm-egg")).toBeAttached();
+  await expect(page.getByTestId("feed-chickens")).toContainText("اجمع البيضة");
+  await page.getByTestId("farm-coop").click();
+  await expect(page.getByTestId("garden-message")).toContainText("جمعت بيضة");
+  await expect(page.getByTestId("farm-egg")).toHaveCount(0);
+  await expect(page.getByText(/بيضة|بيضات/).first()).toBeVisible();
+  // Saved on this device: still fed after a reload.
+  await page.reload();
+  await page.getByTestId("feed-chickens").click();
+  await expect(page.getByTestId("garden-message")).toContainText("أكل حَبّه اليوم");
+});

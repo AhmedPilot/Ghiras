@@ -33,6 +33,20 @@ export type GardenState = {
   timeOfDay: "auto" | "day" | "night";
   season: "auto" | "spring" | "summer" | "autumn" | "winter";
   giving?: GivingState;
+  /** The farm's animals (dog, chickens). Optional so older profiles load unchanged. */
+  farm?: FarmState;
+};
+
+/** Daily care for the farm animals. Animals never go hungry, sad or sick: care is only a happy extra. */
+export type FarmState = {
+  /** yyyy-mm-dd the dog last had its breakfast. */
+  dogFedDay?: string;
+  /** yyyy-mm-dd the chickens last had their grain. */
+  chickensFedDay?: string;
+  /** An egg is waiting in the coop to be collected into the basket. */
+  eggReady?: boolean;
+  /** Friendly pats given to the dog (just for fun). */
+  dogPats?: number;
 };
 
 export type SurahProgress = {
@@ -120,6 +134,8 @@ export type Settings = {
   /** Movement games: spoken Arabic instructions and short sound effects (on by default: the games are audio-first). */
   gameVoice?: boolean;
   gameEffects?: boolean;
+  /** سباق الأخلاق only: a quiet daf rhythm (percussion, no instruments), off with one tap. */
+  gameMusic?: boolean;
   parentPinHash: string | null;
   activeProfileId: string | null;
   onboarded: boolean;
@@ -133,6 +149,7 @@ export const DEFAULT_SETTINGS: Settings = {
   narration: false,
   gameVoice: true,
   gameEffects: true,
+  gameMusic: true,
   parentPinHash: null,
   activeProfileId: null,
   onboarded: false,

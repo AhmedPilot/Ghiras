@@ -270,10 +270,14 @@ add(
   "good-deeds-runner",
   "run-hint",
   "task",
-  "اضغط على الشيء المضيء لتساعد",
+  "اسحب الشيء المضيء أو اضغط عليه لتساعد",
   "ui",
   false,
 );
+add("good-deeds-runner", "run-cleared", "praise", "أحسنت! أبعدت الأذى عن الطريق", "ui", false, "a box dragged off the road");
+add("good-deeds-runner", "run-drag-offRoad", "task", "اسحبه إلى خارج الطريق", "ui", false);
+add("good-deeds-runner", "run-drag-player", "task", "اسحب الحقيبة إليك", "ui", false);
+add("good-deeds-runner", "run-drag-near", "task", "اسحبه إلى المكان المضيء", "ui", false);
 add(
   "good-deeds-runner",
   "run-start-friends",
@@ -379,7 +383,16 @@ for (const [i, id] of PRAYER_ORDER.entries()) {
       `بعد صلاة ${p.nameAr} تأتي صلاة ${next.nameAr}`,
       "content",
       true,
-      "order of the day correction (also said after أحسنت!)",
+      "order of the day correction",
+    );
+    add(
+      "prayer-sky",
+      `sky-yes-next-${id}`,
+      "praise",
+      `أحسنت! بعد صلاة ${p.nameAr} تأتي صلاة ${next.nameAr}`,
+      "content",
+      true,
+      "order of the day praise",
     );
   }
 }

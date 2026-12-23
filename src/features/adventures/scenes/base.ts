@@ -94,6 +94,8 @@ export abstract class AdventureScene<
     this.tick(time, Math.min(delta, 100));
   }
 
+  private gestureIsDrag = false;
+
   /** Any meaningful action resets the hint timers. */
   protected interacted() {
     this.idleSince = this.time.now;
@@ -118,9 +120,12 @@ export abstract class AdventureScene<
       sx = p.x;
       sy = p.y;
       st = this.time.now;
+      this.gestureIsDrag = false;
     });
+    // Dragging an object (drag and drop) is not a swipe or a tap.
+    this.input.on("dragstart", () => (this.gestureIsDrag = true));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => {
-      if (!this.bridge.active()) return;
+      if (!this.bridge.active() || this.gestureIsDrag) return;
       const dx = p.x - sx;
       const dy = p.y - sy;
       this.interacted();

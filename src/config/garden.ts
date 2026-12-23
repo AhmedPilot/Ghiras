@@ -65,6 +65,8 @@ export const FRUITS: Record<string, FruitDef> = {
   pomegranate: { key: "pomegranate", name: "رمانة", plural: "رمانات", color: "#C8323C", yield: 3, everyMin: 40 },
   date: { key: "date", name: "تمرة", plural: "تمرات", color: "#9C5A2B", yield: 6, everyMin: 60 },
   apple: { key: "apple", name: "تفاحة", plural: "تفاحات", color: "#E2483D", yield: 4, everyMin: 30 },
+  /** From the farm's chickens (one egg a day after their grain), given like fruit. */
+  egg: { key: "egg", name: "بيضة", plural: "بيضات", color: "#F3E3C3", yield: 1, everyMin: 0 },
 };
 
 const FLOWER_MIN = [3, 8, 15];

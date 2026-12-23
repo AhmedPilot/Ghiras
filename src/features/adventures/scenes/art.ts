@@ -241,6 +241,12 @@ export function makeTownArt(s: Phaser.Scene) {
 /** سباق الأخلاق: harmless obstacles and the kindness scenes (a branch, a thirsty cat, books, a can, a lost bag). */
 export function makeRunnerArt(s: Phaser.Scene) {
   makeTownArt(s);
+  tex(s, "heart", 56, 52, (g) => {
+    g.fillStyle(0x000000, 0.1).fillEllipse(28, 48, 30, 6);
+    g.fillStyle(0xf25c7a).fillCircle(18, 18, 13).fillCircle(38, 18, 13);
+    g.fillTriangle(6, 24, 50, 24, 28, 46);
+    g.fillStyle(0xffffff, 0.5).fillCircle(14, 13, 4);
+  });
   tex(s, "bird", 70, 50, (g) => {
     g.fillStyle(0x7b5cf0).fillEllipse(32, 30, 40, 26);
     g.fillStyle(0x7b5cf0).fillCircle(52, 20, 12);

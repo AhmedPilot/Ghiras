@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, PALETTE_ITEMS, levelForPoints, levelProgress, nextLevel, plotsForLevel } from "@/config/garden";
-import { chooseProject, claimWell, giveBasket, givingOf, growthOf, grownCount, harvest, isNight, itemDef, moveItem, openPlots, placeItem, rain, removeItem, seasonFor, unlockedItems } from "@/features/garden/gardenLogic";
+import { chooseProject, claimWell, collectEgg, farmOf, feedChickens, feedDog, giveBasket, patDog, givingOf, growthOf, grownCount, harvest, isNight, itemDef, moveItem, openPlots, placeItem, rain, removeItem, seasonFor, unlockedItems } from "@/features/garden/gardenLogic";
 import { createProfile } from "@/lib/profile";
 
 const kid = (points = 0) => ({ ...createProfile({ nickname: "علي", ageGroup: "buds", avatar: "sun" }), points });
@@ -168,5 +168,36 @@ describe("garden logic", () => {
     expect(seasonFor(new Date(2026, 0, 1), false)).toBe("summer");
     expect(isNight(new Date(2026, 0, 1, 21))).toBe(true);
     expect(isNight(new Date(2026, 0, 1, 12))).toBe(false);
+  });
+});
+
+describe("farm animals", () => {
+  it("feeds the dog once a day; a second try the same day changes nothing", () => {
+    const p = kid();
+    const a = feedDog(p, "2026-12-23");
+    expect(a.fed).toBe(true);
+    expect(farmOf(a.profile).dogFedDay).toBe("2026-12-23");
+    const b = feedDog(a.profile, "2026-12-23");
+    expect(b.fed).toBe(false);
+    expect(b.profile).toBe(a.profile);
+    expect(feedDog(a.profile, "2026-12-24").fed).toBe(true);
+    expect(farmOf(patDog(patDog(p))).dogPats).toBe(2);
+  });
+
+  it("chickens give one egg a day after their grain; the egg goes to the basket of good", () => {
+    const p = kid();
+    expect(collectEgg(p).collected).toBe(false);
+    const fed = feedChickens(p, "2026-12-23").profile;
+    expect(farmOf(fed).eggReady).toBe(true);
+    expect(feedChickens(fed, "2026-12-23").fed).toBe(false);
+    const got = collectEgg(fed);
+    expect(got.collected).toBe(true);
+    expect(givingOf(got.profile).basket.egg).toBe(1);
+    expect(farmOf(got.profile).eggReady).toBe(false);
+    expect(collectEgg(got.profile).collected).toBe(false);
+    // Giving it counts like fruit: one giving point, never learning points.
+    const given = giveBasket(got.profile, "neighbors");
+    expect(given.given).toBe(1);
+    expect(given.profile.points).toBe(p.points);
   });
 });

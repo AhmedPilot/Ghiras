@@ -17,7 +17,7 @@
   "Religious lines (religious=true) are recorded only after the content is reviewed (reviewStatus verified)."
  ],
  "recorded": 0,
- "total": 241,
+ "total": 249,
  "lines": [
   {
    "id": "quran-journey-intro",
@@ -67,7 +67,7 @@
    "id": "good-deeds-runner-intro",
    "game": "good-deeds-runner",
    "priority": "instruction",
-   "text": "اسحب يمينًا ويسارًا لتغيّر الطريق، وإلى أعلى لتقفز، وإلى أسفل لتنزلق. اضغط على الشيء المضيء لتساعد.",
+   "text": "اسحب يمينًا ويسارًا لتغيّر الطريق، وإلى أعلى لتقفز، وإلى أسفل لتنزلق. اسحب الأشياء إلى مكانها، أو اضغط على الشيء المضيء لتساعد، واجمع قلوب الخير.",
    "source": "ui",
    "religious": false,
    "tts": "allowed_fallback",
@@ -1629,7 +1629,51 @@
    "id": "run-hint",
    "game": "good-deeds-runner",
    "priority": "task",
-   "text": "اضغط على الشيء المضيء لتساعد",
+   "text": "اسحب الشيء المضيء أو اضغط عليه لتساعد",
+   "source": "ui",
+   "religious": false,
+   "tts": "allowed_fallback",
+   "status": "needs_recording",
+   "note": ""
+  },
+  {
+   "id": "run-cleared",
+   "game": "good-deeds-runner",
+   "priority": "praise",
+   "text": "أحسنت! أبعدت الأذى عن الطريق",
+   "source": "ui",
+   "religious": false,
+   "tts": "not_allowed",
+   "status": "needs_recording",
+   "note": "a box dragged off the road"
+  },
+  {
+   "id": "run-drag-offRoad",
+   "game": "good-deeds-runner",
+   "priority": "task",
+   "text": "اسحبه إلى خارج الطريق",
+   "source": "ui",
+   "religious": false,
+   "tts": "allowed_fallback",
+   "status": "needs_recording",
+   "note": ""
+  },
+  {
+   "id": "run-drag-player",
+   "game": "good-deeds-runner",
+   "priority": "task",
+   "text": "اسحب الحقيبة إليك",
+   "source": "ui",
+   "religious": false,
+   "tts": "allowed_fallback",
+   "status": "needs_recording",
+   "note": ""
+  },
+  {
+   "id": "run-drag-near",
+   "game": "good-deeds-runner",
+   "priority": "task",
+   "text": "اسحبه إلى المكان المضيء",
    "source": "ui",
    "religious": false,
    "tts": "allowed_fallback",
@@ -2074,7 +2118,18 @@
    "religious": true,
    "tts": "allowed_fallback",
    "status": "needs_recording",
-   "note": "order of the day correction (also said after أحسنت!)"
+   "note": "order of the day correction"
+  },
+  {
+   "id": "sky-yes-next-fajr",
+   "game": "prayer-sky",
+   "priority": "praise",
+   "text": "أحسنت! بعد صلاة الفجر تأتي صلاة الظهر",
+   "source": "content",
+   "religious": true,
+   "tts": "not_allowed",
+   "status": "needs_recording",
+   "note": "order of the day praise"
   },
   {
    "id": "sky-q-count-dhuhr",
@@ -2118,7 +2173,18 @@
    "religious": true,
    "tts": "allowed_fallback",
    "status": "needs_recording",
-   "note": "order of the day correction (also said after أحسنت!)"
+   "note": "order of the day correction"
+  },
+  {
+   "id": "sky-yes-next-dhuhr",
+   "game": "prayer-sky",
+   "priority": "praise",
+   "text": "أحسنت! بعد صلاة الظهر تأتي صلاة العصر",
+   "source": "content",
+   "religious": true,
+   "tts": "not_allowed",
+   "status": "needs_recording",
+   "note": "order of the day praise"
   },
   {
    "id": "sky-q-count-asr",
@@ -2162,7 +2228,18 @@
    "religious": true,
    "tts": "allowed_fallback",
    "status": "needs_recording",
-   "note": "order of the day correction (also said after أحسنت!)"
+   "note": "order of the day correction"
+  },
+  {
+   "id": "sky-yes-next-asr",
+   "game": "prayer-sky",
+   "priority": "praise",
+   "text": "أحسنت! بعد صلاة العصر تأتي صلاة المغرب",
+   "source": "content",
+   "religious": true,
+   "tts": "not_allowed",
+   "status": "needs_recording",
+   "note": "order of the day praise"
   },
   {
    "id": "sky-q-count-maghrib",
@@ -2206,7 +2283,18 @@
    "religious": true,
    "tts": "allowed_fallback",
    "status": "needs_recording",
-   "note": "order of the day correction (also said after أحسنت!)"
+   "note": "order of the day correction"
+  },
+  {
+   "id": "sky-yes-next-maghrib",
+   "game": "prayer-sky",
+   "priority": "praise",
+   "text": "أحسنت! بعد صلاة المغرب تأتي صلاة العشاء",
+   "source": "content",
+   "religious": true,
+   "tts": "not_allowed",
+   "status": "needs_recording",
+   "note": "order of the day praise"
   },
   {
    "id": "sky-q-count-isha",

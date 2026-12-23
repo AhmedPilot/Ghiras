@@ -18,7 +18,7 @@ Read this first, then [PROJECT_STATUS.md](PROJECT_STATUS.md) for what is done an
 ## Movement games (مدينة الألعاب) — product principles
 
 These hold for the five Phaser games in `src/features/adventures/` and any future game:
-- Audio-first for children who cannot read: every instruction is spoken and captioned; one voice at a time, priority adhan > instruction > task > resume > praise > environment; no background music.
+- Audio-first for children who cannot read: every instruction is spoken and captioned; one voice at a time, priority adhan > instruction > task > resume > praise > environment. No background music, with one owner-approved exception (2026-12-23): سباق الأخلاق plays a quiet synthesised daf rhythm (percussion only, no melodic instruments) while running, ducks under speech, and has its own off button.
 - Never synthesise the Adhan or Quran. The Adhan plays only from a verified licensed recording (none exists yet). Device TTS is only a fallback for instruction/task/resume lines.
 - Kindness over speed: no lives, no game over, no punishing timers, no harmful obstacles; wrong answers get a gentle correction.
 - Idle hints at 5 s (visual), 10 s (spoken), 15 s (demonstration). Success after a demonstration counts as assisted, never independent.

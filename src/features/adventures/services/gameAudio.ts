@@ -49,6 +49,8 @@ class GameAudioService {
   private waterNode: { stop: () => void } | null = null;
   private hidden = false;
   private token = 0;
+  private music: { timer: number; gain: GainNode; next: number; step: number; bar: number } | null = null;
+  private noise: AudioBuffer | null = null;
 
   constructor() {
     this.queue = new AudioQueue({
@@ -234,7 +236,105 @@ class GameAudioService {
     this.waterNode = null;
   }
 
+  /**
+   * A quiet, lively daf rhythm (frame drum and its jingles, no melodic instruments), synthesised
+   * on the fly: nothing to download. It ducks under every spoken line. Only سباق الأخلاق uses it.
+   */
+  startMusic() {
+    if (!this.ctx || this.music || this.hidden) return;
+    const ctx = this.ctx;
+    if (!this.noise) {
+      this.noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
+      const d = this.noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const gain = ctx.createGain();
+    gain.gain.value = 0.5;
+    gain.connect(ctx.destination);
+    const m = { timer: 0, gain, next: ctx.currentTime + 0.1, step: 0, bar: 0 };
+    // Maqsum-like 8-step bar (D = dum, T = tak); every fourth bar ends in a little roll.
+    const BAR = "DT.TD.T.";
+    const ROLL = "DT.TD.TT";
+    const STEP = 60 / 132 / 2;
+    m.timer = window.setInterval(() => {
+      if (!this.ctx) return;
+      // Duck while a line is spoken, so the voice is always clear.
+      gain.gain.setTargetAtTime(this.queue.playing ? 0.15 : 0.5, this.ctx.currentTime, 0.08);
+      while (m.next < this.ctx.currentTime + 0.15) {
+        const hit = (m.bar % 4 === 3 ? ROLL : BAR)[m.step];
+        if (hit === "D") this.dum(m.next, gain);
+        if (hit === "T") this.tak(m.next, gain, m.step % 2 === 1);
+        m.next += STEP;
+        m.step = (m.step + 1) % 8;
+        if (m.step === 0) m.bar++;
+      }
+    }, 25);
+    this.music = m;
+  }
+
+  stopMusic() {
+    if (!this.music) return;
+    window.clearInterval(this.music.timer);
+    const g = this.music.gain;
+    try {
+      g.gain.setTargetAtTime(0, this.ctx?.currentTime ?? 0, 0.05);
+      window.setTimeout(() => g.disconnect(), 400);
+    } catch {
+      /* already gone */
+    }
+    this.music = null;
+  }
+
+  get musicPlaying() {
+    return !!this.music;
+  }
+
+  private dum(t: number, out: AudioNode) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(120, t);
+    o.frequency.exponentialRampToValueAtTime(58, t + 0.2);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.32, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + 0.4);
+  }
+
+  private tak(t: number, out: AudioNode, soft: boolean) {
+    const ctx = this.ctx!;
+    // The skin's slap...
+    const src = ctx.createBufferSource();
+    src.buffer = this.noise;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 2200;
+    bp.Q.value = 1.2;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(soft ? 0.09 : 0.16, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    src.connect(bp).connect(g).connect(out);
+    src.start(t);
+    src.stop(t + 0.08);
+    // ...and the frame's jingles.
+    const j = ctx.createBufferSource();
+    j.buffer = this.noise;
+    const hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 7000;
+    const jg = ctx.createGain();
+    jg.gain.setValueAtTime(soft ? 0.025 : 0.045, t);
+    jg.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    j.connect(hp).connect(jg).connect(out);
+    j.start(t, 0.1);
+    j.stop(t + 0.2);
+  }
+
   pauseAll() {
+    this.stopMusic();
     this.queue.stopAll();
     this.stopWater();
     this.el?.pause();

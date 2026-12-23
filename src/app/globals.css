@@ -41,9 +41,25 @@
   --animate-rain-fall: rain-fall 1.4s linear infinite both;
   --animate-grow-pop: grow-pop 0.6s ease-out 1.6s both;
   --animate-toast-in: toast-in 0.25s ease-out both;
+  --animate-wag: wag 0.35s ease-in-out infinite alternate;
+  --animate-hop: hop 0.5s ease-out 3;
 }
 
 /* Watering: rain falls from a cloud over the whole garden. */
+/* Tilled soil for the farm plots */
+.soil-bed {
+  background-color: #9a6b45;
+  background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.1) 0 3px, transparent 3px 10px);
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 2px 0 rgb(255 255 255 / 0.12);
+}
+@keyframes wag {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(22deg); }
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
 @keyframes rain-drop {
   0% { top: 4%; opacity: 0; }
   12% { opacity: 1; }

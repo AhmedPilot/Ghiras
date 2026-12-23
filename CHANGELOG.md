@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 ### Changed
+- حديقتي is now a farm (owner request, «زي المزرعة السعيدة»): a farmyard with a wooden fence and gate, a path to a little farm house where Nabta waits, بندق the dog with his kennel and bowl, a chicken coop, and tilled beds inside a fenced field. The child can play with بندق, give him breakfast once a day, and feed the hens, who leave one egg a day to collect into the basket of good (given like fruit, one giving point). Animals never go hungry, sad or sick. Saved in `garden.farm` (backups too).
+- سباق الأخلاق, more lively (owner request): faster runs, drag and drop (carry the branch off the road, the can to the bin, water to the cat, books to the friend, the lost bag to yourself; drag boxes off the road), hearts to collect, and a quiet synthesised daf rhythm (percussion only, ducks under speech) with its own off button. Tapping still works for every kindness.
 - سباق الأخلاق → «حيّ الخير»: a neighbourhood that grows with every kindness (three build steps per kindness, saved per child), friends who run along and cheer, a flower for every finished run, and a choose-the-kind-way moment in levels 2–3 with a gentle correction.
 - رحلة الصلوات الخمس → a day journey with the album «سمائي»: constellations per prayer that brighten with learning, lanterns that light up, and 8 new stages (islands quiz, order of the day, the whole day from Fajr to Isha ending with a crescent).
 - Profiles can choose two new portrait avatars, a boy and a girl (owner-provided art). The chosen portrait shows in the header, dashboard and game screens, and becomes the walking child's face in متاهة المسجد and سباق الأخلاق (never on the wudu figure).

@@ -334,6 +334,9 @@ type RN = {
   choice: { options: { right: boolean; x: number; y: number }[]; focus: number } | null;
   chosen: boolean;
   friends: string[];
+  items: { key: string; x: number; y: number }[];
+  boxes: { key: string; x: number; y: number }[];
+  hearts: number;
 };
 
 test.describe("سباق الأخلاق", () => {
@@ -390,6 +393,56 @@ test.describe("سباق الأخلاق", () => {
     );
     await expectStageDone(page);
     await expect(page.getByTestId("adv-reward")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("drag and drop: carries the branch off the road, the daf rhythm can be switched off", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await startAsGuest(page);
+    await startFirstTime(page, "good-deeds-runner");
+    await expect(page.getByTestId("adv-music")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("adv-music").click();
+    await expect(page.getByTestId("adv-music")).toHaveAttribute("aria-pressed", "false");
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .waitingAt !== null,
+      null,
+      { timeout: 30_000 },
+    );
+    const s = (await state<RN>(page))!;
+    const item = s.items[0];
+    const from = await canvasPoint(page, item.x, item.y);
+    // A drop on the road is not enough: a gentle hint, nothing helped yet.
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    const mid = await canvasPoint(page, 480, item.y - 40);
+    await page.mouse.move(mid.x, mid.y, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    expect((await state<RN>(page))!.helped).toEqual([]);
+    const again = (await state<RN>(page))!.items[0];
+    const a = await canvasPoint(page, again.x, again.y);
+    const off = await canvasPoint(page, 110, again.y);
+    await page.mouse.move(a.x, a.y);
+    await page.mouse.down();
+    await page.mouse.move(off.x, off.y, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .helped.length === 1,
+    );
+    await page.waitForFunction(
+      () =>
+        (window as unknown as { __adventure: { state: () => RN } }).__adventure.state()
+          .finished,
+      null,
+      { timeout: 40_000 },
+    );
+    await expectStageDone(page);
     expect(errors).toEqual([]);
   });
 

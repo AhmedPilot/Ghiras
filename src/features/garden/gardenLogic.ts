@@ -1,6 +1,6 @@
 import { GARDEN_ITEMS, GARDEN_SLOTS, GOOD_PROJECTS, ITEM_ALIASES, PALETTE_ITEMS, isPlant, levelForPoints, plotsForLevel, type GardenItemDef } from "@/config/garden";
 import { uid } from "@/lib/id";
-import type { GivingState, PlacedItem, Profile } from "@/lib/types";
+import type { FarmState, GivingState, PlacedItem, Profile } from "@/lib/types";
 
 const MIN = 60_000;
 
@@ -187,4 +187,40 @@ export function seasonFor(date: Date, hemisphereNorth = true): "spring" | "summe
 export function isNight(date: Date) {
   const h = date.getHours();
   return h < 6 || h >= 19;
+}
+
+// ---------- The farm's animals ----------
+
+export const farmOf = (profile: Profile): FarmState => profile.garden.farm ?? {};
+const withFarm = (profile: Profile, farm: FarmState): Profile => ({ ...profile, garden: { ...profile.garden, farm } });
+
+/** Breakfast for the dog, once a day. A second try that day changes nothing (the dog is already full). */
+export function feedDog(profile: Profile, day: string): { profile: Profile; fed: boolean } {
+  const farm = farmOf(profile);
+  if (farm.dogFedDay === day) return { profile, fed: false };
+  return { profile: withFarm(profile, { ...farm, dogFedDay: day }), fed: true };
+}
+
+export function patDog(profile: Profile): Profile {
+  const farm = farmOf(profile);
+  return withFarm(profile, { ...farm, dogPats: (farm.dogPats ?? 0) + 1 });
+}
+
+/** Grain for the chickens, once a day: they thank the child with one egg in the coop. */
+export function feedChickens(profile: Profile, day: string): { profile: Profile; fed: boolean } {
+  const farm = farmOf(profile);
+  if (farm.chickensFedDay === day) return { profile, fed: false };
+  return { profile: withFarm(profile, { ...farm, chickensFedDay: day, eggReady: true }), fed: true };
+}
+
+/** The egg goes into the basket of good, to be given like fruit (one giving point). */
+export function collectEgg(profile: Profile): { profile: Profile; collected: boolean } {
+  const farm = farmOf(profile);
+  if (!farm.eggReady) return { profile, collected: false };
+  const giving = givingOf(profile);
+  const basket = { ...giving.basket, egg: (giving.basket.egg ?? 0) + 1 };
+  return {
+    profile: { ...profile, garden: { ...profile.garden, farm: { ...farm, eggReady: false }, giving: { ...giving, basket } } },
+    collected: true,
+  };
 }

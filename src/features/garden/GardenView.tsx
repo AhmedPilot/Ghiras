@@ -1,8 +1,7 @@
 "use client";
-import { BookOpen, CheckCircle2, Clock, CloudRain, Droplets, Gift, Hand, Info, Lock, Move, ShoppingBasket, Trash2, X } from "lucide-react";
+import { Bone, BookOpen, CheckCircle2, Clock, CloudRain, Droplets, Egg, Gift, Hand, Heart, Info, Lock, Move, ShoppingBasket, Trash2, Wheat, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Bird, Butterfly, Cloud } from "@/components/illustrations/Nature";
 import { GrowthStage } from "@/components/illustrations/GrowthStage";
 import { Nabta } from "@/components/illustrations/Nabta";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -15,8 +14,9 @@ import { todayKey } from "@/lib/dates";
 import { playTone } from "@/lib/sound";
 import type { GardenState, PlacedItem } from "@/lib/types";
 import { useActiveProfile, useApp } from "@/store/app";
+import { FarmYard, type FarmBubble, type FarmSpot } from "./FarmYard";
 import { GardenItemArt } from "./GardenItemArt";
-import { chooseProject, claimWell, giveBasket, givingOf, growthOf, harvest, isNight, itemDef, moveItem, placeItem, rain, removeItem, seasonFor, type GiveWay, type PlantState } from "./gardenLogic";
+import { chooseProject, claimWell, collectEgg, farmOf, feedChickens, feedDog, giveBasket, patDog, givingOf, growthOf, harvest, isNight, itemDef, moveItem, placeItem, rain, removeItem, seasonFor, type GiveWay, type PlantState } from "./gardenLogic";
 
 type Selection = { type: "palette"; itemId: string } | { type: "placed"; uid: string; moving?: boolean } | null;
 type Toast = { id: number; tone: "good" | "info" | "warn"; text: string; extra?: string };
@@ -51,7 +51,16 @@ function clock(ms: number) {
 }
 
 /** Small drawings of finished projects of good, placed beside the garden. No people are drawn. */
-function ProjectArt({ id, x }: { id: string; x: number }) {
+/** A finished project of good, standing on the hill behind the yard at (x, y). */
+function ProjectArt({ id, x, y }: { id: string; x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(0.7) translate(-100 -150)`} data-project={id}>
+      <ProjectShape id={id} x={100} />
+    </g>
+  );
+}
+
+function ProjectShape({ id, x }: { id: string; x: number }) {
   switch (id) {
     case "water-cooler":
       return (
@@ -109,6 +118,8 @@ export function GardenView() {
   const [toast, setToast] = useState<Toast | null>(null);
   const [raining, setRaining] = useState(0);
   const [nowMs, setNowMs] = useState<number | null>(null);
+  const [bubble, setBubble] = useState<FarmBubble>(null);
+  const [eating, setEating] = useState(false);
   const toastSeq = useRef(0);
   const prevStates = useRef<Map<string, PlantState> | null>(null);
   const wellChecked = useRef<string | null>(null);
@@ -130,6 +141,19 @@ export function GardenView() {
   }, [toast]);
 
   useEffect(() => {
+    if (!bubble) return;
+    const id = bubble.id;
+    const timer = window.setTimeout(() => setBubble((cur) => (cur?.id === id ? null : cur)), 3000);
+    return () => window.clearTimeout(timer);
+  }, [bubble]);
+
+  useEffect(() => {
+    if (!eating) return;
+    const timer = window.setTimeout(() => setEating(false), 3500);
+    return () => window.clearTimeout(timer);
+  }, [eating]);
+
+  useEffect(() => {
     if (!raining) return;
     const timer = window.setTimeout(() => setRaining(0), 2600);
     return () => window.clearTimeout(timer);
@@ -144,6 +168,8 @@ export function GardenView() {
   const open = plotsForLevel(level.level);
   const g: GardenState = profile?.garden ?? { placed: [], water: 0, wateredAt: {}, timeOfDay: "auto", season: "auto" };
   const giving = profile ? givingOf(profile) : null;
+  const farm = profile ? farmOf(profile) : null;
+  const today = nowMs === null ? null : todayKey(new Date(nowMs));
   const nowDate = nowMs === null ? null : new Date(nowMs);
   const night = g.timeOfDay === "night" || (g.timeOfDay === "auto" && nowDate !== null && isNight(nowDate));
   const season = g.season === "auto" ? seasonFor(nowDate ?? new Date(2026, 3, 1)) : g.season;
@@ -292,8 +318,42 @@ export function GardenView() {
   }
 
   const lines = t.home.mascot;
-  function talk() {
-    say("info", lines[toastSeq.current % lines.length]);
+  const tell = (spot: FarmSpot, tone: Toast["tone"], text: string, extra?: string) => {
+    setBubble({ spot, text, id: toastSeq.current + 1 });
+    say(tone, text, extra);
+  };
+
+  /** The farm's animals and house. Care is a happy daily extra: nothing is ever hungry, sad or lost. */
+  async function onFarm(spot: FarmSpot) {
+    if (!profile) return;
+    const day = todayKey(new Date());
+    if (spot === "house") {
+      playTone("tap", sound);
+      return tell("house", "info", lines[toastSeq.current % lines.length]);
+    }
+    if (spot === "dog") {
+      await update(profile.id, (p) => patDog(p));
+      playTone("tap", sound);
+      if (night) return tell("dog", "info", t.garden.farm.dogSleeping);
+      const pats = t.garden.farm.dogPats;
+      return tell("dog", "good", pats[(farm?.dogPats ?? 0) % pats.length]);
+    }
+    if (spot === "bowl") {
+      if (!feedDog(profile, day).fed) return tell("dog", "info", t.garden.farm.dogFull);
+      await update(profile.id, (p) => feedDog(p, day).profile);
+      setEating(true);
+      playTone("success", sound);
+      return tell("dog", "good", t.garden.farm.dogFed);
+    }
+    if (farm?.eggReady) {
+      await update(profile.id, (p) => collectEgg(p).profile);
+      playTone("success", sound);
+      return tell("coop", "good", t.garden.farm.eggCollected);
+    }
+    if (!feedChickens(profile, day).fed) return tell("coop", "info", t.garden.farm.chickensFull);
+    await update(profile.id, (p) => feedChickens(p, day).profile);
+    playTone("success", sound);
+    tell("coop", "good", t.garden.farm.chickensFed);
   }
   const howIcons = [BookOpen, CloudRain, Clock, Gift];
   const refs = selectedDef?.quranRefs?.filter((r) => quranIndex.some((q) => q.number === r.surah && q.available)) ?? [];
@@ -340,47 +400,42 @@ export function GardenView() {
           <h2 id="garden-stage" className="sr-only">
             {t.garden.title}
           </h2>
-          {/* Sky, the learning tree and the finished projects of good */}
-          <div className={`relative h-56 sm:h-64 ${night ? "bg-gradient-to-b from-[#1D2B5A] to-[#4B5FA8]" : season === "autumn" ? "bg-gradient-to-b from-[#FFD9B0] to-[#FFF1DC]" : season === "winter" ? "bg-gradient-to-b from-[#CFE8F7] to-[#F2FAFF]" : "bg-gradient-to-b from-[#9EDBFA] to-[#E5F5FF]"}`}>
-            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
-              {night ? (
-                <>
-                  {[[40, 30], [120, 60], [200, 20], [280, 50], [350, 30], [90, 110]].map(([x, y], i) => (
-                    <circle key={i} cx={x} cy={y} r="2" fill="#FFF8D6" className="animate-twinkle" style={{ animationDelay: `${i * 0.4}s` }} />
-                  ))}
-                  <path d="M340 30 a 16 16 0 1 0 14 24 a 12 12 0 1 1 -14 -24 Z" fill="#FFF3C4" />
-                </>
-              ) : (
-                <>
-                  <circle cx="350" cy="40" r="22" fill="#FFD166" />
-                  <g className="animate-drift" style={{ animationDuration: "80s" }}>
-                    <Cloud x={0} y={30} scale={0.5} />
-                  </g>
-                  {([[70, 70, "#A78BFA"], [300, 95, "#74C9F4"], [250, 55, "#FF9F68"]] as const).slice(0, Math.min(3, bloomed)).map(([x, y, c], i) => (
-                    <g key={i} className="animate-bob" style={{ animationDelay: `${i * 0.7}s` }}>
-                      <Butterfly x={x} y={y} color={c} scale={0.7} />
-                    </g>
-                  ))}
-                  {[[150, 40], [220, 70]].slice(0, Math.min(2, trees)).map(([x, y], i) => (
-                    <Bird key={i} x={x} y={y} scale={0.6} />
-                  ))}
-                </>
-              )}
-              <path d={`M0 170 C 100 150, 300 190, 400 160 L400 200 L0 200 Z`} fill={groundA} />
-              {(giving?.built ?? []).map((id, i) => (
-                <ProjectArt key={id} id={id} x={[300, 345, 255, 385][i] ?? 300} />
-              ))}
-            </svg>
-            <button type="button" onClick={talk} className="absolute bottom-2 start-3 z-10 h-24 w-24 rounded-full sm:h-28 sm:w-28" aria-label={t.garden.talkToNabta}>
-              <Nabta mood={night ? "sleeping" : "happy"} className="h-full w-full" />
-            </button>
-            <div className="absolute inset-x-0 bottom-0 flex justify-center">
-              <GrowthStage level={level.level} className="h-48 w-48 sm:h-56 sm:w-56" label={`${level.name} — ${t.garden.levelOf(level.level)}`} />
-            </div>
+          {/* The farmyard: house, path, gate, بندق the dog, the hens, the learning tree and the projects of good */}
+          <FarmYard
+            night={night}
+            ground={[groundA, groundB]}
+            level={level.level}
+            levelLabel={`${level.name} — ${t.garden.levelOf(level.level)}`}
+            bloomed={bloomed}
+            trees={trees}
+            dogFedToday={!!farm && today !== null && farm.dogFedDay === today}
+            chickensFedToday={!!farm && today !== null && farm.chickensFedDay === today}
+            eggReady={!!farm?.eggReady}
+            eating={eating}
+            bubble={bubble}
+            labels={{ dog: t.garden.farm.dogLabel, bowl: t.garden.farm.bowlLabel, coop: t.garden.farm.coopLabel, egg: t.garden.farm.eggLabel, house: t.garden.farm.houseLabel }}
+            projects={(giving?.built ?? []).map((id, i) => (
+              <ProjectArt key={id} id={id} x={[150, 112, 238, 192][i] ?? 150} y={[112, 116, 112, 104][i] ?? 112} />
+            ))}
+            onSpot={(spot) => void onFarm(spot)}
+          />
+          <div className="flex flex-wrap justify-center gap-2 bg-[#C8925A]/25 px-2 py-2" role="group" aria-label={t.garden.farm.title}>
+            <Button size="sm" variant="secondary" onClick={() => void onFarm("bowl")} data-testid="feed-dog">
+              <Bone className="h-5 w-5" aria-hidden />
+              {t.garden.farm.feedDog}
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => void onFarm("dog")} data-testid="play-dog">
+              <Heart className="h-5 w-5" aria-hidden />
+              {t.garden.farm.playDog}
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => void onFarm("coop")} data-testid="feed-chickens">
+              {farm?.eggReady ? <Egg className="h-5 w-5" aria-hidden /> : <Wheat className="h-5 w-5" aria-hidden />}
+              {farm?.eggReady ? t.garden.farm.collectEgg : t.garden.farm.feedChickens}
+            </Button>
           </div>
 
-          {/* Plots */}
-          <div className="p-3 sm:p-4" style={{ background: `linear-gradient(${groundA}, ${groundB})` }}>
+          {/* Plots: tilled beds inside the wooden fence of the field */}
+          <div className="border-x-[10px] border-b-[10px] border-[#C8925A] p-3 sm:p-4" style={{ background: `linear-gradient(${groundA}, ${groundB})` }}>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white/85 p-2 ps-3">
               <div className="text-sm font-extrabold">
                 <p className="flex items-center gap-1" data-testid="water-count">
@@ -424,7 +479,7 @@ export function GardenView() {
                       aria-label={label}
                       aria-pressed={isSel}
                       className={`relative aspect-square min-h-12 overflow-hidden rounded-2xl transition ${
-                        isSel ? "bg-sun/70 ring-4 ring-sun" : gr?.state === "fruit" ? "bg-white/40 ring-4 ring-sun animate-pulse" : target ? "bg-white/40 ring-2 ring-dashed ring-white" : locked ? "bg-black/15" : placed ? "bg-white/10" : "bg-black/5 hover:bg-white/25"
+                        isSel ? "bg-sun/70 ring-4 ring-sun" : gr?.state === "fruit" ? "soil-bed ring-4 ring-sun animate-pulse" : target ? "soil-bed ring-4 ring-white" : locked ? "bg-black/15" : "soil-bed hover:brightness-110"
                       }`}
                     >
                       {def && placed && gr ? <GardenItemArt def={def} stage={gr.stage} fruit={gr.state === "fruit"} className="h-full w-full" /> : null}

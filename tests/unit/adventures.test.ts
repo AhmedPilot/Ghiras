@@ -73,6 +73,7 @@ import { makeRng } from "@/features/adventures/logic/rng";
 import {
   LANES,
   buildRunnerStage,
+  dropOk,
   segmentPassable,
   speedAt,
   validateRunnerStage,
@@ -822,5 +823,29 @@ describe("رحلة اليوم وسمائي", () => {
     expect(skyAlbum(prayers, [...all, "d-day"]).crescent).toBe(true);
     expect(albumSparkles(4)).toBe(8);
     expect(albumSparkles(1000)).toBe(60);
+  });
+});
+
+describe("سباق الأخلاق: hearts and drag and drop", () => {
+  it("hearts never share a lane with a nearby obstacle and keep away from kindness scenes (1000 stages)", () => {
+    for (let i = 0; i < 1000; i++) {
+      const s = buildRunnerStage("x", i % 3, `h-${i}`);
+      for (const h of s.hearts) {
+        expect(s.interactions.every((it) => Math.abs(it.at - h.at) >= 200)).toBe(true);
+        for (const seg of s.segments)
+          if (Math.abs(seg.at - h.at) < 90) expect(seg.obstacles.some((o) => o.lane === h.lane)).toBe(false);
+      }
+    }
+    expect(buildRunnerStage("water-cat", 0).hearts.length).toBeGreaterThan(3);
+  });
+
+  it("checks drops: off the road, near the helper, or on the player", () => {
+    const scene = { x: 480, y: 500 };
+    const player = { x: 480, y: 520 };
+    expect(dropOk({ kind: "offRoad" }, { x: 150, y: 300 }, scene, player)).toBe(true);
+    expect(dropOk({ kind: "offRoad" }, { x: 480, y: 300 }, scene, player)).toBe(false);
+    expect(dropOk({ kind: "near", dx: 110, dy: -10, r: 80 }, { x: 600, y: 480 }, scene, player)).toBe(true);
+    expect(dropOk({ kind: "near", dx: 110, dy: -10, r: 80 }, { x: 380, y: 480 }, scene, player)).toBe(false);
+    expect(dropOk({ kind: "player", r: 90 }, { x: 470, y: 540 }, scene, player)).toBe(true);
   });
 });

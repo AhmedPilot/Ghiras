@@ -25,12 +25,15 @@ export type RunnerStage = {
   speed: number;
   segments: Segment[];
   interactions: Interaction[];
+  /** قلوب الخير to run through: game score only, never on an obstacle's lane nearby. */
+  hearts: { at: number; lane: number }[];
 };
 
+/** Brisker since 2026-12-23 (owner request); the world still stops calmly at every kindness. */
 const LEVEL = [
-  { length: 1400, speed: 150, gap: 380, parts: 1, density: 0 },
-  { length: 2000, speed: 175, gap: 320, parts: 2, density: 1 },
-  { length: 2600, speed: 200, gap: 280, parts: 3, density: 2 },
+  { length: 2000, speed: 230, gap: 380, parts: 1, density: 0 },
+  { length: 2800, speed: 260, gap: 330, parts: 2, density: 1 },
+  { length: 3600, speed: 290, gap: 290, parts: 3, density: 2 },
 ];
 
 export function buildRunnerStage(
@@ -65,6 +68,19 @@ export function buildRunnerStage(
       obstacles: lanes.map((lane) => ({ lane, kind: rng.pick(kinds) })),
     });
   }
+  // Hearts in short trails on a lane that is free around them.
+  const hearts: { at: number; lane: number }[] = [];
+  for (let at = 320; at < cfg.length - 120; at += 150) {
+    if (interactions.some((i) => Math.abs(i.at - at) < 200)) continue;
+    const blocked = new Set(
+      segments
+        .filter((seg) => Math.abs(seg.at - at) < 90)
+        .flatMap((seg) => seg.obstacles.map((o) => o.lane)),
+    );
+    const free = [0, 1, 2].filter((l) => !blocked.has(l));
+    if (!free.length || rng.next() < 0.25) continue;
+    hearts.push({ at, lane: rng.pick(free) });
+  }
   return {
     id: `${activityId}-${level + 1}`,
     activityId,
@@ -73,6 +89,7 @@ export function buildRunnerStage(
     speed: cfg.speed,
     segments,
     interactions,
+    hearts,
   };
 }
 
@@ -112,4 +129,18 @@ export function speedAt(
 }
 
 /** Runner score: kindness counts far more than distance. */
-export const RUNNER_SCORE = { kindness: 10, stage: 100 } as const;
+export const RUNNER_SCORE = { kindness: 10, stage: 100, heart: 2, cleared: 5 } as const;
+
+/** Where a dragged kindness item must be dropped, relative to its scene (or anywhere off the road). */
+export type DropTarget = { kind: "offRoad" } | { kind: "near"; dx: number; dy: number; r: number } | { kind: "player"; r: number };
+export const ROAD = { left: 225, right: 735 } as const;
+export function dropOk(
+  t: DropTarget,
+  drop: { x: number; y: number },
+  scene: { x: number; y: number },
+  player: { x: number; y: number },
+): boolean {
+  if (t.kind === "offRoad") return drop.x < ROAD.left || drop.x > ROAD.right;
+  if (t.kind === "player") return Math.hypot(drop.x - player.x, drop.y - player.y) <= t.r;
+  return Math.hypot(drop.x - (scene.x + t.dx), drop.y - (scene.y + t.dy)) <= t.r;
+}

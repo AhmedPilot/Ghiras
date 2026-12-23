@@ -5,7 +5,9 @@ import {
   LANES,
   RUNNER_SCORE,
   buildRunnerStage,
+  dropOk,
   speedAt,
+  type DropTarget,
   type Interaction,
   type RunnerStage,
 } from "../logic/runner";
@@ -36,6 +38,17 @@ const ICONS: Record<string, string> = {
   guard: "🤝",
   keep: "🎒",
 };
+type Entry = {
+  o: Phaser.GameObjects.Container;
+  at: number;
+  lane: number;
+  key?: string;
+  /** Kindness scenes: the item the child can drag to where it belongs. */
+  item?: Phaser.GameObjects.Image;
+  offset?: { x: number; y: number };
+  target?: DropTarget;
+  dragging?: boolean;
+};
 type ChoiceOption = GoodDeedsContent["activities"][number]["choice"]["options"][number];
 
 const LANE_X = [W / 2 - 170, W / 2, W / 2 + 170];
@@ -62,11 +75,12 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   private bumped = new Set<string>();
   private kid!: Phaser.GameObjects.Image;
   private shadow!: Phaser.GameObjects.Ellipse;
-  private objs: {
-    o: Phaser.GameObjects.Container;
+  private objs: Entry[] = [];
+  private hearts: {
+    img: Phaser.GameObjects.Image;
     at: number;
     lane: number;
-    key?: string;
+    taken: boolean;
   }[] = [];
   private guard?: { o: Phaser.GameObjects.Container; at: number; lane: number };
   private ground!: Phaser.GameObjects.TileSprite;
@@ -135,6 +149,12 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
           ])
           .setDepth(3);
         c.setData("kind", ob.kind);
+        // Boxes can be dragged off the road (drag and drop); ropes and puddles stay.
+        if (ob.kind === "box")
+          c.setSize(110, 100).setInteractive({
+            draggable: true,
+            useHandCursor: true,
+          });
         this.objs.push({
           o: c,
           at: seg.at,
@@ -144,13 +164,23 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
       }
     for (const it of this.stage.interactions) {
       if (this.helped.includes(ikey(it))) continue;
+      const sc = this.sceneFor(it);
       this.objs.push({
-        o: this.sceneFor(it),
+        o: sc.c,
         at: it.at,
         lane: it.lane,
         key: ikey(it),
+        item: sc.img,
+        offset: sc.offset,
+        target: sc.target,
       });
     }
+    for (const h of this.stage.hearts) {
+      if (h.at <= this.distance) continue;
+      const img = this.add.image(LANE_X[h.lane], -100, "heart").setDepth(3);
+      this.hearts.push({ img, at: h.at, lane: h.lane, taken: false });
+    }
+    this.enableDrag();
     if (this.carrying) this.spawnGuard(this.distance + 260);
 
     this.shadow = this.add
@@ -305,7 +335,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     this.focusChoice(right);
   }
 
-  /** The visible kindness scene for one interaction. */
+  /** The visible kindness scene for one interaction, plus the item the child can drag to help. */
   private sceneFor(it: Interaction) {
     const c = this.add.container(LANE_X[it.lane], -100).setDepth(3);
     const glow = this.add.image(0, 0, "glow").setScale(1.1);
@@ -318,39 +348,142 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     });
     c.add(glow);
     const parts: Phaser.GameObjects.GameObject[] = [];
+    let item: { key: string; x: number; y: number; scale: number };
+    let target: DropTarget;
     switch (this.act.item) {
       case "branch":
-        parts.push(this.add.image(0, 0, "branch"));
+        item = { key: "branch", x: 0, y: 0, scale: 1 };
+        target = { kind: "offRoad" };
         break;
       case "water":
         parts.push(
           this.add.image(-20, 0, "cat"),
           this.add.image(30, 22, "bowl").setScale(0.8),
         );
+        item = { key: "water", x: 84, y: -8, scale: 1 };
+        target = { kind: "near", dx: 10, dy: 12, r: 85 };
         break;
       case "books":
         parts.push(
           this.add.image(-30, -6, "kid").setScale(0.8).setTint(0xffe3b0),
-          this.add.image(26, 20, "books").setScale(0.8),
         );
+        item = { key: "books", x: 36, y: 20, scale: 0.8 };
+        target = { kind: "near", dx: -30, dy: -6, r: 80 };
         break;
-      case "can":
-        parts.push(
-          this.add.image(0, 10, "can"),
-          this.add
-            .image(LANE_X[it.lane] > W / 2 ? 110 : -110, -10, "bin")
-            .setScale(0.7),
-        );
+      case "can": {
+        const bx = LANE_X[it.lane] > W / 2 ? 110 : -110;
+        parts.push(this.add.image(bx, -10, "bin").setScale(0.7));
+        item = { key: "can", x: 0, y: 10, scale: 1 };
+        target = { kind: "near", dx: bx, dy: -10, r: 80 };
         break;
-      case "bag":
-        parts.push(this.add.image(0, 0, "bag"));
-        break;
+      }
+      default:
+        item = { key: "bag", x: 0, y: 0, scale: 1 };
+        target = { kind: "player", r: 110 };
     }
     c.add(parts);
     c.setData("interaction", it);
     c.setData("glow", glow);
     c.setSize(160, 120).setInteractive({ useHandCursor: true });
-    return c;
+    const img = this.add
+      .image(-200, -200, item.key)
+      .setScale(item.scale)
+      .setDepth(7);
+    img.setInteractive({
+      draggable: true,
+      useHandCursor: true,
+      hitArea: new Phaser.Geom.Rectangle(
+        -28,
+        -28,
+        img.width + 56,
+        img.height + 56,
+      ),
+      hitAreaCallback: Phaser.Geom.Rectangle.Contains,
+    });
+    return { c, img, offset: { x: item.x, y: item.y }, target };
+  }
+
+  /** Drag and drop: pick an item up and carry it where it belongs, or a box off the road. */
+  private enableDrag() {
+    const entryOf = (obj: Phaser.GameObjects.GameObject) =>
+      this.objs.find((o) => o.item === obj || o.o === obj);
+    this.input.on(
+      "dragstart",
+      (_p: Phaser.Input.Pointer, obj: Phaser.GameObjects.GameObject) => {
+        const e = entryOf(obj);
+        if (!e || this.finished || this.choice || !this.bridge.active()) return;
+        e.dragging = true;
+        (obj as Phaser.GameObjects.Image).setDepth(14);
+        this.interacted();
+        this.bridge.effect("pop");
+      },
+    );
+    this.input.on(
+      "drag",
+      (
+        _p: Phaser.Input.Pointer,
+        obj: Phaser.GameObjects.Image,
+        x: number,
+        y: number,
+      ) => {
+        if (entryOf(obj)?.dragging) obj.setPosition(x, y);
+      },
+    );
+    this.input.on(
+      "dragend",
+      (_p: Phaser.Input.Pointer, obj: Phaser.GameObjects.Image) => {
+        const e = entryOf(obj);
+        if (!e?.dragging) return;
+        e.dragging = false;
+        obj.setDepth(e.item === obj ? 7 : 3);
+        this.drop(e, obj);
+      },
+    );
+  }
+
+  private drop(e: Entry, obj: Phaser.GameObjects.Image) {
+    const at = { x: obj.x, y: obj.y };
+    if (!e.item) {
+      // A box carried off the road: the way is clear for everyone.
+      if (at.x < 225 || at.x > 735) {
+        this.bumped.add(e.key!);
+        this.objs = this.objs.filter((o) => o !== e);
+        this.score += RUNNER_SCORE.cleared;
+        this.bridge.effect("chime");
+        this.bridge.say("run-cleared", "أحسنت! أبعدت الأذى عن الطريق", PRIORITY.praise);
+        this.tweens.add({
+          targets: e.o,
+          alpha: 0,
+          scale: 0.5,
+          duration: 300,
+          onComplete: () => e.o.destroy(),
+        });
+        this.pushHud();
+      }
+      return;
+    }
+    const it = e.o.getData("interaction") as Interaction;
+    if (this.helped.includes(ikey(it))) return;
+    const ok = dropOk(e.target!, at, { x: e.o.x, y: e.o.y }, { x: this.kid.x, y: this.kid.y });
+    if (!ok) {
+      this.bridge.effect("soft");
+      this.bridge.say(
+        `run-drag-${e.target!.kind}`,
+        e.target!.kind === "offRoad"
+          ? "اسحبه إلى خارج الطريق"
+          : e.target!.kind === "player"
+            ? "اسحب الحقيبة إليك"
+            : "اسحبه إلى المكان المضيء",
+        PRIORITY.task,
+        "goal",
+      );
+      return;
+    }
+    if (hasChoice(this.level, it.part) && !this.chosen) {
+      this.openChoice(it);
+      return;
+    }
+    this.help(it);
   }
 
   private spawnGuard(at: number) {
@@ -499,6 +632,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
   private help(it: Interaction) {
     const k = ikey(it);
     const entry = this.objs.find((o) => o.key === k);
+    this.flyItem(entry);
     this.clearHint();
     this.waitingAt = null;
     this.bridge.cancelTopic("goal");
@@ -527,6 +661,29 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     }
     this.helped = [...this.helped, k];
     this.praise(entry?.o);
+  }
+
+  /** The helped item travels to where it belongs (the bin, the cat, the friend, off the road, or to the child). */
+  private flyItem(e?: Entry) {
+    const img = e?.item;
+    if (!e || !img) return;
+    e.item = undefined;
+    const t = e.target!;
+    const to =
+      t.kind === "offRoad"
+        ? { x: img.x < W / 2 ? 120 : W - 120, y: img.y }
+        : t.kind === "player"
+          ? { x: this.kid.x, y: this.kid.y }
+          : { x: e.o.x + t.dx, y: e.o.y + t.dy };
+    this.tweens.add({
+      targets: img,
+      x: to.x,
+      y: to.y,
+      scale: 0.4,
+      alpha: 0,
+      duration: 380,
+      onComplete: () => img.destroy(),
+    });
   }
 
   private returnBag() {
@@ -627,9 +784,32 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     this.distance = next;
     this.ground.tilePositionY = -this.distance;
 
+    for (const h of this.hearts) {
+      if (h.taken) continue;
+      const y = KID_Y - (h.at - this.distance);
+      h.img.setPosition(LANE_X[h.lane], y).setVisible(y > -60 && y < H + 60);
+      if (h.lane === this.lane && Math.abs(h.at - this.distance) < 34) {
+        h.taken = true;
+        this.score += RUNNER_SCORE.heart;
+        this.bridge.effect("pop");
+        this.tweens.add({
+          targets: h.img,
+          y: 40,
+          scale: 0.4,
+          alpha: 0,
+          duration: 450,
+          onComplete: () => h.img.setVisible(false),
+        });
+      } else if (y > H + 60) h.taken = true;
+    }
     for (const o of this.objs) {
+      if (o.dragging && !o.item) continue;
       const y = KID_Y - (o.at - this.distance);
       o.o.setPosition(LANE_X[o.lane], y).setVisible(y > -120 && y < H + 120);
+      if (o.item && o.offset && !o.dragging)
+        o.item
+          .setPosition(o.o.x + o.offset.x, o.o.y + o.offset.y)
+          .setVisible(o.o.visible);
       const kind = o.o.getData("kind") as string | undefined;
       if (
         kind &&
@@ -761,7 +941,7 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
     if (level === 2)
       this.bridge.say(
         `run-hint-${this.waitingAt}`,
-        "اضغط على الشيء المضيء لتساعد",
+        "اسحب الشيء المضيء أو اضغط عليه لتساعد",
         PRIORITY.task,
         "goal",
       );
@@ -808,6 +988,19 @@ export class RunnerScene extends AdventureScene<GoodDeedsContent, Saved> {
           }
         : null,
       chosen: this.chosen,
+      items: this.objs
+        .filter((o) => o.item)
+        .map((o) => ({
+          key: o.key,
+          x: o.item!.x,
+          y: o.item!.y,
+          scene: { x: o.o.x, y: o.o.y },
+          target: o.target,
+        })),
+      boxes: this.objs
+        .filter((o) => o.o.getData("kind") === "box" && o.o.visible)
+        .map((o) => ({ key: o.key, x: o.o.x, y: o.o.y })),
+      hearts: this.hearts.filter((h) => h.taken).length,
       friends: this.friends.map((f) => f.getData("friend") as string),
       view: VIEW,
     };

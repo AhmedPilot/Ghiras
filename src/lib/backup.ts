@@ -45,6 +45,14 @@ const ProfileBackupSchema = z.object({
         wellDay: dateKey.optional(),
       })
       .optional(),
+    farm: z
+      .object({
+        dogFedDay: dateKey.optional(),
+        chickensFedDay: dateKey.optional(),
+        eggReady: z.boolean().optional(),
+        dogPats: num.max(10_000_000).optional(),
+      })
+      .optional(),
   }),
   quran: z.record(
     z.string().regex(/^\d{1,3}$/),
