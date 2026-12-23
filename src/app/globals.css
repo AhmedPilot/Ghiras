@@ -43,6 +43,7 @@
   --animate-toast-in: toast-in 0.25s ease-out both;
   --animate-wag: wag 0.35s ease-in-out infinite alternate;
   --animate-hop: hop 0.5s ease-out 3;
+  --animate-bed-rain: bed-rain 0.9s linear infinite both;
 }
 
 /* Watering: rain falls from a cloud over the whole garden. */
@@ -56,6 +57,15 @@
   from { transform: rotate(-18deg); }
   to { transform: rotate(22deg); }
 }
+@keyframes bed-rain {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translateY(44px); opacity: 0; }
+}
+.plot { cursor: pointer; outline: none; }
+.plot .plot-ring { stroke: transparent; }
+.plot:hover .plot-ring { stroke: rgb(255 255 255 / 0.7); }
+.plot:focus-visible .plot-ring { stroke: #145c46; stroke-width: 4; }
 @keyframes hop {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }

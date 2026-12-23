@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, PALETTE_ITEMS, levelForPoints, levelProgress, nextLevel, plotsForLevel } from "@/config/garden";
+import { FRUITS, GARDEN_ITEMS, GARDEN_LEVELS, GARDEN_SLOTS, PALETTE_ITEMS, levelForPoints, levelProgress, nextLevel, plotsForLevel } from "@/config/garden";
 import { chooseProject, claimWell, collectEgg, farmOf, feedChickens, feedDog, giveBasket, patDog, givingOf, growthOf, grownCount, harvest, isNight, itemDef, moveItem, openPlots, placeItem, rain, removeItem, seasonFor, unlockedItems } from "@/features/garden/gardenLogic";
 import { createProfile } from "@/lib/profile";
 
@@ -66,6 +66,14 @@ describe("garden logic", () => {
   });
 
   const MIN = 60_000;
+  const minutesOf = (id: string) => GARDEN_ITEMS.find((i) => i.id === id)?.stageMinutes ?? [];
+  const FLOWER = minutesOf("flower-orange");
+  const FIG = minutesOf("fig");
+
+  it("timers are long enough to come back to, like a real farm (at least half an hour per stage)", () => {
+    for (const item of GARDEN_ITEMS) for (const m of item.stageMinutes ?? []) expect(m).toBeGreaterThanOrEqual(30);
+    for (const f of Object.values(FRUITS)) if (f.key !== "egg") expect(f.everyMin).toBeGreaterThanOrEqual(60);
+  });
   const wet = (water = 10, points = 0) => ({ ...kid(points), garden: { ...kid().garden, water } });
 
   it("one rain waters every thirsty plant and uses one drop", () => {
@@ -75,7 +83,7 @@ describe("garden logic", () => {
     const r = rain(p, 0);
     expect(r.result).toBe("rained");
     expect(r.watered).toBe(2);
-    expect(r.soonestMin).toBe(3);
+    expect(r.soonestMin).toBe(FLOWER[0]);
     expect(r.profile.garden.water).toBe(9);
     expect(growthOf(r.profile.garden.placed[0], 60_000).state).toBe("growing");
     // Nothing thirsty while growing: no water is used.
@@ -87,7 +95,7 @@ describe("garden logic", () => {
   it("a plant grows one stage after its timer, then is thirsty again; a flower stays a flower", () => {
     let p = placeItem(wet(), "flower-orange", 0);
     let t = 0;
-    for (const minutes of [3, 8, 15]) {
+    for (const minutes of FLOWER) {
       p = rain(p, t).profile;
       expect(growthOf(p.garden.placed[0], t + minutes * MIN - 1).state).toBe("growing");
       t += minutes * MIN;
@@ -108,14 +116,14 @@ describe("garden logic", () => {
   it("fruit trees ripen after growing, are picked into the basket, then need rain again", () => {
     let p = placeItem(wet(20), "fig", 0);
     let t = 0;
-    for (const minutes of [3, 8, 15, 25]) {
+    for (const minutes of FIG) {
       p = rain(p, t).profile;
       t += minutes * MIN;
     }
     expect(growthOf(p.garden.placed[0], t)).toMatchObject({ grown: true, state: "thirsty" });
     expect(harvest(p, p.garden.placed[0].uid, t).picked).toBe(0);
     p = rain(p, t).profile;
-    t += 20 * MIN;
+    t += FRUITS.fig.everyMin * MIN;
     expect(growthOf(p.garden.placed[0], t).state).toBe("fruit");
     const h = harvest(p, p.garden.placed[0].uid, t);
     expect(h.picked).toBe(4);

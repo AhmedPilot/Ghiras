@@ -1,5 +1,5 @@
 "use client";
-import { Bone, BookOpen, CheckCircle2, Clock, CloudRain, Droplets, Egg, Gift, Hand, Heart, Info, Lock, Move, ShoppingBasket, Trash2, Wheat, X } from "lucide-react";
+import { Bone, BookOpen, CheckCircle2, Clock, CloudRain, Droplets, Egg, Gift, Hand, Heart, Info, Lock, Move, ShoppingBasket, Star, Trash2, Wheat, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GrowthStage } from "@/components/illustrations/GrowthStage";
@@ -7,33 +7,20 @@ import { Nabta } from "@/components/illustrations/Nabta";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Num, Panel, ProgressBar } from "@/components/ui/misc";
-import { FRUITS, GARDEN_COLS, GARDEN_LEVELS, GARDEN_SLOTS, GOOD_PROJECTS, PALETTE_ITEMS, isPlant, levelForPoints, levelProgress, nextLevel, plotsForLevel, type GardenItemDef } from "@/config/garden";
+import { FRUITS, GARDEN_LEVELS, GARDEN_SLOTS, GOOD_PROJECTS, PALETTE_ITEMS, isPlant, levelForPoints, levelProgress, nextLevel, plotsForLevel, type GardenItemDef } from "@/config/garden";
 import { quranIndex } from "@/content";
 import { useT } from "@/i18n";
 import { todayKey } from "@/lib/dates";
 import { playTone } from "@/lib/sound";
 import type { GardenState, PlacedItem } from "@/lib/types";
 import { useActiveProfile, useApp } from "@/store/app";
-import { FarmYard, type FarmBubble, type FarmSpot } from "./FarmYard";
+import { Bed, BedRain, FarmYard, tileAt, type FarmBubble, type FarmSpot } from "./FarmYard";
+import { PlantArt, type FruitLook } from "./PlantArt";
 import { GardenItemArt } from "./GardenItemArt";
 import { chooseProject, claimWell, collectEgg, farmOf, feedChickens, feedDog, giveBasket, patDog, givingOf, growthOf, harvest, isNight, itemDef, moveItem, placeItem, rain, removeItem, seasonFor, type GiveWay, type PlantState } from "./gardenLogic";
 
 type Selection = { type: "palette"; itemId: string } | { type: "placed"; uid: string; moving?: boolean } | null;
 type Toast = { id: number; tone: "good" | "info" | "warn"; text: string; extra?: string };
-
-const SEASON_GROUND: Record<string, [string, string]> = {
-  spring: ["#7FD1A6", "#45AE7C"],
-  summer: ["#6CC796", "#26966B"],
-  autumn: ["#C9C27A", "#9A9A4E"],
-  winter: ["#BFE0D0", "#8FC2AC"],
-};
-
-/** Rain drops spread over the whole garden: [left %, delay s]. Fixed values keep hydration stable. */
-const DROPS: [number, number][] = [
-  [4, 0], [10, 0.35], [16, 0.15], [22, 0.5], [28, 0.05], [34, 0.4], [40, 0.2], [46, 0.55], [52, 0.1], [58, 0.45],
-  [64, 0.25], [70, 0.6], [76, 0.05], [82, 0.35], [88, 0.15], [94, 0.5], [13, 0.7], [37, 0.75], [61, 0.8], [85, 0.65],
-  [7, 0.9], [19, 1.05], [31, 0.95], [43, 1.15], [55, 1.0], [67, 1.2], [79, 0.92], [91, 1.1], [25, 1.3], [49, 1.25],
-];
 
 /** The first level at which a plot opens. */
 function levelOpening(slot: number) {
@@ -48,6 +35,74 @@ function clock(ms: number) {
   const sec = total % 60;
   const mm = h ? String(m).padStart(2, "0") : String(m);
   return `${h ? `${h}:` : ""}${mm}:${String(sec).padStart(2, "0")}`;
+}
+
+/** One count in the top bar of the farm. */
+function HudChip({ icon, label, value, testId }: { icon: React.ReactNode; label: string; value: number; testId?: string }) {
+  return (
+    <p className="flex items-center gap-1.5 rounded-2xl bg-black/25 px-3 py-1.5 text-sm font-extrabold" data-testid={testId}>
+      {icon}
+      <span className="sr-only sm:not-sr-only">{label}:</span>
+      <Num value={value} />
+    </p>
+  );
+}
+
+/** The plant standing on a bed: one tree, or three small flower plants in a row. */
+function BedPlant({ slot, def, stage, look }: { slot: number; def: GardenItemDef; stage: number; look: FruitLook }) {
+  const { x, y } = tileAt(slot);
+  if (!isPlant(def)) return <GardenItemArt def={def} box={{ x: x - 26, y: y - 44, w: 52, h: 52 }} />;
+  if (def.kind === "flower") {
+    return (
+      <g>
+        {[[-19, -4], [19, -4], [0, 6]].map(([dx, dy]) => (
+          <svg key={`${dx}`} x={x + dx - 18} y={y + dy - 40} width="36" height="43" viewBox="0 0 100 120" aria-hidden>
+            <PlantArt def={def} stage={stage} fruit="none" />
+          </svg>
+        ))}
+      </g>
+    );
+  }
+  return (
+    <svg x={x - 48} y={y - 103} width="96" height="115" viewBox="0 0 100 120" aria-hidden>
+      <PlantArt def={def} stage={stage} fruit={look} />
+    </svg>
+  );
+}
+
+/** A small sign over a bed: thirsty, time left, or ready to pick. */
+function BedBadge({ slot, state, msLeft, tall }: { slot: number; state: PlantState; msLeft: number; tall: boolean }) {
+  const { x, y } = tileAt(slot);
+  const top = y - (tall ? 112 : 50);
+  if (state === "thirsty")
+    return (
+      <g pointerEvents="none" className="animate-bob">
+        <circle cx={x + 28} cy={top + 18} r="10" fill="#FFFFFF" stroke="#3AA0E0" strokeWidth="2" />
+        <path d={`M${x + 28} ${top + 11} q6 7 0 13 q-6 -6 0 -13 Z`} fill="#3AA0E0" />
+      </g>
+    );
+  if (state === "fruit")
+    return (
+      <g pointerEvents="none" className="animate-bob">
+        <circle cx={x + 28} cy={top + 18} r="11" fill="#FFD166" stroke="#C99A2E" strokeWidth="2" />
+        <text x={x + 28} y={top + 23} textAnchor="middle" fontSize="13">
+          ✋
+        </text>
+      </g>
+    );
+  if (state === "growing") {
+    const text = clock(msLeft);
+    const w = text.length * 6.6 + 10;
+    return (
+      <g pointerEvents="none">
+        <rect x={x - w / 2} y={y + 6} width={w} height="15" rx="7.5" fill="#FFFFFF" opacity="0.92" />
+        <text x={x} y={y + 17} textAnchor="middle" fontSize="11" fontWeight="800" fill="#2B2B2B" style={{ fontVariantNumeric: "tabular-nums" }} direction="ltr">
+          {text}
+        </text>
+      </g>
+    );
+  }
+  return null;
 }
 
 /** Small drawings of finished projects of good, placed beside the garden. No people are drawn. */
@@ -173,7 +228,6 @@ export function GardenView() {
   const nowDate = nowMs === null ? null : new Date(nowMs);
   const night = g.timeOfDay === "night" || (g.timeOfDay === "auto" && nowDate !== null && isNight(nowDate));
   const season = g.season === "auto" ? seasonFor(nowDate ?? new Date(2026, 3, 1)) : g.season;
-  const [groundA, groundB] = SEASON_GROUND[season];
   const bySlot = new Map(g.placed.map((p) => [p.slot, p]));
   const stateOf = (p: PlacedItem) => growthOf(p, now);
   const selected = sel?.type === "placed" ? g.placed.find((p) => p.uid === sel.uid) : undefined;
@@ -185,10 +239,6 @@ export function GardenView() {
   const growing = nowMs === null ? 0 : g.placed.filter((p) => stateOf(p).state === "growing").length;
   const basketCount = giving ? Object.values(giving.basket).reduce((a, b) => a + b, 0) : 0;
   const currentProject = giving?.current ? GOOD_PROJECTS.find((p) => p.id === giving.current) : undefined;
-
-  // Visitors come by themselves: one butterfly per bloomed flower, one bird per grown tree.
-  const bloomed = g.placed.filter((p) => itemDef(p.item)?.kind === "flower" && stateOf(p).grown).length;
-  const trees = g.placed.filter((p) => !!itemDef(p.item)?.fruit && stateOf(p).grown).length;
 
   // Tell the child when something finished growing while they watch.
   useEffect(() => {
@@ -211,6 +261,15 @@ export function GardenView() {
       break;
     }
   }, [nowMs, profile, sound, t]);
+
+  // On a narrow phone the farm scrolls sideways: start in its middle, where the beds are.
+  const boardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const mid = (el.scrollWidth - el.clientWidth) / 2;
+    el.scrollLeft = getComputedStyle(el).direction === "rtl" ? -mid : mid;
+  }, []);
 
   // A finished well gives one drop of water a day.
   useEffect(() => {
@@ -385,41 +444,95 @@ export function GardenView() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
-        <section aria-labelledby="garden-stage" className="relative self-start overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-soft)]">
-          {/* Rain falls from the top of the sky over the whole garden, and keeps falling while any plant is growing from it. */}
-          {raining || growing > 0 ? (
-            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden data-testid="rain" data-growing={growing}>
-              <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="absolute inset-x-0 -top-2 h-10 w-full">
-                <path d="M0 30 C 20 10, 50 10, 60 22 C 80 4, 120 6, 130 22 C 150 6, 190 6, 200 22 C 220 4, 260 6, 270 22 C 290 6, 330 8, 340 22 C 360 8, 395 10, 400 30 L400 0 L0 0 Z" fill={night ? "#C9D3F0" : "#fff"} stroke="#74C9F4" strokeWidth="2" />
-              </svg>
-              {DROPS.map(([left, delay], i) => (
-                <span key={i} className={`absolute block w-1.5 animate-rain-fall rounded-full ${night ? "bg-[#A9D8F7]" : "bg-[#3AA0E0]"} ${i % 3 ? "h-4" : "h-5"}`} style={{ left: `${left}%`, animationDelay: `${delay}s` }} />
-              ))}
-            </div>
-          ) : null}
+        <section aria-labelledby="garden-stage" className="relative self-start overflow-hidden rounded-[2.5rem] bg-[#6DBE5A] shadow-[var(--shadow-soft)]">
           <h2 id="garden-stage" className="sr-only">
             {t.garden.title}
           </h2>
-          {/* The farmyard: house, path, gate, بندق the dog, the hens, the learning tree and the projects of good */}
-          <FarmYard
-            night={night}
-            ground={[groundA, groundB]}
-            level={level.level}
-            levelLabel={`${level.name} — ${t.garden.levelOf(level.level)}`}
-            bloomed={bloomed}
-            trees={trees}
-            dogFedToday={!!farm && today !== null && farm.dogFedDay === today}
-            chickensFedToday={!!farm && today !== null && farm.chickensFedDay === today}
-            eggReady={!!farm?.eggReady}
-            eating={eating}
-            bubble={bubble}
-            labels={{ dog: t.garden.farm.dogLabel, bowl: t.garden.farm.bowlLabel, coop: t.garden.farm.coopLabel, egg: t.garden.farm.eggLabel, house: t.garden.farm.houseLabel }}
-            projects={(giving?.built ?? []).map((id, i) => (
-              <ProjectArt key={id} id={id} x={[150, 112, 238, 192][i] ?? 150} y={[112, 116, 112, 104][i] ?? 112} />
-            ))}
-            onSpot={(spot) => void onFarm(spot)}
-          />
-          <div className="flex flex-wrap justify-center gap-2 bg-[#C8925A]/25 px-2 py-2" role="group" aria-label={t.garden.farm.title}>
+          {/* Top bar: everything the child has, at a glance */}
+          <div className="flex flex-wrap items-center gap-2 bg-[#5E3B24]/85 p-2 text-white sm:gap-3 sm:p-3" data-testid="farm-hud">
+            <div className="min-w-32 flex-1">
+              <p className="text-xs font-bold opacity-90">{t.garden.levelOf(level.level)}</p>
+              <p className="text-sm font-extrabold">{level.name}</p>
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/25">
+                <div className="h-full rounded-full bg-sun" style={{ width: `${Math.round(levelProgress(points) * 100)}%` }} />
+              </div>
+            </div>
+            <HudChip icon={<Star className="h-5 w-5 text-sun" aria-hidden />} label={t.garden.hud.points} value={points} />
+            <HudChip icon={<Droplets className="h-5 w-5 text-[#9ED8FF]" aria-hidden />} label={t.garden.water} value={g.water} testId="water-count" />
+            <HudChip icon={<ShoppingBasket className="h-5 w-5 text-[#FFD7A8]" aria-hidden />} label={t.garden.basket} value={basketCount} />
+            <HudChip icon={<Gift className="h-5 w-5 text-[#FFC2D1]" aria-hidden />} label={t.garden.hud.giving} value={giving?.total ?? 0} />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#5E3B24]/60 px-3 py-2 text-white">
+            <p className="text-sm font-extrabold" data-testid="thirsty-count">
+              {nowMs === null ? "" : t.garden.thirstyCount(thirsty)}
+            </p>
+            <Button onClick={onRain} disabled={!profile} data-testid="rain-button" className="whitespace-nowrap">
+              <CloudRain className="h-5 w-5" aria-hidden />
+              {t.garden.rainAction}
+            </Button>
+          </div>
+          {/* The farm board scrolls sideways on small phones, like a real farm game. */}
+          <div className="overflow-x-auto" ref={boardRef}>
+            <div className="min-w-[560px] sm:min-w-0">
+              <FarmYard
+                night={night}
+                season={season}
+                level={level.level}
+                levelLabel={`${level.name} — ${t.garden.levelOf(level.level)}`}
+                dogFedToday={!!farm && today !== null && farm.dogFedDay === today}
+                chickensFedToday={!!farm && today !== null && farm.chickensFedDay === today}
+                eggReady={!!farm?.eggReady}
+                eating={eating}
+                bubble={bubble}
+                labels={{ dog: t.garden.farm.dogLabel, bowl: t.garden.farm.bowlLabel, coop: t.garden.farm.coopLabel, egg: t.garden.farm.eggLabel, house: t.garden.farm.houseLabel }}
+                projects={(giving?.built ?? []).map((id, i) => (
+                  <ProjectArt key={id} id={id} x={[250, 286, 214, 322][i] ?? 250} y={[112, 96, 100, 74][i] ?? 112} />
+                ))}
+                beds={
+                  <g role="group" aria-label={t.garden.title}>
+                    {Array.from({ length: GARDEN_SLOTS }).map((_, slot) => {
+                      const placed = bySlot.get(slot);
+                      const def = placed ? itemDef(placed.item) : undefined;
+                      const gr = placed ? stateOf(placed) : undefined;
+                      const isSel = !!placed && sel?.type === "placed" && placed.uid === sel.uid;
+                      const locked = !placed && slot >= open;
+                      const target = !placed && !locked && (sel?.type === "palette" || (sel?.type === "placed" && !!sel.moving));
+                      const label =
+                        placed && def && gr
+                          ? `${nameOf(placed, def)}${isPlant(def) ? ` — ${stageName(placed, def)} — ${stateLine(placed, def)}` : ""} — ${t.garden.slot(slot + 1)}`
+                          : locked
+                            ? `${t.garden.lockedSlot} — ${t.garden.locked(levelOpening(slot))}`
+                            : `${t.garden.emptySlot} — ${t.garden.slot(slot + 1)}`;
+                      return (
+                        <Bed key={slot} slot={slot} locked={locked} selected={isSel} target={target} label={label} state={nowMs === null ? undefined : gr?.state} onActivate={() => void onSlot(slot)}>
+                          {def && placed && gr ? <BedPlant slot={slot} def={def} stage={gr.stage} look={gr.state === "fruit" ? "ripe" : gr.grown && gr.state === "growing" && !!def.fruit ? "unripe" : "none"} /> : null}
+                        </Bed>
+                      );
+                    })}
+                    {/* Signs over the beds (thirsty, time left, ready) stay on top of every plant. */}
+                    {nowMs !== null
+                      ? g.placed.map((p) => {
+                          const gr = stateOf(p);
+                          const def = itemDef(p.item);
+                          return <BedBadge key={p.uid} slot={p.slot} state={gr.state} msLeft={gr.msLeft} tall={!!def?.fruit && gr.stage >= 2} />;
+                        })
+                      : null}
+                    {raining || growing > 0 ? (
+                      <g data-testid="rain" data-growing={growing} aria-hidden>
+                        {g.placed
+                          .filter((p) => nowMs !== null && stateOf(p).state === "growing")
+                          .map((p) => (
+                            <BedRain key={p.uid} slot={p.slot} night={night} />
+                          ))}
+                      </g>
+                    ) : null}
+                  </g>
+                }
+                onSpot={(spot) => void onFarm(spot)}
+              />
+            </div>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 bg-[#C8925A]/40 px-2 py-2" role="group" aria-label={t.garden.farm.title}>
             <Button size="sm" variant="secondary" onClick={() => void onFarm("bowl")} data-testid="feed-dog">
               <Bone className="h-5 w-5" aria-hidden />
               {t.garden.farm.feedDog}
@@ -433,78 +546,10 @@ export function GardenView() {
               {farm?.eggReady ? t.garden.farm.collectEgg : t.garden.farm.feedChickens}
             </Button>
           </div>
-
-          {/* Plots: tilled beds inside the wooden fence of the field */}
-          <div className="border-x-[10px] border-b-[10px] border-[#C8925A] p-3 sm:p-4" style={{ background: `linear-gradient(${groundA}, ${groundB})` }}>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white/85 p-2 ps-3">
-              <div className="text-sm font-extrabold">
-                <p className="flex items-center gap-1" data-testid="water-count">
-                  <Droplets className="h-5 w-5 text-sky" aria-hidden />
-                  {t.garden.water}: <Num value={g.water} />
-                </p>
-                <p className="text-ink-soft" data-testid="thirsty-count">
-                  {nowMs === null ? "" : t.garden.thirstyCount(thirsty)}
-                </p>
-              </div>
-              <Button onClick={onRain} disabled={!profile} data-testid="rain-button" className="whitespace-nowrap">
-                <CloudRain className="h-5 w-5" aria-hidden />
-                {t.garden.rainAction}
-              </Button>
-            </div>
-            <p className="mb-2 text-center text-sm font-extrabold text-ink" data-testid="garden-plots">
+          <div className="p-3 sm:p-4">
+            <p className="mb-2 text-center text-sm font-extrabold text-white drop-shadow" data-testid="garden-plots">
               {t.garden.plots(open, GARDEN_SLOTS)}
             </p>
-            <div className="relative">
-              <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${GARDEN_COLS}, minmax(0, 1fr))` }} role="group" aria-label={t.garden.title}>
-                {Array.from({ length: GARDEN_SLOTS }).map((_, slot) => {
-                  const placed = bySlot.get(slot);
-                  const def = placed ? itemDef(placed.item) : undefined;
-                  const gr = placed ? stateOf(placed) : undefined;
-                  const isSel = !!placed && sel?.type === "placed" && placed.uid === sel.uid;
-                  const locked = !placed && slot >= open;
-                  const target = !placed && !locked && (sel?.type === "palette" || (sel?.type === "placed" && sel.moving));
-                  const label =
-                    placed && def && gr
-                      ? `${nameOf(placed, def)}${isPlant(def) ? ` — ${stageName(placed, def)} — ${stateLine(placed, def)}` : ""} — ${t.garden.slot(slot + 1)}`
-                      : locked
-                        ? `${t.garden.lockedSlot} — ${t.garden.locked(levelOpening(slot))}`
-                        : `${t.garden.emptySlot} — ${t.garden.slot(slot + 1)}`;
-                  return (
-                    <button
-                      key={slot}
-                      type="button"
-                      onClick={() => onSlot(slot)}
-                      data-testid={`slot-${slot}`}
-                      data-state={nowMs === null ? undefined : gr?.state}
-                      aria-label={label}
-                      aria-pressed={isSel}
-                      className={`relative aspect-square min-h-12 overflow-hidden rounded-2xl transition ${
-                        isSel ? "bg-sun/70 ring-4 ring-sun" : gr?.state === "fruit" ? "soil-bed ring-4 ring-sun animate-pulse" : target ? "soil-bed ring-4 ring-white" : locked ? "bg-black/15" : "soil-bed hover:brightness-110"
-                      }`}
-                    >
-                      {def && placed && gr ? <GardenItemArt def={def} stage={gr.stage} fruit={gr.state === "fruit"} className="h-full w-full" /> : null}
-                      {locked ? <Lock className="absolute inset-0 m-auto h-5 w-5 text-white/90" aria-hidden /> : null}
-                      {nowMs !== null && gr?.state === "thirsty" ? (
-                        <span className="absolute end-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow" aria-hidden>
-                          <Droplets className="h-3.5 w-3.5 text-[#1F5F8B]" />
-                        </span>
-                      ) : null}
-                      {nowMs !== null && gr?.state === "growing" ? (
-                        <span className="absolute inset-x-0.5 bottom-0.5 rounded-full bg-white/90 px-0.5 text-center text-[0.6rem] font-extrabold leading-4 text-ink tabular-nums sm:text-xs" aria-hidden>
-                          {clock(gr.msLeft)}
-                        </span>
-                      ) : null}
-                      {gr?.state === "fruit" ? (
-                        <span className="absolute end-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-sun shadow" aria-hidden>
-                          <Hand className="h-3.5 w-3.5 text-ink" />
-                        </span>
-                      ) : null}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {selected && selectedDef ? (
               <div className="relative mt-3 flex flex-wrap items-center gap-3 rounded-3xl bg-white p-3 pe-14 shadow-[var(--shadow-soft)]" data-testid="selected-bar">
                 <GardenItemArt def={selectedDef} stage={stateOf(selected).stage} fruit={stateOf(selected).state === "fruit"} className="h-16 w-16 shrink-0" />

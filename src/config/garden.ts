@@ -59,29 +59,30 @@ export type GardenItemDef = {
 };
 
 export const FRUITS: Record<string, FruitDef> = {
-  fig: { key: "fig", name: "تينة", plural: "تينات", color: "#7B4A8C", yield: 4, everyMin: 20 },
-  grape: { key: "grape", name: "عنقود عنب", plural: "عناقيد عنب", color: "#7C5CC4", yield: 4, everyMin: 25 },
-  olive: { key: "olive", name: "حبة زيتون", plural: "حبات زيتون", color: "#556B2F", yield: 6, everyMin: 40 },
-  pomegranate: { key: "pomegranate", name: "رمانة", plural: "رمانات", color: "#C8323C", yield: 3, everyMin: 40 },
-  date: { key: "date", name: "تمرة", plural: "تمرات", color: "#9C5A2B", yield: 6, everyMin: 60 },
-  apple: { key: "apple", name: "تفاحة", plural: "تفاحات", color: "#E2483D", yield: 4, everyMin: 30 },
+  fig: { key: "fig", name: "تينة", plural: "تينات", color: "#7B4A8C", yield: 4, everyMin: 120 },
+  grape: { key: "grape", name: "عنقود عنب", plural: "عناقيد عنب", color: "#7C5CC4", yield: 4, everyMin: 180 },
+  olive: { key: "olive", name: "حبة زيتون", plural: "حبات زيتون", color: "#556B2F", yield: 6, everyMin: 360 },
+  pomegranate: { key: "pomegranate", name: "رمانة", plural: "رمانات", color: "#C8323C", yield: 3, everyMin: 240 },
+  date: { key: "date", name: "تمرة", plural: "تمرات", color: "#9C5A2B", yield: 6, everyMin: 480 },
+  apple: { key: "apple", name: "تفاحة", plural: "تفاحات", color: "#E2483D", yield: 4, everyMin: 180 },
   /** From the farm's chickens (one egg a day after their grain), given like fruit. */
   egg: { key: "egg", name: "بيضة", plural: "بيضات", color: "#F3E3C3", yield: 1, everyMin: 0 },
 };
 
-const FLOWER_MIN = [3, 8, 15];
+/** Flowers are quick (half an hour, then hours); trees take hours to days, like a real farm. */
+const FLOWER_MIN = [30, 60, 120];
 
 export const GARDEN_ITEMS: GardenItemDef[] = [
   { id: "flower-orange", kind: "flower", name: "زهرة برتقالية", unlockLevel: 1, color: "#FF9F68", growth: 3, stageMinutes: FLOWER_MIN },
   { id: "flower-purple", kind: "flower", name: "زهرة بنفسجية", unlockLevel: 1, color: "#A78BFA", growth: 3, stageMinutes: FLOWER_MIN },
-  { id: "fig", kind: "fig", name: "شجرة تين", unlockLevel: 1, growth: 4, stageMinutes: [3, 8, 15, 25], fruit: FRUITS.fig, quranRefs: [{ surah: 95, from: 1, to: 1 }] },
+  { id: "fig", kind: "fig", name: "شجرة تين", unlockLevel: 1, growth: 4, stageMinutes: [60, 120, 240, 360], fruit: FRUITS.fig, quranRefs: [{ surah: 95, from: 1, to: 1 }] },
   { id: "flower-yellow", kind: "flower", name: "زهرة صفراء", unlockLevel: 2, color: "#FFD166", growth: 3, stageMinutes: FLOWER_MIN },
-  { id: "grape", kind: "grape", name: "كرمة عنب", unlockLevel: 2, growth: 4, stageMinutes: [3, 8, 15, 30], fruit: FRUITS.grape, quranRefs: [{ surah: 80, from: 24, to: 32 }] },
-  { id: "olive", kind: "olive", name: "شجرة زيتون", unlockLevel: 3, growth: 5, stageMinutes: [5, 10, 20, 30, 45], fruit: FRUITS.olive, quranRefs: [{ surah: 95, from: 1, to: 1 }, { surah: 80, from: 24, to: 32 }] },
+  { id: "grape", kind: "grape", name: "كرمة عنب", unlockLevel: 2, growth: 4, stageMinutes: [60, 120, 240, 480], fruit: FRUITS.grape, quranRefs: [{ surah: 80, from: 24, to: 32 }] },
+  { id: "olive", kind: "olive", name: "شجرة زيتون", unlockLevel: 3, growth: 5, stageMinutes: [120, 240, 360, 480, 720], fruit: FRUITS.olive, quranRefs: [{ surah: 95, from: 1, to: 1 }, { surah: 80, from: 24, to: 32 }] },
   { id: "flower-white", kind: "flower", name: "زهرة بيضاء", unlockLevel: 3, color: "#FFFFFF", growth: 3, stageMinutes: FLOWER_MIN },
-  { id: "pomegranate", kind: "pomegranate", name: "شجرة رمان", unlockLevel: 4, growth: 5, stageMinutes: [5, 10, 20, 30, 45], fruit: FRUITS.pomegranate },
-  { id: "palm", kind: "palm", name: "نخلة", unlockLevel: 5, growth: 6, stageMinutes: [5, 10, 20, 30, 60, 90], fruit: FRUITS.date, quranRefs: [{ surah: 80, from: 24, to: 32 }] },
-  { id: "apple", kind: "apple", name: "شجرة تفاح", unlockLevel: 6, growth: 4, stageMinutes: [3, 8, 15, 30], fruit: FRUITS.apple },
+  { id: "pomegranate", kind: "pomegranate", name: "شجرة رمان", unlockLevel: 4, growth: 5, stageMinutes: [120, 240, 360, 480, 720], fruit: FRUITS.pomegranate },
+  { id: "palm", kind: "palm", name: "نخلة", unlockLevel: 5, growth: 6, stageMinutes: [120, 240, 480, 720, 1080, 1440], fruit: FRUITS.date, quranRefs: [{ surah: 80, from: 24, to: 32 }] },
+  { id: "apple", kind: "apple", name: "شجرة تفاح", unlockLevel: 6, growth: 4, stageMinutes: [60, 120, 240, 480], fruit: FRUITS.apple },
   // Legacy decorations: no longer offered (the garden is for planting), still drawn if saved earlier.
   { id: "stone", kind: "stone", name: "حجر الزينة", unlockLevel: 1, legacy: true },
   { id: "path", kind: "path", name: "ممر الحديقة", unlockLevel: 1, legacy: true },
